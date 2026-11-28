@@ -1,0 +1,17 @@
+---
+// Wraps a diagram or screenshot in a captioned figure for docs pages.
+// Pass `src`/`alt` for an image, or put an inline SVG diagram in the default slot.
+interface Props {
+  caption: string;
+  src?: string;
+  alt?: string;
+  wide?: boolean;
+}
+
+const { caption, src, alt, wide = false } = Astro.props;
+---
+
+<figure class:list={["doc-figure", { "doc-figure--wide": wide }]}>
+  {src ? <img src={src} alt={alt ?? caption} loading="lazy" /> : <slot />}
+  <figcaption>{caption}</figcaption>
+</figure>

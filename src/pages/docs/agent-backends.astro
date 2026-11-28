@@ -1,0 +1,218 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocFigure from "../../components/DocFigure.astro";
+import AgentBackendsDiagram from "../../components/diagrams/AgentBackendsDiagram.astro";
+---
+
+<DocsLayout
+  title="Agent backends"
+  eyebrow="Architecture"
+  description="Run Codex, Claude Code, or Google Antigravity as the complete agent behind Roder's TUI, Desktop, and app-server."
+>
+  <p>
+    An <strong>agent backend</strong> is a complete agent: it owns its own conversation,
+    inference, tools, and policy. Roder's default backend is Roder itself, which runs
+    Roder's inference and tool loop. Choosing another backend hands the whole turn to an
+    external agent such as Codex, Claude Code, or Antigravity, while Roder keeps
+    supplying the UI and the app-server protocol.
+  </p>
+
+  <p>
+    This is different from an <a href="/docs/providers/">inference provider</a>. A provider
+    only supplies model output to Roder's own loop, so Roder's tools, policy, sessions, and
+    extensions still apply. With an external agent backend, Roder's native tools and
+    inference extensions do not run inside that conversation.
+  </p>
+
+  <DocFigure caption="Clients keep speaking the Roder protocol. The app-server is bound to one backend when it starts: either Roder's native loop, which calls inference providers, or an external agent process that owns inference, tools, and state.">
+    <AgentBackendsDiagram />
+  </DocFigure>
+
+  <h2>Available backends</h2>
+  <ul>
+    <li><strong>Roder</strong> (<code>roder</code>, the default): Roder's own inference loop, tools, and configured providers.</li>
+    <li><strong>Codex</strong> (<code>--backend codex</code>): runs <code>codex app-server</code> and speaks its JSONL protocol.</li>
+    <li><strong>Claude Code</strong> (<code>--backend claude-code</code>): runs the installed interactive <code>claude</code> CLI in a private terminal.</li>
+    <li><strong>Antigravity</strong> (<code>--backend antigravity</code>): runs Google's official <code>agy acp</code> agent over ACP. This one is an opt-in build feature; see <a href="#antigravity">below</a>.</li>
+  </ul>
+
+  <p>
+    Backends are extensions: each registers an <code>AgentBackend</code> service in the
+    extension registry, and the app-server maps its thread, turn, event, and approval API
+    onto it. The adapters live in <code>roder-ext-codex-backend</code>,
+    <code>roder-ext-claude-code-backend</code>, and <code>roder-ext-antigravity-backend</code>.
+    Other agent runtimes can implement the same interface without joining Roder's
+    provider or tool registry.
+  </p>
+
+  <h2>Switching backends</h2>
+  <p>
+    In the <a href="/docs/tui/">TUI</a>, press <kbd>Ctrl+P</kbd> and choose
+    <strong>Agent backend</strong>. A backend is bound when the app-server starts, so
+    picking a different one restarts Roder with <code>--backend &lt;id&gt;</code> and keeps
+    your other flags, such as <code>--yolo</code> and <code>--config-dir</code>.
+  </p>
+  <ul>
+    <li>The restart drops <code>--model</code> and <code>resume</code>, because models and threads belong to a backend.</li>
+    <li>A running turn must finish or be interrupted before you can switch.</li>
+    <li>Antigravity runs its guided setup the first time you pick it.</li>
+  </ul>
+
+  <p>
+    You can also start directly on a backend from the command line, or bind an
+    <a href="/docs/app-server/">app-server</a> to one:
+  </p>
+  <pre><code>roder --backend codex
+roder app-server --backend claude-code</code></pre>
+
+  <p>
+    <a href="/docs/desktop/">Roder Desktop</a> has a backend picker that lists Roder,
+    Claude Code, Codex, and Antigravity. If the selected backend's CLI is not installed,
+    Desktop sends you to the provider settings to set it up.
+  </p>
+
+  <h2>Claude Code</h2>
+  <p>
+    The Claude Code backend runs the installed interactive Claude Code CLI behind Roder's
+    normal composer and timeline. Sign in with the <code>claude</code> CLI first; Roder
+    does not handle Claude's login. Set <code>RODER_CLAUDE_CODE_CLI_PATH</code> to use a
+    different installation.
+  </p>
+  <pre><code>roder --backend claude-code
+roder --backend claude-code --model haiku
+roder --backend claude-code --yolo</code></pre>
+
+  <p>
+    Roder owns a private PTY and terminal emulator for the Claude process, so no tmux
+    installation or tmux configuration is needed. The composer, assistant text, tool
+    activity, workspace trust, permission requests, and supported Claude questions all
+    appear in Roder's own UI. Roder shows Claude's actual spinner wording and reports
+    main-conversation input and output tokens when Claude's transcript includes usage.
+  </p>
+
+  <h3>Permission modes</h3>
+  <ul>
+    <li><code>--yolo</code> maps to Claude Code's <code>bypassPermissions</code> mode.</li>
+    <li><code>--mode plan</code> starts in plan mode.</li>
+    <li><code>--mode accept_edits</code> starts with edits accepted.</li>
+  </ul>
+  <p>Claude still owns its own tools, login, and workspace configuration.</p>
+
+  <h3>Native menus</h3>
+  <p>
+    From the idle composer, <code>/workflows</code> opens Claude's Dynamic workflows menu,
+    and <code>/tasks</code>, <code>/agents</code>, or <code>/subagents</code> open Claude's
+    Background view of its subagent activity. Use the menu's own navigation keys, then
+    <kbd>Esc</kbd> to return to chat.
+  </p>
+
+  <h3>Resuming</h3>
+  <pre><code>roder --backend claude-code resume
+roder --backend claude-code resume &lt;roder-thread-id&gt;</code></pre>
+  <p>
+    Roder saves its structured turn history in the active Roder config directory, while
+    Claude resumes its own native context inside the private PTY.
+  </p>
+
+  <div class="callout">
+    <p>
+      <strong>Backend or provider?</strong> The <a href="/docs/claude-code/">Claude Code provider</a>
+      runs Claude models inside Roder's own loop, with Roder's tools. The Claude Code
+      <em>backend</em> described here runs the Claude Code agent itself, with Claude's tools.
+    </p>
+  </div>
+
+  <h2>Codex</h2>
+  <p>
+    Roder spawns <code>codex app-server</code> from <code>PATH</code> in the current
+    directory and talks to it over a private stdio stream. Codex must be installed and
+    signed in.
+  </p>
+  <pre><code>roder --backend codex
+roder --backend codex --model gpt-6-sol
+roder --backend codex resume &lt;codex-thread-id&gt;</code></pre>
+
+  <p>
+    Streamed messages, tool activity, command output, file edits, token usage, and approval
+    dialogs appear in Roder's UI. The model picker reads Codex's <code>model/list</code>, and
+    saved threads come from Codex's <code>thread/list</code> and <code>thread/resume</code>.
+    Roder's policy mode maps to Codex's approval and sandbox policy:
+  </p>
+  <ul>
+    <li>Default: on-request approvals, workspace-write sandbox.</li>
+    <li>AcceptAll: never ask, workspace-write.</li>
+    <li>Plan: on-request, read-only.</li>
+    <li>Bypass: never ask, danger-full-access.</li>
+  </ul>
+  <p>
+    Codex's own configuration supplies everything else. Codex requests other than command
+    approvals, file-change approvals, permission grants, and option-based questions get an
+    explicit unsupported-method response, so the turn fails instead of hanging.
+  </p>
+
+  <h2 id="antigravity">Antigravity</h2>
+  <p>
+    The Antigravity backend uses a Google Antigravity subscription through the official
+    <code>agy acp</code> agent. It is not the Gemini API-key provider: Antigravity owns
+    inference, tools, and conversation state, and missing sign-in or subscription access is
+    reported as an error rather than falling back to an API key.
+  </p>
+
+  <div class="callout">
+    <p>
+      Antigravity is an opt-in Cargo feature (<code>antigravity</code>) and is not part of
+      the default <code>base</code> build. A binary built without it fails with
+      <code>the antigravity backend is not built into this Roder distribution</code>.
+      Build with <code>--features antigravity</code> or <code>--features full</code>; see
+      <a href="/docs/distributions/">Distributions</a>.
+    </p>
+  </div>
+
+  <pre><code>roder --backend antigravity
+roder --backend antigravity --model '&lt;model-id&gt;'
+roder --backend antigravity --yolo
+roder setup antigravity</code></pre>
+
+  <p>If the official CLI is missing, the TUI opens a setup wizard before the chat:</p>
+  <ol>
+    <li><strong>Install:</strong> after you consent, Roder downloads the runtime from Google's release service, checks its SHA-512, and verifies its version. No sudo or PATH edits. Allow about 1.25 GiB.</li>
+    <li><strong>Sign in:</strong> Roder hands the terminal to <code>agy acp --login</code> for the Google account flow.</li>
+    <li><strong>Verify:</strong> Roder checks account access and discovers the available models.</li>
+  </ol>
+  <p>
+    <kbd>Esc</kbd> cancels setup and <kbd>r</kbd> rechecks status. Piped startup and
+    app-server clients never start an install or login, so run the TUI setup first. Manage
+    the sign-in explicitly with:
+  </p>
+  <pre><code>roder auth login antigravity
+roder auth status antigravity
+roder auth logout antigravity</code></pre>
+  <p>
+    Models come from the signed-in account, not a fixed catalog. With <code>--yolo</code>
+    (Bypass), the ACP process gets <code>--dangerously-skip-permissions</code>; a session
+    launched that way cannot tighten its policy later, so start a new thread in the safer
+    mode. Ambient Google/Gemini API credentials are removed from the child process so they
+    cannot switch the session to API billing.
+  </p>
+
+  <h2>Using a backend from the app-server</h2>
+  <p>
+    App-server clients keep calling Roder's <code>thread/start</code>,
+    <code>turn/start</code>, <code>turn/steer</code>, <code>turn/interrupt</code>, and approval
+    methods and receive Roder notifications, whatever the backend. For Claude Code,
+    <code>initialize</code> reports <code>provider: "claude-code"</code>, approvals arrive
+    as <code>thread/approvalRequested</code>, <code>thread/unload</code> releases the live
+    PTY, and <code>thread/resume</code> with <code>thread/history/read</code> reopens history.
+    Run one structured turn at a time; the model and policy are fixed when the thread opens.
+  </p>
+  <pre><code>{`{"jsonrpc":"2.0","id":2,"method":"thread/start","params":{"workspaceId":"WORKSPACE_ID","cwd":"/abs/path/to/repo"}}
+{"jsonrpc":"2.0","id":3,"method":"turn/start","params":{"threadId":"THREAD_ID","input":[{"type":"text","text":"Explain this project."}]}}`}</code></pre>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>External backends work in the TUI and app-server only. <code>roder exec</code> and the editor-facing <a href="/docs/acp/"><code>roder acp</code></a> server reject an external <code>--backend</code> instead of silently using native inference.</li>
+    <li>Roder's native tools, providers, and inference extensions are not available inside an external backend's conversation.</li>
+    <li>Each backend's CLI must be installed and signed in on the machine running Roder.</li>
+    <li>Archiving an Antigravity thread stops Roder's process but does not delete the CLI's own saved conversation.</li>
+  </ul>
+</DocsLayout>

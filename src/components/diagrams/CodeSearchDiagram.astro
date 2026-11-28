@@ -1,0 +1,55 @@
+---
+// How the grep tool uses the instant regex index, falls back to scanning, and always verifies.
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 880 370" role="img" aria-labelledby="dg-search-title">
+  <title id="dg-search-title">
+    The grep tool narrows candidate files with the local n-gram index, or scans files directly,
+    then re-reads every candidate against current file contents before returning matches.
+    The semantic code index, retrieval router, and web search are separate surfaces.
+  </title>
+  <ArrowDefs />
+
+  <rect class="dg-box" x="20" y="70" width="210" height="64" rx="8"></rect>
+  <text class="dg-label" x="36" y="97">grep tool call</text>
+  <text class="dg-mono" x="36" y="118">auto | indexed | scan</text>
+
+  <path class="dg-arrow dg-arrow--teal" d="M230 92 C 255 92, 255 50, 278 50"></path>
+  <path class="dg-arrow" d="M230 112 C 255 112, 255 150, 278 150"></path>
+
+  <rect class="dg-box--teal" x="280" y="20" width="250" height="62" rx="8"></rect>
+  <text class="dg-label" x="296" y="46">Instant regex index</text>
+  <text class="dg-sub" x="296" y="66">n-gram postings pick candidates</text>
+
+  <rect class="dg-box--muted" x="280" y="120" width="250" height="62" rx="8"></rect>
+  <text class="dg-label" x="296" y="146">File scan</text>
+  <text class="dg-sub" x="296" y="166">scan mode, or safe fallback</text>
+
+  <path class="dg-arrow dg-arrow--teal" d="M530 51 C 560 51, 560 92, 588 92"></path>
+  <path class="dg-arrow" d="M530 151 C 560 151, 560 108, 588 108"></path>
+
+  <rect class="dg-box--accent" x="590" y="70" width="270" height="64" rx="8"></rect>
+  <text class="dg-label" x="606" y="97">Verify every candidate</text>
+  <text class="dg-sub" x="606" y="118">re-read current file contents</text>
+
+  <path class="dg-arrow dg-arrow--accent" d="M725 134 V168"></path>
+
+  <rect class="dg-box--dark" x="590" y="170" width="270" height="44" rx="8"></rect>
+  <text class="dg-mono dg-on-dark" x="606" y="197">path:line:content</text>
+
+  <rect class="dg-group" x="20" y="240" width="840" height="115" rx="8"></rect>
+  <text class="dg-title" x="36" y="264">Separate retrieval surfaces</text>
+
+  <rect class="dg-box--muted" x="36" y="278" width="258" height="60" rx="8"></rect>
+  <text class="dg-label" x="52" y="303">Semantic code index</text>
+  <text class="dg-mono" x="52" y="323">index/* · local SQLite</text>
+
+  <rect class="dg-box--muted" x="311" y="278" width="258" height="60" rx="8"></rect>
+  <text class="dg-label" x="327" y="303">Retrieval router</text>
+  <text class="dg-sub" x="327" y="323">turn-local route hints</text>
+
+  <rect class="dg-box--muted" x="586" y="278" width="258" height="60" rx="8"></rect>
+  <text class="dg-label" x="602" y="303">web_search</text>
+  <text class="dg-sub" x="602" y="323">hosted or external provider</text>
+</svg>

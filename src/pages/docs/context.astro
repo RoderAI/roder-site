@@ -1,0 +1,255 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocFigure from "../../components/DocFigure.astro";
+import ContextAssemblyDiagram from "../../components/diagrams/ContextAssemblyDiagram.astro";
+---
+
+<DocsLayout
+  title="Context & compaction"
+  eyebrow="Runtime"
+  description="How Roder assembles each turn's prompt, keeps it inside the model's context window, and stores oversized output where the agent can still find it."
+>
+  <p>
+    Roder treats context as a measured resource. Before each model call it gathers typed
+    context blocks from extensions, runs them through planners that add compact hints,
+    and builds the prompt from those blocks plus the conversation since the last
+    compaction. When the conversation gets close to the model's context window, Roder
+    compacts it. Large tool output is moved into thread-scoped files the agent can read on
+    demand.
+  </p>
+
+  <DocFigure caption="One turn's context: providers emit typed blocks, two planners add retrieval and entrypoint hints, and compaction runs when the prompt nears the effective window.">
+    <ContextAssemblyDiagram />
+  </DocFigure>
+
+  <h2>How a turn's prompt is assembled</h2>
+  <p>
+    At the start of a turn the runtime builds a context query (thread, turn, prompt text,
+    workspace) and asks every registered <strong>context provider</strong> for blocks.
+    Skill context is collected first, then each provider runs in registration order.
+    Providers come from extensions, for example the code-index provider and the memory and
+    knowledge extensions (see <a href="/docs/memories/">Memories</a> and
+    <a href="/docs/knowledge/">Knowledge</a>).
+  </p>
+  <p>Every block is typed. A block carries an id, a kind, its text, an integer priority, and metadata. The kinds are:</p>
+  <pre><code>Instruction  RepositoryFact  Memory  Knowledge  RetrievedDocument
+Environment  ToolAvailability  SafetyPolicy  TaskMetadata
+PriorSummary  EntrypointHint  RetrievalHint  Other(name)</code></pre>
+  <p>
+    The blocks then pass through the registered <strong>context planners</strong> in
+    sequence; each one receives the previous planner's output. The default extension host
+    installs two:
+  </p>
+  <ul>
+    <li>
+      <code>retrieval-router</code> classifies the prompt and, when it has a
+      recommendation, adds a <code>RetrievalHint</code> block. For example, a command
+      failure points the agent at <code>grep_artifact</code>, and a tool or skill lookup
+      points it at <code>discovery.search</code> (or <code>discovery.read</code> when a
+      matching item is already promoted).
+    </li>
+    <li>
+      <code>entrypoint-context-planner</code> adds an <code>EntrypointHint</code> block of
+      up to five likely file paths with short reasons. It uses a fresh filesystem walk,
+      recent git changes, and bounded search, never a stale index as the source of truth,
+      and it never injects full file contents.
+    </li>
+  </ul>
+  <p>
+    Planners sort blocks by priority, highest first. If no planner is registered, blocks
+    are used in provider order.
+  </p>
+
+  <h3>Measuring it</h3>
+  <p>Assembly is traced so you can see what each turn cost before the model sees it:</p>
+  <ul>
+    <li><code>context.block_added</code>: block type, bytes, estimated tokens, priority.</li>
+    <li><code>context.assembly_completed</code>: block count, total bytes, estimated tokens.</li>
+    <li><code>context.entrypoint_candidates_injected</code>: candidate count and hint size.</li>
+    <li><code>context.compaction_recorded</code>: item and token counts before and after compaction.</li>
+    <li><code>tool.output_truncated</code>: original output size and whether it moved to an artifact.</li>
+  </ul>
+  <p>
+    Token figures here are estimates (roughly four bytes per token), not provider billing
+    counts. The context eval suite reports these numbers too; see
+    <a href="/docs/evals/">Evals</a>.
+  </p>
+
+  <h2>Context windows</h2>
+  <p>
+    Each model in Roder's catalog has a default context window and an automatic compaction
+    limit. For GPT models on the native <code>openai</code> and <code>codex</code>
+    providers you can choose a different window. Native GPT-6 and GPT-5.6 models default
+    to 500,000 tokens and accept up to 872,000.
+  </p>
+  <p>Add a root-level setting to <code>~/.roder/config.toml</code>, before any section headers:</p>
+  <pre><code>model_context_window = 500000</code></pre>
+  <ul>
+    <li>The value is capped at the selected model's maximum, so it never raises a smaller model's limit (GPT-5.5 stays at 272,000).</li>
+    <li>Other providers ignore it and keep their own window behavior.</li>
+    <li>Remove the line to go back to the catalog default.</li>
+  </ul>
+  <p>
+    In the <a href="/docs/tui/">TUI</a>, press <strong>Ctrl+P</strong>, choose
+    <strong>Settings</strong>, then <strong>GPT/Codex context window</strong>. Enter a
+    token count and press <strong>Enter</strong>; <strong>Ctrl+R</strong> resets to the
+    model default and <strong>Esc</strong> leaves without saving. Changes apply on the next
+    inference request. For delegated Codex sessions they apply from the next new turn, not
+    to a turn already running.
+  </p>
+
+  <h2>Compaction</h2>
+  <p>
+    Compaction replaces older conversation with a compact boundary so the thread can keep
+    going. It runs in three situations:
+  </p>
+  <ul>
+    <li><strong>Automatically</strong>, when the estimated prompt reaches the compaction limit.</li>
+    <li><strong>Manually</strong>, with <code>/compact</code> in the TUI. You can add a hint about what to keep: <code>/compact keep the migration plan</code>.</li>
+    <li><strong>On recovery</strong>, when a provider rejects a request as too long. The runtime compacts and resends in the same turn.</li>
+  </ul>
+
+  <h3>When automatic compaction triggers</h3>
+  <p>
+    By default it triggers at about 90% of the effective window, so a 500,000-token window
+    compacts near 450,000 tokens. Explicit limits take precedence (but are still capped at
+    the window), checked in this order:
+  </p>
+  <ol>
+    <li>the root <code>auto_compact_token_limit</code> setting (or the <code>RODER_AUTO_COMPACT_TOKEN_LIMIT</code> environment variable);</li>
+    <li>a per-model <code>auto_compact_token_limit</code> in a <a href="/docs/model-routing/">model profile</a>;</li>
+    <li>the catalog default for the model and window.</li>
+  </ol>
+  <pre><code>{`auto_compact_token_limit = 400000
+
+[model_profiles."gpt-5.5"]
+auto_compact_token_limit = 180000`}</code></pre>
+
+  <h3>Client-side compaction</h3>
+  <p>
+    For most providers Roder compacts locally. It summarizes the older part of the
+    conversation with the model, falling back to a deterministic summary when no model
+    summary is available, and keeps the recent tail. With file-backed context enabled, the
+    pre-compaction conversation is saved as a <code>chat_history</code> artifact so nothing
+    is lost. Later turns start from the latest compaction boundary instead of replaying the
+    full history.
+  </p>
+
+  <h3>Provider compaction</h3>
+  <p>
+    OpenAI Responses models use OpenAI's own compaction for automatic, manual, and
+    recovery compaction, on both API-key and Codex subscription requests. Roder sends the
+    full conversation window with a compaction trigger as the final input item, then
+    stores the encrypted compaction boundary OpenAI returns and uses it on the next
+    request. Normal API-key requests also support OpenAI's server-side
+    <code>context_management</code> compaction.
+  </p>
+  <div class="callout">
+    Provider compaction does not fall back to Roder's local summaries. If OpenAI returns an
+    error, the error is surfaced. Which models support it is decided by OpenAI, including
+    models that are not in Roder's catalog.
+  </div>
+
+  <h2>File-backed dynamic context</h2>
+  <p>
+    Some output is too big to keep inline, such as a long grep or a noisy build log. Roder
+    writes it to a <strong>context artifact</strong> and puts a short reference plus a
+    head/tail excerpt in the prompt:
+  </p>
+  <pre><code>[artifact: tool_output grep lines=842 bytes=49152 id=artifact-...]
+Use read_artifact, grep_artifact, or tail_artifact with artifact_id "artifact-..." to inspect more.</code></pre>
+  <p>The agent can then pull in only what it needs with three tools:</p>
+  <ul>
+    <li><code>read_artifact</code>: read a range with <code>start_line</code> and <code>limit</code>.</li>
+    <li><code>grep_artifact</code>: search with a literal <code>query</code>.</li>
+    <li><code>tail_artifact</code>: read the last lines.</li>
+  </ul>
+  <p>
+    Artifact kinds are <code>tool_output</code>, <code>command_stdout</code>,
+    <code>command_stderr</code>, <code>terminal_transcript</code>, <code>chat_history</code>,
+    <code>compaction_source</code>, and <code>context_provider_dump</code>.
+  </p>
+
+  <h3>Turning it on or off</h3>
+  <p>
+    It is on by default. Toggle it in the TUI under <strong>Ctrl+P</strong> &rarr;
+    <strong>Settings</strong> &rarr; <strong>File-backed dynamic context</strong>, or in
+    config:
+  </p>
+  <pre><code>[context]
+file_backed_dynamic_context = true</code></pre>
+  <p>
+    When it is off, Roder truncates inline and writes compact summaries without creating
+    new artifacts. You can also disable it for a single run:
+  </p>
+  <pre><code>RODER_DISABLE_CONTEXT_ARTIFACTS=1 roder
+RODER_FILE_BACKED_DYNAMIC_CONTEXT=false roder</code></pre>
+
+  <h3>Where artifacts live</h3>
+  <p>With the default JSONL session store, artifacts sit inside each thread directory:</p>
+  <pre><code>{`$RODER_DATA_DIR/threads/<thread-id>/artifacts/<turn-id>/<artifact-id>.txt
+$RODER_DATA_DIR/threads/<thread-id>/artifacts/<turn-id>/<artifact-id>.json`}</code></pre>
+  <p>
+    Without <code>RODER_DATA_DIR</code> the root is <code>~/.roder</code>. With the
+    PostgreSQL session store, artifacts are stored in PostgreSQL under the same tenant and
+    thread scope (see <a href="/docs/sessions/">Sessions</a>). Artifacts are addressed by
+    id within a thread; tools never take a filesystem path, and reads from another thread
+    are rejected.
+  </p>
+  <p>
+    <a href="/docs/app-server/">App-server</a> clients get <code>artifact/list</code>,
+    <code>artifact/read</code>, <code>artifact/grep</code>, <code>artifact/tail</code>, and
+    <code>artifact/delete</code>, all scoped by <code>threadId</code>. When
+    <code>command/exec</code> hits its output cap, the result includes
+    <code>stdoutArtifact</code> and <code>stderrArtifact</code> descriptors.
+  </p>
+
+  <h2>Lazy discovery of tools and skills</h2>
+  <p>
+    Large MCP servers, skill libraries, plugins, commands, and subagents can cost a lot of
+    prompt space if every schema is listed up front. Roder mirrors them into a file-backed
+    discovery catalog and keeps only short discovery guidance in the base prompt. The agent
+    looks things up when it needs them:
+  </p>
+  <ul>
+    <li><code>discovery.list</code>: compact summaries of catalog items.</li>
+    <li><code>discovery.search</code>: search by id, name, title, description, tags, or hints.</li>
+    <li><code>discovery.read</code>: read the detailed schema or instructions, in bounded pages, and <em>promote</em> the item so it is available for the rest of the thread.</li>
+  </ul>
+  <p>
+    Core coding tools stay statically available; discovery is for the long tail. The
+    catalog lives under <code>~/.roder/discovery/</code> and never stores secret values,
+    only metadata such as whether auth is required. Promotions are stored per thread.
+  </p>
+  <p>
+    App-server clients can manage the catalog with <code>discovery/refresh</code>,
+    <code>discovery/groups</code>, <code>discovery/search</code>, <code>discovery/read</code>,
+    <code>discovery/promote</code>, <code>discovery/promoted/list</code>, and
+    <code>discovery/promoted/clear</code>. For deferred tool loading in general, see
+    <a href="/docs/tool-search/">Tool search</a> and <a href="/docs/mcp/">MCP</a>.
+  </p>
+
+  <h2>Prompt admission</h2>
+  <p>
+    A related guarantee sits on the TUI side: a prompt you submit is never silently lost
+    or sent twice. The TUI keeps each submitted prompt, including images and its original
+    thread, until the backend returns an admission receipt.
+  </p>
+  <ul>
+    <li>Follow-ups queue while a turn is active, a request is pending, or a dialog (model picker, approval, plan exit, copy mode) is open. Each thread has its own queue.</li>
+    <li>A definite rejection keeps the exact input for <code>/retry</code>, in submission order. <code>/retry discard</code> drops the oldest retained input for the thread.</li>
+    <li>A lost, malformed, or timed-out response is treated as uncertain, not as a rejection. The TUI never resends it automatically; check thread history before retrying.</li>
+  </ul>
+  <div class="callout">
+    The queue is session state, not a durable outbox. Input the backend never accepted is
+    not recovered after you close the app.
+  </div>
+
+  <h2>Limits</h2>
+  <ul>
+    <li><code>model_context_window</code> only affects GPT models on the native OpenAI and Codex providers.</li>
+    <li>Token counts in context events are estimates.</li>
+    <li>Context artifacts are local to Roder's session store and are not shared across threads.</li>
+    <li>Lazy discovery does not yet hide core coding tools from the prompt.</li>
+  </ul>
+</DocsLayout>

@@ -1,0 +1,63 @@
+---
+// How skills from every source flow through one registry and reach a turn.
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 880 400" role="img" aria-labelledby="dg-skills-title">
+  <title id="dg-skills-title">
+    Skills from built-in, workspace, user, plugin, and package sources load into one registry.
+    Global skills are listed in the compact skill index; direct-only skills are injected only
+    when invoked by name or bound to a command.
+  </title>
+  <ArrowDefs />
+
+  <text class="dg-title" x="20" y="30">Skill sources</text>
+
+  <rect class="dg-box--muted" x="20" y="45" width="240" height="52" rx="8"></rect>
+  <text class="dg-label" x="36" y="68">Built-in</text>
+  <text class="dg-mono" x="36" y="86">roder-builtin://</text>
+
+  <rect class="dg-box--muted" x="20" y="109" width="240" height="52" rx="8"></rect>
+  <text class="dg-label" x="36" y="132">Workspace</text>
+  <text class="dg-mono" x="36" y="150">.agents/ .claude/ .cursor/</text>
+
+  <rect class="dg-box--muted" x="20" y="173" width="240" height="52" rx="8"></rect>
+  <text class="dg-label" x="36" y="196">User</text>
+  <text class="dg-mono" x="36" y="214">~/.codex/skills</text>
+
+  <rect class="dg-box--muted" x="20" y="237" width="240" height="52" rx="8"></rect>
+  <text class="dg-label" x="36" y="260">Marketplace plugins</text>
+  <text class="dg-mono" x="36" y="278">plugin://</text>
+
+  <rect class="dg-box--muted" x="20" y="301" width="240" height="52" rx="8"></rect>
+  <text class="dg-label" x="36" y="324">Packages</text>
+  <text class="dg-mono" x="36" y="342">package://&lt;id&gt;/</text>
+
+  <path class="dg-arrow" d="M260 71 C 290 71, 290 190, 318 190"></path>
+  <path class="dg-arrow" d="M260 135 C 290 135, 290 195, 318 195"></path>
+  <path class="dg-arrow" d="M260 199 L318 199"></path>
+  <path class="dg-arrow" d="M260 263 C 290 263, 290 203, 318 203"></path>
+  <path class="dg-arrow" d="M260 327 C 290 327, 290 208, 318 208"></path>
+
+  <rect class="dg-box--accent" x="320" y="150" width="210" height="100" rx="8"></rect>
+  <text class="dg-label" x="340" y="180">Skill registry</text>
+  <text class="dg-mono" x="340" y="204">[[skills.config]]</text>
+  <text class="dg-sub" x="340" y="224">enabled + exposure rules</text>
+
+  <path class="dg-arrow dg-arrow--teal" d="M530 180 C 560 180, 560 90, 588 90"></path>
+  <path class="dg-arrow dg-arrow--accent" d="M530 220 C 560 220, 560 230, 588 230"></path>
+
+  <rect class="dg-box--teal" x="590" y="60" width="270" height="60" rx="8"></rect>
+  <text class="dg-label" x="606" y="85">global</text>
+  <text class="dg-sub" x="606" y="105">listed in the compact skill index</text>
+
+  <rect class="dg-box--accent" x="590" y="200" width="270" height="60" rx="8"></rect>
+  <text class="dg-label" x="606" y="225">direct-only</text>
+  <text class="dg-mono" x="606" y="245">{"$name  ${name}  /command"}</text>
+
+  <path class="dg-arrow dg-arrow--teal" d="M860 90 H872 V345 H862"></path>
+  <path class="dg-arrow dg-arrow--accent" d="M725 260 V318"></path>
+
+  <rect class="dg-box--dark" x="590" y="320" width="270" height="50" rx="8"></rect>
+  <text class="dg-label dg-on-dark" x="606" y="350">Turn context</text>
+</svg>

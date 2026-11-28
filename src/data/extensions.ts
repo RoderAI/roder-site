@@ -20,6 +20,18 @@ export const categories: ExtensionCategory[] = [
       "Inference extensions install an InferenceEngine into the registry. The turn engine streams provider events (text, reasoning, tool calls) through the same interface regardless of vendor, so providers are swappable without touching the core loop.",
     extensions: [
       {
+        crate: "roder-ext-hopper",
+        provides: ["InferenceEngine(hopper)"],
+        how: "Hopper's OpenAI-compatible Chat Completions API at api.withhopper.com, authenticated with HOPPER_API_KEY. Built-in models are deepseek-v4.1-flash-1017 (default) and its abliterated variant: 1M-token context, tool calls, image input, and DeepSeek thinking efforts from none to max.",
+        install: "When configured",
+      },
+      {
+        crate: "roder-ext-synthetic",
+        provides: ["InferenceEngine(synthetic)"],
+        how: "Synthetic's OpenAI-compatible Chat Completions API with a user-supplied key (api_key_env = \"SYNTHETIC_API_KEY\"). Routes Roder's normal client-executed tool flow, streaming, and usage through Synthetic models such as syn:large:text.",
+        install: "When configured",
+      },
+      {
         crate: "roder-ext-openai-responses",
         provides: ["InferenceEngine({provider_id})"],
         how: "Generic OpenAI Responses API engine: streams /v1/responses and maps output items and deltas to inference events, including reasoning summaries, hosted web search, and opaque provider compaction items. Reused as the engine for xAI API-key, OpenRouter, Codex OAuth, and custom OpenAI-compatible providers. Codex defaults to GPT-6.1 Sol and includes GPT-6.1 Terra, GPT-6 Astra/Luna, and GPT-5.6 models. Roder's Ultra effort maps to the provider's max reasoning value.",
@@ -129,6 +141,32 @@ export const categories: ExtensionCategory[] = [
     ],
   },
   {
+    id: "agent-backends",
+    title: "Agent backends",
+    intro:
+      "A complete agent backend owns its own conversation, models, tools, and policy. Each one registers an AgentBackend service; the app-server maps Roder's thread, turn, event, and approval API onto it, so the TUI and Desktop work unchanged. Select one with --backend <id>.",
+    extensions: [
+      {
+        crate: "roder-ext-codex-backend",
+        provides: ["AgentBackend(codex)"],
+        how: "Runs a private Codex app-server over its stable stdio JSONL transport and delegates each turn to it. Codex owns inference and tools; Roder maps Codex threads, items, approvals, and model and reasoning discovery onto its own protocol.",
+        install: "When selected",
+      },
+      {
+        crate: "roder-ext-antigravity-backend",
+        provides: ["AgentBackend(antigravity)"],
+        how: "Uses a Google Antigravity subscription through the official agy acp runtime. The TUI offers a verified managed install and official Google sign-in on first run. Roder never extracts tokens and never falls back to API-key billing.",
+        install: "Opt-in feature",
+      },
+      {
+        crate: "roder-ext-claude-code-backend",
+        provides: ["AgentBackend(claude-code)"],
+        how: "Drives the installed interactive Claude Code CLI in a private PTY and terminal emulator owned by Roder. Assistant text, tool activity, trust and permission prompts, and Claude's own menus (/workflows, /tasks) appear in Roder's UI, with resumable threads and no tmux dependency.",
+        install: "When selected",
+      },
+    ],
+  },
+  {
     id: "image-generation",
     title: "Image generation",
     intro: "Image providers share the media request and artifact store across the CLI, TUI, tools and app-server clients. Image model selection is separate from chat inference.",
@@ -200,6 +238,12 @@ export const categories: ExtensionCategory[] = [
       "Memory extensions bundle three services: a MemoryStore for persistence, a ContextProvider that injects recalled records into turns, and a ToolProvider with memory CRUD and search tools. Only one memory backend is active at a time, chosen by RODER_MEMORY_BACKEND.",
     extensions: [
       {
+        crate: "roder-ext-disk-context",
+        provides: ["Support library (no manifest)"],
+        how: "A library that reads workspace files and local disk context into Roder sessions. The stock registry does not install it; file-backed context artifacts are handled by the core context system.",
+        install: "Library",
+      },
+      {
         crate: "roder-ext-memory",
         provides: [
           "MemoryStore(sqlite-memory)",
@@ -238,6 +282,12 @@ export const categories: ExtensionCategory[] = [
       "Thread stores persist sessions, turn items, and events so resumes, forks, replays, and evals all read the same durable record.",
     extensions: [
       {
+        crate: "roder-ext-mysql-session",
+        provides: ["SessionStore(mysql)"],
+        how: "MySQL port of the PostgreSQL session store: tenant-scoped thread metadata, events, item events, extension state, and context artifacts, with timestamps stored as unix microseconds to avoid MySQL TIMESTAMP range and timezone pitfalls.",
+        install: "When configured",
+      },
+      {
         crate: "roder-ext-jsonl-thread-store",
         provides: ["ThreadStore(jsonl-thread-store)"],
         how: "Append-only JSONL event logs per thread under {roder_home}/threads/{thread_id}/, with a thread-index.json for listing, plus archive and restore support. The runtime keeps compaction boundaries and redacted lifecycle extension records so resumes can continue from compact state and flag interrupted turns that need recovery. The default store.",
@@ -257,6 +307,12 @@ export const categories: ExtensionCategory[] = [
     intro:
       "Web search uses a canonical router plus optional provider-specific tools. The router exposes one unified web_search tool; namespaced mode installs the per-provider tools directly.",
     extensions: [
+      {
+        crate: "roder-ext-synthetic-search",
+        provides: ["web_search backend (synthetic)"],
+        how: "Wraps Synthetic's /v2/search HTTP API as a backend for the shared web_search tool.",
+        install: "When configured",
+      },
       {
         crate: "roder-ext-web-search",
         provides: ["ToolProvider(web-search)"],
@@ -295,6 +351,24 @@ export const categories: ExtensionCategory[] = [
     intro:
       "ToolProvider extensions add callable tools to the registry; the policy layer governs every invocation. This group also covers version control and workspace fork providers.",
     extensions: [
+      {
+        crate: "roder-ext-cua",
+        provides: ["cua_* desktop tools"],
+        how: "Desktop computer use through Cua Driver: a Linux runner or the local macOS desktop, chosen explicitly with no implicit fallback. Tools stay off until [cua] enabled = true.",
+        install: "Opt-in config",
+      },
+      {
+        crate: "roder-ext-browser-use",
+        provides: ["browser_use_* tools"],
+        how: "Runs the open-source browser-use MCP server (uvx --from 'browser-use[cli]' browser-use --mcp) over stdio. It starts on the first tool call with an allowlisted environment and stops with its browser when Roder exits.",
+        install: "When enabled",
+      },
+      {
+        crate: "roder-ext-github-review",
+        provides: ["Review publisher(github)"],
+        how: "Turns the structured findings of the read-only /review sub-turn into one GitHub pull-request review: a summary plus inline comments anchored to the diff. Publishes through the gh CLI (reusing gh auth) or REST with GITHUB_TOKEN, set by [review.publishers.github].mode.",
+        install: "When configured",
+      },
       {
         crate: "roder-ext-jev",
         provides: ["ToolProvider(jev)"],
@@ -496,6 +570,12 @@ export const categories: ExtensionCategory[] = [
       "These crates round out the extension system: one bridges out-of-process extensions, the others are libraries without runtime manifests of their own.",
     extensions: [
       {
+        crate: "roder-extension-host",
+        provides: ["Default registry builder"],
+        how: "Composes the stock extension set into the runtime registry (build_default_registry). Its Cargo features decide which extensions a distribution contains: base is what the released binary ships, full enables everything.",
+        install: "Library",
+      },
+      {
         crate: "roder-ext-process-host",
         provides: ["Dynamic: bridges any child-declared service"],
         how: "Spawns child processes declared in [[process_extensions]] config and speaks newline-delimited JSON-RPC over stdio, bridging the child's declared services (inference engines, event sinks, dispatchers, task executors) into the registry. This is how extensions written in any language plug in.",
@@ -510,3 +590,48 @@ export const categories: ExtensionCategory[] = [
     ],
   },
 ];
+
+// Crates left out of the released `base` binary. Build with the Cargo feature (or `--features full`)
+// to include them; Roder Desktop embeds the full build.
+export const optInFeatures: Record<string, string> = {
+  "roder-ext-vertex": "vertex",
+  "roder-ext-opencode": "opencode",
+  "roder-ext-fireworks": "fireworks",
+  "roder-ext-poolside": "poolside",
+  "roder-ext-cursor": "cursor",
+  "roder-ext-xiaomi-mimo": "xiaomi-mimo",
+  "roder-ext-kimi-code": "kimi-code",
+  "roder-ext-synthetic": "synthetic",
+  "roder-ext-deepseek": "deepseek",
+  "roder-ext-hopper": "hopper",
+  "roder-ext-antigravity-backend": "antigravity",
+  "roder-ext-webwright": "webwright",
+  "roder-ext-chrome": "chrome",
+  "roder-ext-jev": "jev",
+  "roder-ext-browser-use": "browser-use",
+  "roder-ext-zerolang": "zerolang",
+  "roder-ext-memory": "memory",
+  "roder-ext-honcho": "honcho",
+  "roder-ext-knowledge-md": "knowledge",
+  "roder-ext-openai-embeddings": "embeddings",
+  "roder-ext-google-embeddings": "embeddings",
+  "roder-ext-zeroentropy-embeddings": "embeddings",
+  "roder-ext-openai-images": "images",
+  "roder-ext-google-images": "images",
+  "roder-ext-openai-speech": "speech",
+  "roder-ext-google-speech": "speech",
+  "roder-ext-firecrawl-search": "firecrawl-search",
+  "roder-ext-parallel-search": "parallel-search",
+  "roder-ext-perplexity-search": "perplexity-search",
+  "roder-ext-synthetic-search": "synthetic-search",
+  "roder-ext-mysql-session": "mysql-session",
+  "roder-ext-postgres-session": "postgres-session",
+  "roder-ext-runner-blaxel": "hosted-runners",
+  "roder-ext-runner-cloudflare": "hosted-runners",
+  "roder-ext-runner-daytona": "hosted-runners",
+  "roder-ext-runner-e2b": "hosted-runners",
+  "roder-ext-runner-modal": "hosted-runners",
+  "roder-ext-runner-runloop": "hosted-runners",
+  "roder-ext-runner-sprites": "hosted-runners",
+  "roder-ext-runner-vercel": "hosted-runners",
+};

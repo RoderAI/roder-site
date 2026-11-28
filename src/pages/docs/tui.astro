@@ -118,6 +118,112 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     Decoding and rendering are bounded; overlays suspend image placements.
     Remote or unknown paths are not treated as files on the host.
   </p>
+  <h2>Themes</h2>
+  <p>
+    The TUI is styled by a small CSS engine (the <code>roder-theme</code> crate). Drop a
+    <code>.css</code> file into <code>~/.roder/themes/</code>, press Ctrl+P, choose
+    <strong>Themes</strong>, and pick it. The screen restyles on the next frame and the
+    choice is saved to <code>~/.roder/state.toml</code>. Re-picking the same theme
+    reloads the file, so you can edit and refresh without restarting.
+  </p>
+  <pre><code>{`mkdir -p ~/.roder/themes
+cat > ~/.roder/themes/my-theme.css <<'CSS'
+:root {
+    --accent: #ff8a00;
+    --error: #d96666;
+}
+
+.timeline-thinking { display: none; }
+.error             { color: var(--error); font-weight: bold; }
+CSS`}</code></pre>
+  <p>
+    Roder looks for themes in <code>~/.roder/themes/</code>, in the project's
+    <code>.roder/themes/</code>, and in a <code>themes/</code> directory in the current
+    directory (the Roder repo ships ten there: <code>default</code>, <code>midnight</code>,
+    <code>solarized</code>, <code>minimal</code>, <code>high-contrast</code>,
+    <code>gruvbox</code>, <code>dracula</code>, <code>tokyo-night</code>, <code>light</code>
+    and <code>focus</code>). Themes from installed packages are found too. When two files
+    share a basename, the project file wins over the user file. The
+    <code>ROADER_THEME</code> environment variable (note the spelling) picks a theme by
+    basename and takes precedence over the saved choice.
+  </p>
+  <p>
+    The easiest way to retheme is to override palette variables on <code>:root</code>,
+    such as <code>--text</code>, <code>--muted</code>, <code>--accent</code>,
+    <code>--border</code>, <code>--error</code>, the <code>--diff-*</code> colors, the
+    <code>--mode-*</code> colors and <code>--selection-bg</code>. Anything you don't set
+    falls back to the compiled-in palette. <code>themes/default.css</code> declares every
+    variable. Colors can be hex, <code>rgb()</code>, <code>ansi(n)</code>, a named color,
+    <code>reset</code>, or <code>var(--name)</code>.
+  </p>
+  <ul>
+    <li><strong>Selectors:</strong> <code>#id</code>, <code>.class</code>, <code>[data-*]</code> attributes, comma groups, and descendant and child combinators. Pseudo-classes such as <code>:hover</code> are parsed but don't match anything yet.</li>
+    <li><strong>Properties:</strong> <code>color</code>, <code>background</code>/<code>background-color</code>, <code>font-weight</code>, <code>font-style</code>, <code>text-decoration</code>, <code>display: none</code>, and border shape through <code>border-style</code>, <code>border-radius</code> or the <code>border</code> shorthand. Other properties are parsed but have no effect.</li>
+    <li><strong>Background:</strong> by default Roder paints nothing behind the TUI, so your terminal's background and transparency show through. Set <code>:root {"{"} background: #1a1b26; {"}"}</code> to paint one.</li>
+    <li><strong>Borders</strong> apply to every framed widget at once, for example <code>:root {"{"} border-style: double; {"}"}</code>.</li>
+    <li><strong>Hiding:</strong> <code>display: none</code> works only on timeline classes: <code>.timeline-thinking</code>, <code>.timeline-system</code>, <code>.timeline-error</code>, <code>.timeline-tool</code>, <code>.timeline-assistant</code> and <code>.timeline-user</code>.</li>
+  </ul>
+  <p>
+    A file with a parse error is rejected as a whole and Roder keeps the previous theme.
+    <code>#rrggbb</code> colors need a truecolor terminal; use <code>ansi(n)</code> on
+    256-color terminals. Themes can't suppress behavior: hiding an approval dialog's
+    rendering doesn't stop the approval from being requested. The full selector and
+    variable reference is in
+    <a href="https://github.com/RoderAI/roder/blob/master/docs/roder-tui-theming.md">roder-tui-theming.md</a>.
+  </p>
+
+  <h2>Keyboard shortcuts</h2>
+  <p>
+    Press <code>?</code> to see the shortcuts for the current context. Keyboard actions
+    mirror the mouse, so anything clickable can be reached without one.
+  </p>
+  <table>
+    <thead><tr><th>Action</th><th>Keys</th></tr></thead>
+    <tbody>
+      <tr><td>Settings and menus (palette)</td><td><code>ctrl+p</code></td></tr>
+      <tr><td>Cycle policy mode (<code>default</code>, <code>accept_all</code>, <code>plan</code>, <code>bypass</code>)</td><td><code>shift+tab</code></td></tr>
+      <tr><td>Move focus to the next or previous region</td><td><code>tab</code>, <code>shift+tab</code></td></tr>
+      <tr><td>Queue a prompt while a turn runs</td><td><code>tab</code> (composer has content)</td></tr>
+      <tr><td>Steer the running turn</td><td><code>enter</code> (while a turn is active)</td></tr>
+      <tr><td>Expand a tool call, fold a long message</td><td><code>enter</code></td></tr>
+      <tr><td>Open a focused URL or file reference</td><td><code>enter</code>, <code>o</code></td></tr>
+      <tr><td>Copy selection, paste it to the composer</td><td><code>c</code>, <code>p</code></td></tr>
+      <tr><td>Approve or reject the focused diff hunk</td><td><code>a</code>, <code>r</code></td></tr>
+      <tr><td>Toggle events</td><td><code>ctrl+l</code></td></tr>
+      <tr><td>Interrupt or exit / exit</td><td><code>esc</code> / <code>ctrl+c</code></td></tr>
+      <tr><td>Scroll / fast scroll</td><td>mouse wheel / <code>ctrl</code> + wheel</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Keymap customization</h2>
+  <p>
+    The config file has a <code>[tui.keymap]</code> table that maps action ids to lists
+    of keys:
+  </p>
+  <pre><code>{`[tui.keymap]
+"palette/open" = ["ctrl+k"]
+"selection/copy" = ["y"]`}</code></pre>
+  <p>
+    Action ids include <code>palette/open</code>, <code>mode/cycle</code>,
+    <code>region/focus_next</code>, <code>region/focus_previous</code>,
+    <code>tool_call/expand</code>, <code>tool_call/collapse</code>, <code>url/open</code>,
+    <code>file_ref/open</code>, <code>message/fold</code>, <code>selection/copy</code>,
+    <code>selection/paste_to_composer</code>, <code>diff/approve_hunk</code>,
+    <code>diff/reject_hunk</code>, and the <code>workflow/*</code> actions. An entry
+    replaces all default keys for that action. Unknown action ids are ignored.
+  </p>
+  <div class="callout">
+    <strong>Not wired up yet in 0.4.26.</strong> Roder reads <code>[tui.keymap]</code> and
+    builds the keymap from it, but the TUI's key handlers don't consult that keymap yet,
+    so the default keys above still apply.
+  </div>
+  <p>
+    The shell used for command execution is set separately, under <code>[tools]</code>
+    (also available in the Ctrl+P settings menu):
+  </p>
+  <pre><code>{`[tools]
+shell = "zsh"`}</code></pre>
+
   <p>
     See the <a href="https://github.com/RoderAI/roder/blob/master/docs/prompt-admission.md">prompt recovery rules</a>
     and <a href="https://github.com/RoderAI/roder/blob/master/docs/tui-source-copy.md">source-copy controls</a>

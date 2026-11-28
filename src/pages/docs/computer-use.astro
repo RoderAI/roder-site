@@ -1,0 +1,241 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocFigure from "../../components/DocFigure.astro";
+import ComputerUseSurfaces from "../../components/diagrams/ComputerUseSurfaces.astro";
+---
+
+<DocsLayout
+  title="Computer use & browser agents"
+  eyebrow="Capabilities"
+  description="Drive native desktop apps with the cua tools, use OpenAI's native computer tool, and pick between Roder's browser tool families."
+>
+  <p>
+    Roder can operate software the way a person does: look at a screen, then click,
+    type and drag. There are two kinds of surface. The <code>cua_*</code> desktop
+    tools drive native applications (and a browser) on a real graphical desktop.
+    The browser families (native OpenAI computer use, Chrome, Jev, browser-use and
+    Webwright) each drive a browser in a different way. Every one of them runs
+    through Roder's normal policy modes and approvals.
+  </p>
+
+  <DocFigure caption="The cua desktop tools ship in the released base build. The browser families need an opt-in build feature. Several families can be enabled at once.">
+    <ComputerUseSurfaces />
+  </DocFigure>
+
+  <h2>What is in your build</h2>
+  <p>
+    Since 0.4.24, every opt-in extension is a Cargo feature, and the released
+    <code>roder</code> binary ships a focused <code>base</code> build. The cua desktop
+    tools are part of <code>base</code> again since 0.4.25. Chrome, Jev, browser-use
+    and Webwright are not. Native computer use is registered by the Chrome extension,
+    so it needs the <code>chrome</code> feature too. To get them, build with the
+    matching feature (<code>chrome</code>, <code>jev</code>, <code>browser-use</code>,
+    <code>webwright</code>) or with <code>--features full</code>. Roder Desktop embeds
+    the <code>full</code> build. If you configure something your build doesn't include,
+    Roder fails with a "not built into this Roder distribution" error instead of
+    ignoring the setting.
+  </p>
+
+  <h2>Desktop computer use with cua</h2>
+  <p>
+    The <code>cua_*</code> tools use
+    <a href="https://cua.ai/" rel="noopener">Cua Driver</a> to see and control native
+    windows: list apps and windows, capture a window's screenshot and accessibility
+    tree, then click, drag, scroll, press keys, type and set values. They are off by
+    default. Turn them on in <code>~/.roder/config.toml</code>:
+  </p>
+  <pre><code>{`[cua]
+enabled = true
+backend = "runner"        # or "local-macos"
+timeout_ms = 45000        # 1000 to 120000
+max_image_dimension = 1280  # 0 for native pixels, at most 4096`}</code></pre>
+  <p>
+    Unknown keys in <code>[cua]</code> are rejected. <code>program</code> is an optional
+    trusted absolute path to the driver client. It defaults to
+    <code>/opt/roder-cua/bin/cua-call</code> for <code>runner</code> and to
+    <code>/Applications/CuaDriver.app/Contents/MacOS/cua-driver</code> for
+    <code>local-macos</code>.
+  </p>
+
+  <h3>Backends</h3>
+  <ul>
+    <li>
+      <strong><code>runner</code> (default):</strong> a graphical sandbox that the
+      thread's runner owns. The tested profile is Linux x86_64 with XFCE on X11, AT-SPI
+      and Cua Driver 0.34.0, installed with the repo's
+      <code>examples/cua-linux</code> fixture. You bind the thread to that sandbox
+      through <code>thread/start</code> (for example a Blaxel runner), and its credentials
+      come from the runner's existing environment variables, never from
+      <code>runner.config</code>. A remote coding image with no graphical session can't
+      run desktop tools.
+    </li>
+    <li>
+      <strong><code>local-macos</code>:</strong> your physical Mac desktop, through the
+      signed <strong>CuaDriver.app 0.34.0</strong> installed with the
+      <code>examples/cua-macos</code> fixture. You grant its Accessibility, Screen
+      Recording and capture permissions yourself and launch its daemon. Roder never
+      starts a daemon or grants permissions; it only runs short <code>call</code>
+      clients against the app's socket. The qualified platform is Apple Silicon on
+      macOS 26.6.2. Use one Roder process for local desktop automation, because other
+      processes and your own input share the same desktop.
+    </li>
+  </ul>
+  <p>
+    Neither backend falls back to the other. A local macOS contributor refuses remote
+    runner threads, and the runner contributor refuses threads with no runner binding.
+  </p>
+
+  <h3>Desktop tools</h3>
+  <table>
+    <thead><tr><th>Tools</th><th>What they do</th></tr></thead>
+    <tbody>
+      <tr><td><code>cua_list_apps</code>, <code>cua_list_windows</code></td><td>Discover applications and exact native windows.</td></tr>
+      <tr><td><code>cua_launch_app</code></td><td>macOS only: launch an installed bundle ID without activating it.</td></tr>
+      <tr><td><code>cua_get_window_state</code></td><td>Window PNG, accessibility tree, and capture and element handles.</td></tr>
+      <tr><td><code>cua_get_desktop_state</code></td><td>Full desktop PNG and capture handle.</td></tr>
+      <tr><td><code>cua_click</code>, <code>cua_drag</code>, <code>cua_scroll</code></td><td>Element or pixel clicks (1 to 3 clicks, any button), atomic drags, line or page scrolling.</td></tr>
+      <tr><td><code>cua_press_key</code>, <code>cua_type_text</code>, <code>cua_set_value</code></td><td>Keys and chords, text insertion, and exact replacement of an editable's value.</td></tr>
+      <tr><td><code>cua_move_cursor</code>, <code>cua_bring_to_front</code>, <code>cua_set_window_frame</code></td><td>Cursor movement, explicit activation, moving and resizing windows.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    The agent discovers a window first, observes it, then acts on it. Element tokens and
+    capture IDs are opaque handles bound to the thread, the runner and that exact
+    capture. Stale handles, coordinates outside the image, and handles from another
+    thread fail before any input is sent. Every input result includes an after-action
+    screenshot. Background input is the default; foreground delivery has to be asked
+    for explicitly.
+  </p>
+
+  <h3>Safety behavior</h3>
+  <ul>
+    <li><strong>Plan mode</strong> allows observation and denies all desktop input, including scrolling, cursor movement and activation. The check repeats right before dispatch.</li>
+    <li><strong>Default mode</strong> asks for approval on each input. Accept All and Bypass follow Roder's usual policy.</li>
+    <li>Refused or uncertain input is never retried automatically. After a timeout or disconnect, the agent observes again instead of repeating the action.</li>
+    <li>Desktop content is treated as untrusted. PNGs are validated before use.</li>
+  </ul>
+
+  <h3>Browsers on the cua desktop</h3>
+  <p>
+    Enabling <code>[cua]</code> also gives the agent browser tools that use Cua Driver on
+    the same desktop: <code>cua_get_browser_state</code>, <code>cua_browser_prepare</code>,
+    <code>cua_browser_navigate</code>, <code>cua_browser_click</code>,
+    <code>cua_browser_type</code> and <code>cua_end_browser_session</code>. The agent binds
+    an observed browser window, picks a tab, and acts on semantic refs from a fresh
+    snapshot. <code>cua_browser_prepare</code> can launch an isolated profile
+    (<code>isolated_new</code> or <code>isolated_named</code>) or attach an existing one.
+  </p>
+  <p>
+    Attaching an existing, signed-in profile is <strong>disabled by default</strong>.
+    It needs both <code>allow_existing_browser_profile = true</code> in <code>[cua]</code>
+    and a separate <code>existing-profile</code> grant given to the driver when its daemon
+    launches. Roder configuration and tool approval can't supply that driver grant.
+    <code>cua_end_browser_session</code> deletes <code>isolated_new</code> profiles and
+    revokes the attachment, but it does not turn off Chrome's remote-debugging setting.
+  </p>
+
+  <h2>Native OpenAI computer use</h2>
+  <p>
+    Roder supports the Responses API's built-in <code>computer</code> tool. The model
+    sends a batch of actions (<code>click</code>, <code>double_click</code>,
+    <code>drag</code>, <code>move</code>, <code>scroll</code>, <code>keypress</code>,
+    <code>type</code>, <code>wait</code>, <code>screenshot</code>); Roder runs the batch
+    once in Chrome over CDP and returns a fresh screenshot. Point it at a running Chrome
+    DevTools endpoint and a start page:
+  </p>
+  <pre><code>{`export RODER_COMPUTER_USE_CDP_URL=http://127.0.0.1:9222
+export RODER_COMPUTER_USE_URL=https://example.com`}</code></pre>
+  <p>
+    It works only with the <code>openai</code> provider and an OpenAI API key; the
+    runtime advertises <code>computer</code> to no other provider. A Codex sign-in does
+    not work: the Codex endpoint rejects the tool type. Screenshots show the page
+    viewport only, without tabs or the address bar. Each thread owns one page target,
+    and targets share the browser's profile and cookies, so supply an isolated browser
+    if you need isolation. Plan mode denies input; <code>screenshot</code> and
+    <code>wait</code> stay available.
+  </p>
+
+  <h2>Choosing a browser family</h2>
+  <table>
+    <thead><tr><th>Family</th><th>Which browser</th><th>Best for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/docs/chrome/"><code>chrome_*</code></a></td><td>Your own Chrome through the paired extension, or Roder Desktop's integrated browser over CDP.</td><td>Work that needs your signed-in session; console and network debugging.</td></tr>
+      <tr><td><a href="/docs/browser-decisions/"><code>jev_browse</code></a></td><td>Chrome over CDP, started by Roder or given by <code>JEV_CDP_URL</code>. Needs <code>JEV_API_KEY</code>.</td><td>Handing one bounded goal to a fast goal-directed agent in a single call.</td></tr>
+      <tr><td><code>browser_use_*</code></td><td>A separate browser that browser-use launches with its own profile.</td><td>Step-by-step control of a fresh, isolated browser.</td></tr>
+      <tr><td><code>webwright.*</code></td><td>Playwright scripts that Roder writes and runs.</td><td>Repeatable or evidence-producing flows.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    When a turn offers two or more of these families, Roder adds a short "Browser Tool
+    Routing" block to the instructions with one line per family. It tells the model
+    that any family can fail at call time and to try another one then, but never to use
+    another family to get around a site's refusal of automated access.
+  </p>
+
+  <h2>browser-use</h2>
+  <p>
+    The browser-use provider runs the open-source
+    <a href="https://github.com/browser-use/browser-use" rel="noopener">browser-use</a>
+    MCP server with <code>uvx</code> and exposes its tools as <code>browser_use_*</code>.
+    It is off by default. Enable it for one session or always:
+  </p>
+  <pre><code>{`roder --browser-use
+roder exec --browser-use "open example.com and tell me the heading"`}</code></pre>
+  <pre><code>{`[browser_use]
+enabled = true
+headless = false                      # default: a visible window you can watch
+package = "browser-use[cli]==0.13.10"  # the release Roder's tool table matches`}</code></pre>
+  <p>
+    Nothing starts until the first <code>browser_use_*</code> call, which launches the
+    server (the first launch downloads browser-use into uv's cache and can take a
+    minute). Each thread gets its own server, browser and private temporary profile.
+    Roder turns off browser-use telemetry and passes the server only an allowlisted
+    environment plus your OpenAI and Anthropic keys. Two tools,
+    <code>browser_use_extract_content</code> and <code>browser_use_agent</code>, run an
+    LLM inside the server and need <code>OPENAI_API_KEY</code>; the direct-control tools
+    work without a key.
+  </p>
+
+  <h2>Webwright</h2>
+  <p>
+    Webwright is Roder's first-party take on Microsoft's Webwright workflow. Instead of
+    live browser tools, the agent writes a Playwright script into a workspace under
+    <code>.roder/webwright/&lt;task-id&gt;/</code>, runs it, and keeps the log and
+    screenshots of every run as evidence. <code>/webwright:run</code> solves one task;
+    <code>/webwright:craft</code> produces a reusable, parameterized CLI script.
+  </p>
+  <pre><code>{`roder webwright setup --browser chromium
+roder webwright run "Open the fixture page"
+roder webwright craft "Download the report for account 123"
+roder webwright verify .roder/webwright/fixture-page`}</code></pre>
+  <p>
+    In the TUI, <code>/webwright inspect &lt;workspace&gt;</code> shows the latest run's
+    screenshots, log tail and verification status. Scripts run through the current
+    process policy, time out after 60 seconds by default, and are killed with their
+    process group on timeout or cancellation.
+  </p>
+
+  <h2>Screenshots and models</h2>
+  <p>
+    The <code>chrome_*</code>, <code>jev_tab_*</code>, <code>browser_use_*</code> and
+    <code>cua_*</code> tools return screenshots. Only engines that accept images in tool
+    results see them: the OpenAI Responses family (OpenAI, Codex, OpenRouter, Fireworks,
+    custom Responses providers and image-capable xAI models), Anthropic and Gemini. On
+    other engines the result ends with a note that the screenshot isn't shown, and tools
+    whose only output is an image are not offered.
+  </p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>The Linux cua profile is qualified on X11. Native Wayland is not qualified.</li>
+    <li>On Linux, the pinned Cua 0.34 driver can truncate multibyte typing, so Roder rejects Unicode <code>cua_type_text</code> and typing into multi-window apps. Use <code>cua_set_value</code> for full Unicode.</li>
+    <li>Page text and images from any of these tools are untrusted content, not instructions.</li>
+    <li>For hosted apps that want to run browser tools in their own UI, see the external-tool executor contract in <a href="https://github.com/RoderAI/roder/blob/master/docs/browser-external-tools.md">browser-external-tools.md</a>.</li>
+  </ul>
+  <p>
+    Full references: <a href="https://github.com/RoderAI/roder/blob/master/docs/cua-computer-use.md">cua computer use</a>,
+    <a href="https://github.com/RoderAI/roder/blob/master/docs/native-computer-use.md">native computer use</a>,
+    <a href="https://github.com/RoderAI/roder/blob/master/docs/roder-browser-use-provider.md">browser-use provider</a> and
+    <a href="https://github.com/RoderAI/roder/blob/master/docs/roder-webwright-browser-agent.md">Webwright</a>.
+  </p>
+</DocsLayout>

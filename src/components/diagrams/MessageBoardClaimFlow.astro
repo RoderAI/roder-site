@@ -1,0 +1,58 @@
+---
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 900 340" role="img" aria-labelledby="mbc-title mbc-desc">
+  <title id="mbc-title">Claim and handoff flow on the agent message board</title>
+  <desc id="mbc-desc">
+    The lead posts claimable work. One agent wins the claim, can release it back to open
+    work or hand it off to a peer, and the current owner completes it with evidence.
+    Handoffs send a mailbox notice to the new owner, and the board is saved with the team.
+  </desc>
+  <ArrowDefs />
+
+  <text class="dg-title" x="20" y="40">agent_message_board work lifecycle</text>
+
+  <rect class="dg-box--accent" x="20" y="80" width="130" height="70" rx="8"></rect>
+  <text class="dg-label" x="85" y="108" text-anchor="middle">Lead posts</text>
+  <text class="dg-mono" x="85" y="130" text-anchor="middle">claimable: true</text>
+
+  <rect class="dg-box" x="210" y="80" width="120" height="70" rx="8"></rect>
+  <text class="dg-label" x="270" y="108" text-anchor="middle">Open work</text>
+  <text class="dg-sub" x="270" y="130" text-anchor="middle">in a channel</text>
+
+  <rect class="dg-box--teal" x="390" y="80" width="130" height="70" rx="8"></rect>
+  <text class="dg-label" x="455" y="108" text-anchor="middle">Owned by A</text>
+  <text class="dg-sub" x="455" y="130" text-anchor="middle">one claim wins</text>
+
+  <rect class="dg-box--teal" x="580" y="80" width="130" height="70" rx="8"></rect>
+  <text class="dg-label" x="645" y="108" text-anchor="middle">Owned by B</text>
+  <text class="dg-sub" x="645" y="130" text-anchor="middle">target from A</text>
+
+  <rect class="dg-box--accent" x="770" y="80" width="110" height="70" rx="8"></rect>
+  <text class="dg-label" x="825" y="108" text-anchor="middle">Completed</text>
+  <text class="dg-sub" x="825" y="130" text-anchor="middle">with evidence</text>
+
+  <text class="dg-mono" x="180" y="106" text-anchor="middle">post</text>
+  <path class="dg-arrow" d="M152 120 L206 120"></path>
+  <text class="dg-mono" x="360" y="106" text-anchor="middle">claim</text>
+  <path class="dg-arrow" d="M332 120 L386 120"></path>
+  <text class="dg-mono" x="550" y="106" text-anchor="middle">handoff</text>
+  <path class="dg-arrow dg-arrow--teal" d="M522 120 L576 120"></path>
+  <text class="dg-mono" x="740" y="106" text-anchor="middle">complete</text>
+  <path class="dg-arrow dg-arrow--accent" d="M712 120 L766 120"></path>
+
+  <path class="dg-arrow dg-arrow--dashed" d="M455 150 C455 200 270 200 270 154"></path>
+  <text class="dg-mono" x="362" y="214" text-anchor="middle">release</text>
+
+  <rect class="dg-box--dark" x="20" y="245" width="330" height="70" rx="8"></rect>
+  <text class="dg-label dg-on-dark" x="185" y="273" text-anchor="middle">Saved with the team</text>
+  <text class="dg-sub dg-on-dark" x="185" y="295" text-anchor="middle">posts, subscriptions, claims survive restart</text>
+  <path class="dg-arrow dg-arrow--dashed" d="M85 150 L85 241"></path>
+
+  <rect class="dg-box--muted" x="420" y="245" width="460" height="70" rx="8"></rect>
+  <text class="dg-label" x="650" y="270" text-anchor="middle">Mailbox notices</text>
+  <text class="dg-sub" x="650" y="290" text-anchor="middle">post: subscribers and notify targets, once per post</text>
+  <text class="dg-sub" x="650" y="307" text-anchor="middle">handoff: the new owner, directly</text>
+  <path class="dg-arrow dg-arrow--teal dg-arrow--dashed" d="M645 150 L645 241"></path>
+</svg>

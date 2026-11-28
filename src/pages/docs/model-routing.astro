@@ -1,0 +1,276 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocFigure from "../../components/DocFigure.astro";
+import ModelRoutingDiagram from "../../components/diagrams/ModelRoutingDiagram.astro";
+---
+
+<DocsLayout
+  title="Model profiles & routing"
+  eyebrow="Runtime"
+  description="Per-model harness profiles, adaptive Auto routing, reasoning efforts, the eval speed policy, and OpenAI service tiers."
+>
+  <p>
+    Roder lets you tune how it drives each model and, optionally, pick the model per call.
+    <strong>Model profiles</strong> adjust harness behavior for a specific model.
+    <strong>Inference routing</strong> chooses a provider, model, and reasoning effort for
+    each call when you select an Auto option. <strong>Reasoning efforts</strong>, the
+    <strong>speed policy</strong>, and <strong>service tiers</strong> control how hard and
+    how fast the chosen model works.
+  </p>
+
+  <DocFigure caption="How one model call is configured: manual choices skip the router; Auto runs the router and falls back to the baseline if its pick is unusable. Reasoning and service tier are resolved afterwards.">
+    <ModelRoutingDiagram />
+  </DocFigure>
+
+  <h2>Model profiles</h2>
+  <p>
+    A model profile is a set of data-backed hints about how the harness should work with
+    one model. Built-in profiles come from Roder's model catalog; you can override any
+    field per model. A profile controls:
+  </p>
+  <ul>
+    <li><code>provider_family</code>: <code>openai</code>, <code>anthropic</code>, <code>gemini</code>, <code>xai</code>, <code>opencode</code>, <code>poolside</code>, or <code>mock</code>.</li>
+    <li><code>edit_tool</code>: which file-edit tool shape the model gets, <code>patch</code> or <code>edit</code> (see <a href="/docs/edit-tools/">Edit tools</a>).</li>
+    <li><code>schema_policy</code>: how tool schemas are shaped, <code>standard_required_first</code> or <code>required_first_flat</code>.</li>
+    <li><code>instruction_overlay</code>: <code>standard</code>, <code>literal_tool_outputs</code>, or <code>intuitive_context</code>.</li>
+    <li><code>parallel_tool_calls</code>: whether the model may issue tool calls in parallel.</li>
+    <li><code>auto_compact_token_limit</code>: when to compact for this model (see <a href="/docs/context/">Context &amp; compaction</a>).</li>
+    <li><code>reasoning</code>: an effort for each turn phase: <code>orientation</code>, <code>execution</code>, <code>verification</code>, <code>recovery</code>.</li>
+  </ul>
+
+  <h3>Overriding a profile</h3>
+  <p>Add a <code>[model_profiles."&lt;model&gt;"]</code> table to <code>~/.roder/config.toml</code>. Only the fields you set change:</p>
+  <pre><code>{`[model_profiles."gpt-5.5"]
+edit_tool = "patch"
+schema_policy = "required_first_flat"
+instruction_overlay = "literal_tool_outputs"
+parallel_tool_calls = true
+auto_compact_token_limit = 180000
+
+[model_profiles."gpt-5.5".reasoning]
+orientation = "high"
+execution = "low"
+verification = "high"
+recovery = "medium"`}</code></pre>
+  <p>Roder validates overrides at startup and refuses invalid ones:</p>
+  <ul>
+    <li>the model must exist in the catalog;</li>
+    <li><code>edit_tool</code> and <code>parallel_tool_calls = true</code> require a model that supports tools;</li>
+    <li>each reasoning effort must be one the model supports.</li>
+  </ul>
+  <p>
+    Image generation models such as <code>gpt-image-*</code> are not chat models. They
+    have no harness profile and are configured separately (see
+    <a href="/docs/media-generation/">Media generation</a>).
+  </p>
+
+  <h3>Comparing profiles</h3>
+  <p>The offline eval suite can run the same fixtures across every built-in profile:</p>
+  <pre><code>RODER_EVAL_OUTPUT_DIR=/tmp/roder-evals \
+  cargo run -p roder -- eval run evals/fixtures/model-profiles --offline --profiles all</code></pre>
+  <p>
+    The report includes <code>Model Profile Deltas</code> rows. Treat a change as an
+    improvement only when it fixes a failure class, or keeps quality the same while
+    reducing wall time, model calls, or tool calls. See <a href="/docs/evals/">Evals</a>.
+  </p>
+
+  <h2>Reasoning efforts</h2>
+  <p>Roder knows these effort names; each model advertises which ones it supports:</p>
+  <pre><code>none  minimal  low  medium  high  xhigh  max  ultra</code></pre>
+  <p>
+    For a manually selected model, Roder uses your configured <code>reasoning</code> if
+    the model supports it, otherwise the profile's <code>orientation</code> effort if
+    supported, otherwise the catalog default. Asking a model for an effort it does not
+    support is an error.
+  </p>
+  <h3>The <code>ultra</code> effort</h3>
+  <p>
+    Codex Sol and Terra models (for example <code>gpt-5.6-sol</code> and
+    <code>gpt-5.6-terra</code>) list <code>ultra</code>, described as maximum reasoning
+    with automatic task delegation. On the wire it is sent as <code>max</code>; Roder
+    additionally turns on its proactive multi-agent policy for the turn. To get the same
+    delegation without changing effort, or on a model that has no <code>ultra</code>
+    effort, use <a href="/docs/ultra-mode/">Ultra mode</a> (<code>/ultra</code>).
+  </p>
+
+  <h2>Inference routing (Auto)</h2>
+  <p>
+    Adaptive routing picks a provider, model, and reasoning effort for each model call.
+    It runs inside Roder; there is no proxy between Roder and the provider, and the router
+    never touches provider traffic. The bundled <code>roder-ext-inference-router</code>
+    extension registers a router called <code>local</code>. It decides from local turn
+    signals only and does not call a classifier model.
+  </p>
+
+  <h3>When routing applies</h3>
+  <ul>
+    <li>Only when you select an Auto option in the model picker, such as <strong>Auto: Coding</strong>.</li>
+    <li>Choosing a concrete model, or passing a per-turn provider or model override, bypasses routing.</li>
+    <li>If the router abstains, fails, or picks a model that is unavailable or cannot handle the turn, Roder keeps the baseline model and records the fallback.</li>
+  </ul>
+
+  <h3>Configuration</h3>
+  <p>
+    Routing is off unless <code>inference_router.enabled</code> is true and a router is
+    named. The generic keys are <code>enabled</code>, <code>router</code>,
+    <code>profile</code>, and <code>baseline_provider</code>/<code>baseline_model</code>.
+    Everything under <code>inference_router.extension</code> belongs to the router; this
+    is the shape the <code>local</code> router reads:
+  </p>
+  <pre><code>{`[inference_router]
+enabled = true
+router = "local"
+profile = "coding"
+baseline_provider = "codex"
+baseline_model = "gpt-6.1-sol"
+
+[inference_router.extension]
+objective = "cost"
+
+[inference_router.extension.tiers.simple]
+provider = "codex"
+model = "gpt-6-luna"
+reasoning = "low"
+
+[inference_router.extension.tiers.standard]
+provider = "codex"
+model = "gpt-6.1-sol"
+reasoning = "medium"
+
+[inference_router.extension.tiers.strong]
+provider = "codex"
+model = "gpt-6-astra"
+reasoning = "high"
+
+[inference_router.extension.profiles.coding]
+default_tier = "standard"
+simple_tier = "simple"
+standard_tier = "standard"
+strong_tier = "strong"
+risk_floor_tier = "strong"
+
+[inference_router.extension.profiles.coding.risk_floors]
+security = "strong"
+data_loss = "strong"
+infra = "strong"
+
+[inference_router.extension.prices."codex/gpt-6.1-sol"]
+input_per_million = 2.00
+cached_input_per_million = 0.10
+output_per_million = 10.00`}</code></pre>
+  <p>
+    Profiles let you encode different goals. An eval profile might set
+    <code>objective = "quality"</code> and point <code>default_tier</code> at a stronger
+    tier; an interactive coding profile can send small edits and lookups to a cheaper
+    <code>simple_tier</code>. If routing is disabled, the router is missing, or the
+    baseline model is unavailable, the Auto option is hidden from the picker.
+  </p>
+
+  <h3>How the local router decides</h3>
+  <p>It reads bounded signals from the turn:</p>
+  <ul>
+    <li>turn phase and runtime profile;</li>
+    <li>image input, available tool families, and recently used tools;</li>
+    <li>prior tool errors and earlier escalations;</li>
+    <li>keyword-based risk and intent from a short preview of the latest user message.</li>
+  </ul>
+  <p>
+    Risk signals such as <code>security</code>, <code>data_loss</code>, <code>infra</code>,
+    <code>architecture</code>, or <code>privacy</code> can force the risk-floor tier.
+    Routine intents such as <code>small_edit</code>, <code>file_lookup</code>, or
+    <code>documentation</code> can use the simple tier when there is no risk or recovery
+    signal. Before returning a pick, the router checks that the candidate is registered,
+    its auth is configured, it supports images and tools when the turn needs them, its
+    context window fits the estimated input, and it supports the requested effort.
+  </p>
+
+  <h3>Seeing what was chosen</h3>
+  <p>
+    Every applied decision is stored as an <code>inference.routing_decision</code> event,
+    and <code>InferenceStarted</code> records the model and reasoning actually used. Over
+    the <a href="/docs/app-server/">app-server</a>, <code>providers/list</code> returns Auto
+    options in <code>routingOptions</code>; <code>inference/routing/status</code> shows the
+    latest decision; and <code>inference/routing/metrics</code> breaks down one turn:
+  </p>
+  <pre><code>{`{
+  "method": "inference/routing/metrics",
+  "params": { "threadId": "thread-123", "turnId": "turn-123", "limit": 20 }
+}`}</code></pre>
+  <div class="callout">
+    Cost figures in routing metrics are estimates from your configured price table and
+    estimated input tokens. They do not account for completion tokens, cached pricing,
+    subscriptions, or your actual invoice.
+  </div>
+
+  <h3>Trying it safely</h3>
+  <p>The repository ships a lab kit that uses a throwaway config directory instead of <code>~/.roder</code>:</p>
+  <pre><code>scripts/roder-inference-routing-lab-setup.sh
+cargo run -p roder -- --config-dir /tmp/roder-routing-lab
+# in another terminal
+scripts/roder-inference-routing-lab-tail.sh /tmp/roder-routing-lab --follow
+scripts/roder-inference-routing-lab-metrics.sh /tmp/roder-routing-lab</code></pre>
+  <p>Select <strong>Auto: Coding</strong> in the picker; a concrete model choice will show provider starts without routing decisions.</p>
+
+  <h2>Speed policy</h2>
+  <p>
+    The speed policy cuts wall-clock time in eval and headless runs by using the lowest
+    useful reasoning effort for each phase of a turn. It only takes effect when the runtime
+    profile is <code>eval</code>; interactive sessions are unaffected.
+  </p>
+  <ul>
+    <li><strong>Orientation</strong> (before any reply or tool call): default <code>high</code>.</li>
+    <li><strong>Execution</strong>: default <code>low</code>.</li>
+    <li><strong>Verification</strong>: default <code>high</code>.</li>
+    <li><strong>Recovery</strong> (after a failure): default <code>medium</code>.</li>
+  </ul>
+  <p>If the model does not support the phase's effort, Roder keeps its normal effort. Tune it in config:</p>
+  <pre><code>{`[speed_policy]
+enabled = true
+orientation_reasoning = "high"
+execution_reasoning = "low"
+verification_reasoning = "high"
+recovery_reasoning = "medium"
+eval_deadline_seconds = 600`}</code></pre>
+  <p>Compare against a baseline in one report before changing thresholds:</p>
+  <pre><code>RODER_EVAL_OUTPUT_DIR=/tmp/roder-evals-speed-both \
+  cargo run -p roder -- eval run evals/fixtures/speed --offline --speed-policy both</code></pre>
+
+  <h2>OpenAI service tiers</h2>
+  <p>
+    Set a default <code>service_tier</code> for the OpenAI API provider. Roder sends it as
+    the Responses API's <code>service_tier</code> field; leave it unset for OpenAI's default.
+  </p>
+  <pre><code>{`[providers.openai]
+service_tier = "ultrafast"`}</code></pre>
+  <ul>
+    <li>Values are passed through, for example <code>default</code>, <code>flex</code>, <code>priority</code>, or <code>ultrafast</code>.</li>
+    <li>The tier does not change the selected model. The tier OpenAI actually served is recorded in token usage.</li>
+    <li>OpenRouter has its own <code>[providers.openrouter] service_tier</code> (see <a href="/docs/openrouter/">OpenRouter</a>). Codex subscription requests do not inherit the OpenAI API default.</li>
+  </ul>
+  <p>
+    Precedence is turn, then thread, then provider config. Set <code>serviceTier</code> on
+    <code>thread/start</code> or <code>turn/start</code>, or change an existing thread:
+  </p>
+  <pre><code>{`{"method":"thread/set_service_tier","params":{"threadId":"thread-123","serviceTier":"ultrafast"}}`}</code></pre>
+  <p>
+    Send <code>serviceTier: null</code> to restore provider defaults. In the
+    <a href="/docs/sdk/">SDKs</a>:
+  </p>
+  <pre><code>{`// TypeScript
+RoderAgent.create({ ..., serviceTier: "ultrafast" })
+agent.setServiceTier("ultrafast")
+agent.send("...", { serviceTier: "default" })
+
+# Python
+RoderAgent.create(..., service_tier="ultrafast")
+await agent.set_service_tier("ultrafast")
+await agent.send("...", service_tier="default")`}</code></pre>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Routing is opt-in and only applies to Auto selections.</li>
+    <li>The local router uses keyword heuristics; a classifier-based router is not shipped.</li>
+    <li>The speed policy only runs under the <code>eval</code> runtime profile.</li>
+    <li>Ultrafast availability, pricing, and rate limits are set by OpenAI per model.</li>
+  </ul>
+</DocsLayout>

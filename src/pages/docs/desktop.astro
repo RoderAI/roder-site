@@ -13,7 +13,7 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     Roder Desktop keeps a project's conversation, terminal, browser, files, and code
     review in one window. It runs the same Roder harness as the CLI through a local
     app-server process. This guide covers desktop workflows available through
-    <strong>Desktop v0.1.11</strong>, which embeds <strong>Roder v0.4.1</strong>.
+    <strong>Desktop v0.1.23</strong>, which embeds <strong>Roder v0.4.26</strong>.
     Desktop and harness versions are separate release numbers.
   </p>
 
@@ -21,7 +21,7 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
   <ol>
     <li>Install the app from the <a href="/desktop/">desktop downloads page</a> and open a project folder.</li>
     <li>Connect an inference provider in Settings, then choose a model and supported reasoning effort.</li>
-    <li>Start a thread in that project. Choose its policy mode before asking the agent to work.</li>
+    <li>Start a thread in that project. Pick an <a href="/docs/agent-backends/">agent backend</a> (Roder, Codex, Claude Code, or Antigravity) and optionally check <strong>New worktree</strong> to isolate its changes.</li>
     <li>Use adjacent panels to inspect files, run terminal commands, preview pages, and review changed code.</li>
   </ol>
   <p>
@@ -174,9 +174,20 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     See <a href="/docs/usage-analytics/">usage analytics</a> for harness-level reporting.
   </p>
 
+  <h2>New since v0.1.11</h2>
+  <ul>
+    <li><strong>Full access by default (v0.1.22).</strong> Desktop no longer offers a per-thread permission picker. Every Roder thread runs with Full access, and Desktop verifies the engine applied that mode before each turn. Use the <a href="/cli/">CLI</a> when you need approval prompts or Plan mode.</li>
+    <li><strong>Agent backends (v0.1.19, v0.1.23).</strong> Run Codex, Antigravity, or Claude Code threads beside Roder threads in the same project. See <a href="/docs/agent-backends/">agent backends</a>.</li>
+    <li><strong>Remote machines (v0.1.15&ndash;v0.1.21).</strong> Blaxel, SSH, Tailscale, and Boat machines get Files, Quick Open, Review, Terminal, and port previews. See <a href="/docs/cloud-machines/">Cloud Machines</a>.</li>
+    <li><strong>Worktrees and thread controls (v0.1.20).</strong> Start a thread in its own Git worktree, rename conversations from the sidebar, and archive them on hover.</li>
+    <li><strong>Runnable shell blocks (v0.1.18).</strong> Completed <code>sh</code> and <code>bash</code> blocks in replies get a <strong>Run</strong> button that executes locally in the thread's workspace, with a 30-second limit, on macOS and Linux.</li>
+    <li><strong>macOS permissions (v0.1.20).</strong> Onboarding offers optional computer-use and Full Disk Access steps.</li>
+  </ul>
+  <p>The <a href="/desktop/changelog/">Desktop changelog</a> has the full list.</p>
+
   <h2>Install updates</h2>
   <p>
-    Use <strong>Check for Updates</strong> in the app. Desktop v0.1.11 also shows an
+    Use <strong>Check for Updates</strong> in the app. Since v0.1.11, Desktop also shows an
     actionable update pill beside sidebar settings when an update is available.
     Follow the offered download or installation action for your platform.
     Official release builds currently target macOS Apple silicon and Windows x64;
@@ -205,11 +216,12 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     Persistent agents and local issues entered the v0.1.5 release line; v0.1.9 added
     Cloud Machines, indexed history, and accounting improvements. v0.1.10 added
     chat configuration and persistent-agent creation tools. v0.1.11 added sidebar
-    project archives, the update pill, and full-history virtualization.
+    project archives, the update pill, and full-history virtualization. Releases
+    v0.1.12 through v0.1.23 are summarized in the <a href="/desktop/changelog/">Desktop changelog</a>.
     Reference the
-    <a href="https://github.com/RoderAI/roder-desktop/releases/tag/v0.1.11">v0.1.11 release</a>,
-    <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.11/docs/issues.md">local issues guide</a>,
-    and <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.11/docs/thread-accounting.md">accounting contract</a>.
+    <a href="https://github.com/RoderAI/roder-desktop/releases/tag/v0.1.23">v0.1.23 release</a>,
+    <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.23/docs/issues.md">local issues guide</a>,
+    and <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.23/docs/thread-accounting.md">accounting contract</a>.
     Unreleased desktop work is not included in this guide.
   </p>
 </DocsLayout>

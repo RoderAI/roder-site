@@ -1,0 +1,55 @@
+---
+// How Roder picks provider, model, reasoning, and service tier for each model call.
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 880 400" role="img" aria-labelledby="dg-routing-title">
+  <title id="dg-routing-title">Per-call model selection: manual or Auto selection, optional router validation, reasoning resolution, and service tier precedence</title>
+  <ArrowDefs />
+
+  <rect class="dg-box--dark" x="20" y="40" width="190" height="64" rx="8"></rect>
+  <text class="dg-label dg-on-dark" x="36" y="66">Model call</text>
+  <text class="dg-mono dg-on-dark" x="36" y="88">turn context</text>
+
+  <path class="dg-arrow" d="M210 72 L258 72"></path>
+
+  <rect class="dg-box" x="260" y="40" width="220" height="64" rx="8"></rect>
+  <text class="dg-label" x="276" y="66">Selection mode?</text>
+  <text class="dg-sub" x="276" y="88">picker or per-turn override</text>
+
+  <path class="dg-arrow" d="M370 104 L370 150 L150 150 L150 178"></path>
+  <text class="dg-sub" x="160" y="142">manual / override</text>
+  <path class="dg-arrow--teal dg-arrow" d="M480 72 L548 72"></path>
+  <text class="dg-sub" x="490" y="62">Auto</text>
+
+  <rect class="dg-box--teal" x="550" y="30" width="310" height="140" rx="8"></rect>
+  <text class="dg-label" x="566" y="56">Inference router (local)</text>
+  <text class="dg-sub" x="566" y="78">signals: phase, images, tools,</text>
+  <text class="dg-sub" x="566" y="96">failures, risk keywords</text>
+  <text class="dg-sub" x="566" y="118">tier: simple / standard / strong</text>
+  <text class="dg-sub" x="566" y="140">checks: auth, images, tools,</text>
+  <text class="dg-sub" x="566" y="158">window, reasoning support</text>
+
+  <path class="dg-arrow--teal dg-arrow" d="M705 170 L705 208 L242 208"></path>
+  <text class="dg-sub" x="560" y="190">selected, or baseline on fallback</text>
+
+  <rect class="dg-box" x="40" y="180" width="200" height="56" rx="8"></rect>
+  <text class="dg-label" x="56" y="204">Chosen model</text>
+  <text class="dg-sub" x="56" y="224">provider + model id</text>
+  <path class="dg-arrow" d="M240 236 L240 262"></path>
+
+  <rect class="dg-box--accent" x="40" y="264" width="380" height="116" rx="8"></rect>
+  <text class="dg-label" x="56" y="290">Reasoning effort</text>
+  <text class="dg-sub" x="56" y="312">Auto: the routed tier's effort</text>
+  <text class="dg-sub" x="56" y="332">Manual: configured, if supported,</text>
+  <text class="dg-sub" x="56" y="350">then profile, then catalog default</text>
+  <text class="dg-sub" x="56" y="370">Eval runs: speed policy per phase</text>
+
+  <path class="dg-arrow--accent dg-arrow" d="M420 322 L478 322"></path>
+
+  <rect class="dg-box--muted" x="480" y="264" width="380" height="116" rx="8"></rect>
+  <text class="dg-label" x="496" y="290">Service tier (OpenAI)</text>
+  <text class="dg-sub" x="496" y="312">turn override &gt; thread setting</text>
+  <text class="dg-sub" x="496" y="332">&gt; [providers.openai] service_tier</text>
+  <text class="dg-mono" x="496" y="360">InferenceStarted records the result</text>
+</svg>

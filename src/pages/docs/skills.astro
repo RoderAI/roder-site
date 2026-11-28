@@ -1,0 +1,308 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocFigure from "../../components/DocFigure.astro";
+import SkillSourcesDiagram from "../../components/diagrams/SkillSourcesDiagram.astro";
+---
+
+<DocsLayout
+  title="Skills, commands & packages"
+  eyebrow="Capabilities"
+  description="SKILL.md skills, slash commands, installable packages, plugin marketplaces, and importing workflows from other agents."
+>
+  <p>
+    Roder has three ways to reuse instructions across sessions. <strong>Skills</strong> are
+    <code>SKILL.md</code> files with task-specific guidance the agent can pull into a turn.
+    <strong>Slash commands</strong> are markdown prompt templates you run as <code>/name</code>.
+    <strong>Packages</strong> bundle skills, commands, themes, and process extensions into one
+    installable unit. Plugin marketplaces and workflow import let you bring in what you already
+    use with Claude, Cursor, or Codex.
+  </p>
+
+  <h2>Skills</h2>
+  <p>
+    A skill is a directory containing a <code>SKILL.md</code> file in the Agent Skills format:
+    YAML frontmatter with a <code>name</code> and <code>description</code>, followed by
+    the instructions themselves.
+  </p>
+  <pre><code>{`---
+name: review
+description: Review the current diff for correctness.
+---
+Inspect the working diff, then report concrete findings with file and line.`}</code></pre>
+
+  <h3>Where skills load from</h3>
+  <p>Every skill, whatever its source, goes through the same registry, parser, and controls.</p>
+  <ul>
+    <li>
+      <strong>Built-in</strong>: skills that ship with Roder, with paths like
+      <code>roder-builtin://vcs-snapshot/SKILL.md</code>.
+    </li>
+    <li>
+      <strong>Workspace</strong>: <code>.agents/skills</code>, <code>.claude/skills</code>,
+      <code>.cursor/skills</code>, and <code>.cursor/rules</code>. Roder checks these in the
+      current directory and in each parent up to the project root.
+    </li>
+    <li><strong>User</strong>: <code>~/.codex/skills</code>.</li>
+    <li>
+      <strong>Marketplace plugins</strong>: the <code>skills/</code> directory of each installed
+      plugin variant.
+    </li>
+    <li>
+      <strong>Packages</strong>: skill directories declared by installed packages, with paths
+      like <code>package://&lt;id&gt;/...</code>.
+    </li>
+  </ul>
+
+  <DocFigure caption="Skills from every source go through one registry. Global skills appear in the compact skill index on every turn. Direct-only skills are added only when you invoke them or a command binds them.">
+    <SkillSourcesDiagram />
+  </DocFigure>
+
+  <h3>Invoking a skill</h3>
+  <p>
+    Mention a skill in your message with <code>$skill-name</code> or
+    <code>{"${skill-name}"}</code>. Skill names use letters, digits, <code>-</code>, and
+    <code>_</code>. A workspace or user skill can share a name with a built-in. If a name matches
+    more than one skill, use its full path instead.
+  </p>
+  <pre><code>{`Use $vcs-snapshot to snapshot only the docs changes.
+Follow \${roder-config} and add this MCP server.`}</code></pre>
+
+  <h3>Exposure: global or direct-only</h3>
+  <ul>
+    <li>
+      <code>global</code> skills appear in a compact skill index on every turn, so the model
+      can see them before anyone asks. Keep these short and broadly useful.
+    </li>
+    <li>
+      <code>direct-only</code> skills stay out of that index. They are injected only when you
+      invoke them by name, or when a feature such as a slash command binds them. This keeps
+      large guidance out of every prompt.
+    </li>
+  </ul>
+
+  <h3>Built-in skills</h3>
+  <ul>
+    <li><code>vcs-snapshot</code> (direct-only): create scoped VCS snapshots. Bound to <code>/snapshot</code>.</li>
+    <li><code>webwright</code> (direct-only): drive a local Playwright browser in a Roder-owned workspace. Bound to <code>/webwright:run</code> and <code>/webwright:craft</code>.</li>
+    <li><code>chrome</code> (direct-only): drive your logged-in Chrome through the Roder browser extension. See <a href="/docs/chrome/">Chrome</a>.</li>
+    <li><code>roder-config</code> (global): configure and live-reload Roder from pasted config snippets, such as MCP server JSON, without leaking secrets.</li>
+  </ul>
+  <p>
+    Built-in commands like <code>/snapshot</code> take their guidance from a bound skill
+    instead of a prompt hard-coded into the command. If you disable a skill that a command
+    requires, the command stops with a clear error.
+  </p>
+
+  <h3>Managing skills</h3>
+  <pre><code>{`roder skills list
+roder skills enable vcs-snapshot
+roder skills disable vcs-snapshot
+roder skills exposure vcs-snapshot global
+roder skills exposure roder-builtin://vcs-snapshot/SKILL.md direct-only`}</code></pre>
+  <p>
+    The same settings can live in <code>~/.roder/config.toml</code>. Each rule targets a skill
+    by <code>name</code> or <code>path</code>. When several rules match, the later rule wins for
+    each field it sets.
+  </p>
+  <pre><code>{`[[skills.config]]
+path = "roder-builtin://vcs-snapshot/SKILL.md"
+enabled = false
+exposure = "global"`}</code></pre>
+  <p>
+    In the <a href="/docs/tui/">TUI</a>, the command palette (<code>Ctrl+K</code>) has a Skills
+    section where you can read a skill, turn it on or off, and switch its exposure. App-server
+    clients use <code>skills/list</code>, <code>skills/read</code>,
+    <code>skills/setEnabled</code>, and <code>skills/setExposure</code>. Enabled and disabled
+    skills also appear in the lazy discovery catalog (see <a href="/docs/tool-search/">tool
+    search</a>), so the agent can find direct-only skills without loading them on every turn.
+  </p>
+
+  <h2>Slash commands</h2>
+  <p>
+    A slash command is a <code>.md</code> file with YAML frontmatter and a prompt body. The
+    file name becomes the command name unless the frontmatter sets <code>name</code>. Roder
+    scans command directories recursively:
+  </p>
+  <ul>
+    <li><strong>User</strong>: <code>~/.roder/commands/</code> (inside the Roder config directory).</li>
+    <li><strong>Workspace</strong>: <code>.roder/commands/</code> in the project.</li>
+    <li><strong>Packages and extensions</strong>: commands they bundle. Extension commands must use the <code>ext.&lt;extension-id&gt;.</code> namespace.</li>
+  </ul>
+  <pre><code>{`---
+description: Review the current diff.
+argument-hint: "[focus]"
+allowed-tools: [Read, Grep, Bash]
+include:
+  files:
+    - path: "CLAUDE.md"
+      optional: true
+  shell:
+    - id: diff
+      command: "git diff HEAD"
+      timeout_seconds: 5
+---
+Review {{arguments|default("the whole diff")}}.
+
+{{include.shell.diff}}`}</code></pre>
+  <p>
+    Supported frontmatter keys are <code>name</code>, <code>description</code>,
+    <code>argument-hint</code>, <code>allowed-tools</code>, <code>model</code>,
+    <code>agent</code>, and <code>include</code>. Unknown keys are rejected. In the body,
+    <code>{"{{arguments}}"}</code> is replaced with whatever you type after the command, and
+    <code>{"{{include.<kind>.<id>}}"}</code> inserts an included file, shell output, or URL.
+  </p>
+  <div class="callout">
+    Shell and URL includes are off by default. Turn them on under <code>[commands]</code>
+    with <code>allow_shell_includes</code>, or with <code>allow_url_includes</code> plus
+    <code>allowed_url_hosts</code>. Includes time out after 5 seconds and are capped at
+    64 KiB by default.
+  </div>
+  <pre><code>{`[commands]
+enabled = true
+workspace_dir = ".roder/commands"
+allow_shell_includes = false
+allow_url_includes = false
+allowed_url_hosts = ["example.com"]
+include_timeout_seconds = 5
+max_include_bytes = 65536
+live_reload = true`}</code></pre>
+
+  <h3>Precedence</h3>
+  <p>
+    A workspace command replaces a user command with the same name. Package commands never
+    replace built-in, user, or workspace commands. Two packages that ship the same command
+    name cause an error. You can't replace a built-in command unless the registry is set up to
+    allow it, and every override is recorded.
+  </p>
+
+  <h3>Built-in commands</h3>
+  <p>
+    Built-ins include <code>/init</code>, <code>/clear</code>, <code>/compact</code>,
+    <code>/help</code>, <code>/goal</code>, <code>/retry</code>, <code>/model</code>,
+    <code>/agents</code>, <code>/tasks</code>, <code>/ps</code>, <code>/memory</code>,
+    <code>/snapshot</code>, <code>/review</code>, <code>/marketplace</code>,
+    <code>/plugin</code>, <code>/packages</code>, <code>/remote</code>, <code>/voice</code>,
+    <code>/roadmap</code>, <code>/webwright:run</code>, and <code>/webwright:craft</code>.
+    There is also a built-in deep-research workflow command. See
+    <a href="/docs/goal-mode/">plan mode &amp; goals</a>, <a href="/docs/code-review/">code
+    review</a>, and <a href="/docs/workflows/">workflows</a> for details.
+  </p>
+
+  <h2>Packages</h2>
+  <p>
+    A package bundles skills, slash commands, themes, and
+    <a href="/docs/process-extensions/">process extensions</a> into one unit. You install it
+    from npm, git, or a local path.
+  </p>
+  <pre><code>{`roder install npm:@foo/roder-tools
+roder install npm:@foo/roder-tools@1.2.0      # pinned version
+roder install git:github.com/user/repo@v1     # pinned tag or commit
+roder install ./relative/path/to/package       # loaded in place
+
+roder packages list
+roder packages resources <package-id>
+roder remove <spec-or-id>
+roder update                                  # all non-pinned packages
+roder update <spec-or-id>                     # one package, even if pinned`}</code></pre>
+  <div class="callout">
+    Roder doesn't run package code unless you allow it. npm lifecycle scripts only run with
+    <code>--allow-scripts</code>. A package's process extensions don't launch until you run
+    <code>roder packages approve &lt;id&gt;</code>. Once approved, they run with your local
+    permissions, so review third-party sources first.
+  </div>
+  <p>
+    Packages install for your user by default: settings go in
+    <code>~/.roder/packages.json</code> and files in <code>~/.roder/packages/</code>. Add
+    <code>-l</code> to install for the project instead, in <code>.roder/packages.json</code>.
+    You can commit that file. Teammates then run <code>roder packages sync</code> to install
+    what's missing. Roder never installs these on its own. If a package is installed both
+    ways, the project install wins.
+  </p>
+  <p>
+    You can turn individual resources on or off with
+    <code>roder packages disable &lt;pkg&gt;:&lt;kind&gt;/&lt;name&gt;</code>. To try a
+    package for one run without installing it, use <code>roder -e ./path/to/package</code>.
+  </p>
+
+  <h3>Authoring a package</h3>
+  <pre><code>{`roder packages init my-pack
+roder install ./my-pack`}</code></pre>
+  <p>Put a <code>roder.toml</code> manifest at the repository root:</p>
+  <pre><code>{`[package]
+id = "my-pack"
+name = "My Pack"
+version = "0.1.0"
+
+[resources]                # optional; omit to use conventional directories
+skills = ["skills"]
+commands = ["commands"]
+themes = ["themes"]
+extensions = ["extensions/wordtools/roder-extension.toml"]`}</code></pre>
+  <p>
+    If there's no <code>roder.toml</code>, Roder looks for a <code>"roder"</code> key in
+    <code>package.json</code>. Failing that, it uses the conventional <code>skills/</code>,
+    <code>commands/</code>, <code>themes/</code>, and
+    <code>extensions/*/roder-extension.toml</code> paths.
+  </p>
+
+  <h2>Plugin marketplaces</h2>
+  <p>
+    Roder can track plugin marketplaces for Claude, Cursor, and Codex, as well as your own
+    catalogs. Three defaults are built in: <code>claude-plugins-official</code>,
+    <code>cursor-plugins</code>, and <code>codex-plugins</code>.
+  </p>
+  <pre><code>{`roder setup marketplaces --defaults all
+roder marketplace install-default cursor
+roder marketplace add team-claude --kind auto --github owner/plugins --name "Team Claude"
+roder marketplace search repo
+roder plugin preview local-cursor repo-tools
+roder plugin install local-cursor repo-tools
+roder plugin list`}</code></pre>
+  <p>
+    Search merges plugins that appear in more than one marketplace. Installing a plugin adds
+    its skills to the registry. Passive items like skills and markdown commands can be turned
+    on through workflow import. MCP servers, hooks, scripts, and binaries always need your
+    approval. Marketplace state lives in <code>~/.roder/marketplaces.json</code>. Inside a
+    session, use <code>/marketplace</code> and <code>/plugin</code>.
+  </p>
+
+  <h2>Importing workflows from other agents</h2>
+  <p>
+    <code>roder workflow</code> scans a repository for setups built for other agents and shows
+    you what it found before turning anything on. It reads:
+  </p>
+  <ul>
+    <li><code>AGENTS.md</code>, <code>CLAUDE.md</code>, and agent sections in the README, as context.</li>
+    <li><code>.agents/skills/*/SKILL.md</code>, as skills.</li>
+    <li><code>.mcp.json</code>, <code>.cursor/mcp.json</code>, <code>mcp.toml</code>, and <code>mcp.yaml</code>, as <a href="/docs/mcp/">MCP servers</a>.</li>
+    <li><code>.agents/commands</code>, <code>.claude/commands</code>, and <code>.roder/commands</code>, as slash commands.</li>
+    <li><code>.codex/hooks.json</code> and <code>.cursor/hooks.json</code>, as <a href="/docs/local-hooks/">hooks</a>.</li>
+    <li><code>.codex-plugin/plugin.json</code> and <code>.agents/plugins/*/plugin.json</code>, as plugin manifests.</li>
+  </ul>
+  <pre><code>{`roder workflow scan
+roder workflow preview ITEM_ID
+roder workflow import ITEM_ID
+roder workflow import ITEM_ID --approve-side-effects`}</code></pre>
+  <p>
+    Context, skills, and markdown commands can be imported right away. MCP servers, hooks,
+    plugins, and anything else that can run commands need
+    <code>--approve-side-effects</code>. The scan works offline. It never starts servers, runs
+    hooks, or contacts marketplaces, and it hides values that look like secrets in previews.
+    Roder saves your import choices in <code>~/.roder/workflow-imports.json</code>, not in the
+    repository. If a source file changes after you import it, Roder marks the import stale.
+  </p>
+
+  <h2>npm distribution</h2>
+  <p>
+    The Roder CLI itself is published on npm as <code>@roderai/roder</code>, which installs
+    the <code>roder</code> command. The package includes binaries for Linux x64, Linux ARM64,
+    and signed macOS ARM64. It has no runtime dependencies and downloads nothing after
+    install, so it works with <code>--ignore-scripts</code>.
+  </p>
+  <pre><code>{`npm install --global @roderai/roder
+roder --version`}</code></pre>
+  <p>
+    Only versioned CLI releases go to npm, with provenance. For other install options, see
+    <a href="/docs/install/">Install</a>.
+  </p>
+</DocsLayout>

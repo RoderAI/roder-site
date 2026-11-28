@@ -21,9 +21,10 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
   </p>
 
   <div class="callout">
-    <strong>Alpha contract.</strong> Roder is actively moving. The docs describe the current
-    Rust workspace, binary, protocol, and extension boundaries; stable API guarantees will
-    come later.
+    <strong>Open source.</strong> Roder is MIT-licensed and developed in the open at
+    <a href="https://github.com/RoderAI/roder" rel="noopener">github.com/RoderAI/roder</a>. These docs describe the
+    current Rust workspace, binary, protocol, and extension boundaries. New releases land
+    often; see the <a href="/changelog/">changelog</a> for what changed.
   </div>
 
   <h2>Start by goal</h2>
@@ -32,6 +33,7 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     <li><a href="/docs/use-cases/">Use cases</a> if you are deciding whether Roder fits a product, eval, CI, or domain-agent workflow.</li>
     <li><a href="/changelog/">CLI changelog</a> if you want release-by-release notes for the <code>roder</code> command.</li>
     <li><a href="/docs/architecture/">Runtime architecture</a> if you need to understand how a turn moves through the Rust core.</li>
+    <li><a href="/docs/distributions/">Builds &amp; features</a> if you need to know which extensions the released binary, Desktop, or a custom build include.</li>
     <li><a href="/docs/extensibility/">Extension model</a> if you want to replace providers, storage, memory, policy, tools, or UI surfaces.</li>
     <li><a href="/docs/blaxel-runner/">Blaxel sandbox runner</a> if you want coding tools to run in a persistent remote sandbox that can pause, detach, and rejoin.</li>
     <li><a href="/evals/">Eval scoreboard</a> if you want current development trajectory results and run artifacts.</li>
@@ -48,7 +50,8 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
 
   <h2>Agents and automation</h2>
   <ul>
-    <li><a href="/docs/agent-control/">Agent control</a>: reusable teammates, messages, follow-up turns, and owned Git worktrees.</li>
+    <li><a href="/docs/agent-control/">Agent control</a>: reusable teammates, messages, the shared message board, follow-up turns, and owned Git worktrees.</li>
+    <li><a href="/docs/skills/">Skills &amp; commands</a>: write <code>SKILL.md</code> files, slash commands, packages, and plugin marketplaces.</li>
     <li><a href="/docs/agent-swarm/">Agent swarm</a> and <a href="/docs/ultra-mode/">Ultra mode</a>: bounded batch fanout and proactive delegation.</li>
     <li><a href="/docs/goal-mode/">Plan mode &amp; goals</a> and <a href="/docs/roadmap-loop/">roadmap orchestration</a>: track scope, progress, and completion evidence.</li>
     <li><a href="/docs/thread-followups/">Thread follow-ups</a>: one-shot reminders, recurring CI checks, and runtime-local topic events.</li>
@@ -57,6 +60,7 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
 
   <h2>Browser, media, and remote work</h2>
   <ul>
+    <li><a href="/docs/computer-use/">Computer use &amp; browsers</a>: desktop control tools and how to choose between the browser families.</li>
     <li><a href="/docs/browser-decisions/">Browser decisions</a>: bounded browser goals, research evidence, backends, and observable success checks.</li>
     <li><a href="/docs/chrome/">Chrome browser control</a>: work with an existing logged-in browser session.</li>
     <li><a href="/docs/media-generation/">Media generation</a> and <a href="/docs/speech/">speech</a>: image providers, editing, artifacts, and audio.</li>
@@ -67,6 +71,9 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
   <h2>Models and integrations</h2>
   <ul>
     <li><a href="/docs/providers/">Inference providers</a>: GPT-6.1 Sol/Terra, provider authentication, custom Responses capabilities, and compaction.</li>
+    <li><a href="/docs/agent-backends/">Agent backends</a>: run Codex, Claude Code, or Antigravity inside Roder's UI instead of Roder's own loop.</li>
+    <li><a href="/docs/model-routing/">Model profiles &amp; routing</a> and <a href="/docs/context/">context &amp; compaction</a>: reasoning effort, Auto routing, context windows, and how prompts are assembled.</li>
+    <li><a href="/docs/code-search/">Code &amp; web search</a>: instant regex grep, the semantic code index, and web search providers.</li>
     <li><a href="/docs/openrouter/">OpenRouter</a>: price routing, per-model overrides, and service tiers.</li>
     <li><a href="/docs/tool-search/">Tool search &amp; discovery</a>: find tools and skills without loading every definition upfront.</li>
     <li><a href="/docs/acp/">ACP</a>: connect compatible editors with persistent sessions, authentication, MCP tools, and image prompts.</li>

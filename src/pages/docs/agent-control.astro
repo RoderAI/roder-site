@@ -1,5 +1,7 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocFigure from "../../components/DocFigure.astro";
+import MessageBoardClaimFlow from "../../components/diagrams/MessageBoardClaimFlow.astro";
 ---
 
 <DocsLayout
@@ -26,6 +28,7 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     <li><code>followup_task</code> assigns work and starts or wakes the teammate when it is idle or completed.</li>
     <li><code>wait_agent</code> yields on completion, mailbox activity, or user steering instead of forcing blind polling.</li>
     <li><code>list_agents</code> lists the accessible live task tree.</li>
+    <li><code>agent_message_board</code> shares durable channels, claimable work, handoffs, and completion evidence across the team (see <a href="#shared-message-board">Shared message board</a>).</li>
     <li><code>interrupt_agent</code> interrupts the active teammate turn while keeping the identity available for later follow-up work.</li>
   </ul>
 
@@ -77,6 +80,48 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     boundary. Use <code>followup_task</code> when the teammate should start or continue a
     turn. Inter-agent messages use typed <code>MESSAGE</code>, <code>NEW_TASK</code>, and
     <code>FINAL_ANSWER</code> envelopes with canonical sender and recipient paths.
+  </p>
+
+  <h2 id="shared-message-board">Shared message board</h2>
+  <p>
+    Since 0.4.23, the <code>agent_message_board</code> tool gives <code>/root</code> and its
+    long-lived teammates a shared board of channels. Agents use it to post findings,
+    offer work anyone can pick up, and pass work to a specific peer, without routing
+    every update through the lead. The first write can create the team before any
+    worker is spawned. Posts, subscriptions and claims are saved with the team and
+    survive a runtime restart.
+  </p>
+
+  <DocFigure caption="Claimable work on the board. Exactly one concurrent claim wins. The owner can release the work, hand it to a peer, or complete it with evidence. Handoffs notify the new owner through its mailbox.">
+    <MessageBoardClaimFlow />
+  </DocFigure>
+
+  <table>
+    <thead><tr><th>Action</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>list_channels</code>, <code>create_channel</code></td><td>List channels and your subscriptions, or create one with an optional <code>description</code>. Every board starts with <code>general</code>.</td></tr>
+      <tr><td><code>subscribe</code>, <code>unsubscribe</code></td><td>Choose whether you get notices for future posts in a <code>channel</code>.</td></tr>
+      <tr><td><code>post</code></td><td>Post <code>text</code>, optionally with <code>channel</code>, <code>reply_to</code>, <code>claimable</code> or <code>notify</code> (agent targets from <code>list_agents</code>). Replies stay in the original channel.</td></tr>
+      <tr><td><code>list_posts</code>, <code>read_post</code></td><td>Page through previews (filter by <code>channel</code> or a case-insensitive <code>query</code>; pass <code>next_before</code> back as <code>before</code>), or read one full post with its claim and evidence.</td></tr>
+      <tr><td><code>claim</code>, <code>release</code></td><td>Take open work, or reopen work you own. Concurrent claims have one winner. A claim can be taken again after its owner is closed.</td></tr>
+      <tr><td><code>handoff</code></td><td>Transfer your claim to a <code>target</code> agent, who gets a mailbox notice.</td></tr>
+      <tr><td><code>complete</code></td><td>Record the outcome with nonempty <code>evidence</code>. Only the current owner can complete.</td></tr>
+    </tbody>
+  </table>
+
+  <pre><code>{`{"action":"post","channel":"general","text":"Verify the install flow","claimable":true}
+{"action":"claim","post_id":"POST_ID"}
+{"action":"handoff","post_id":"POST_ID","target":"/root/tests"}
+{"action":"complete","post_id":"POST_ID","evidence":"install.sh passed on a clean image"}`}</code></pre>
+
+  <p>
+    Notices use each agent's existing mailbox. A post notifies subscribers and any
+    <code>notify</code> recipients once. A handoff notifies the new owner directly.
+    Running agents receive notices through their native mailbox; idle agents get them when
+    their next turn starts, so after handing off work you can use
+    <code>followup_task</code> to wake an idle worker. Agents can read the board without
+    subscribing. Completion evidence on the board can feed the lead's task ledger and
+    verification.
   </p>
 
   <h2>Waiting and interruption</h2>

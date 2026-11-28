@@ -1,0 +1,174 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocFigure from "../../components/DocFigure.astro";
+import CodeSearchDiagram from "../../components/diagrams/CodeSearchDiagram.astro";
+---
+
+<DocsLayout
+  title="Code search & indexing"
+  eyebrow="Capabilities"
+  description="Instant regex search, the local semantic code index, the retrieval router, and web search providers."
+>
+  <p>
+    Roder searches code in several ways. The agent's main tool is <code>grep</code>, which a
+    local index makes faster. Roder also builds a separate semantic code index that clients
+    can query. A retrieval router suggests which search to use on each turn, and web search
+    handles anything outside the workspace. All workspace indexes stay on your machine.
+  </p>
+
+  <DocFigure caption="grep uses the instant regex index to narrow candidate files, or scans files directly. Either way, every candidate is re-read before matches are returned, so the index makes search faster but can't change the results.">
+    <CodeSearchDiagram />
+  </DocFigure>
+
+  <h2>Instant regex search</h2>
+  <p>
+    The <code>grep</code> tool handles both literal and regex search. A local n-gram index
+    finds the files that could match, then Roder re-reads each of them and checks the match
+    against the current contents. A stale or missing index can make a search slower, but it
+    can never return a false match.
+  </p>
+  <pre><code>{`{
+  "query": "Result<.*Error>",
+  "path": "crates",
+  "regex": true,
+  "case_sensitive": true,
+  "word_boundary": false,
+  "offset": 0,
+  "limit": 200,
+  "mode": "auto"
+}`}</code></pre>
+  <ul>
+    <li><code>auto</code>: uses the index when it helps narrow the query, and scans otherwise.</li>
+    <li><code>indexed</code>: prefers the index, but falls back safely for broad or unsupported queries.</li>
+    <li><code>scan</code>: reads files directly without the index.</li>
+  </ul>
+  <p>
+    Results come back as <code>relative/path:line:content</code>. Each result also reports the
+    engine used, how many files were candidates and how many were verified, whether the index
+    was stale, and how long the search took.
+  </p>
+
+  <h3>What gets indexed</h3>
+  <p>
+    The index covers text files in the workspace. It skips <code>.git</code>,
+    <code>target</code>, common binary files, and files over the size limit. It's stored in
+    <code>~/.roder/indexes/&lt;workspace-id&gt;/</code>. Workspaces on
+    <a href="/docs/remote-nodes/">remote runners</a> use plain scanning for now.
+  </p>
+
+  <h3>Configuration</h3>
+  <pre><code>{`[search_index]
+enabled = true
+max_file_bytes = 1048576
+ignored_globs = ["vendor/**", "*.min.js"]
+rebuild_concurrency = 4
+max_index_bytes = 536870912`}</code></pre>
+  <p>
+    In the <a href="/docs/tui/">TUI</a>, open Settings and choose <strong>Instant regex
+    search: on/off</strong>. The change applies to the next <code>grep</code> call. Set
+    <code>RODER_SEARCH_INDEX_DISABLED=1</code> to turn indexing off, or
+    <code>RODER_SEARCH_INDEX_MAX_FILE_BYTES</code> to change the per-file size limit.
+  </p>
+  <p>
+    Clients manage the index through <code>search_index/status</code>,
+    <code>search_index/warmup</code>, <code>search_index/rebuild</code>, and
+    <code>search_index/clear</code>. Progress is reported with
+    <code>search_index/statusChanged</code> notifications. The index can be
+    <code>disabled</code>, <code>missing</code>, <code>building</code>, <code>ready</code>,
+    <code>stale</code>, <code>failed</code>, or <code>cleared</code>. In every one of these
+    states, <code>grep</code> still returns correct results.
+  </p>
+
+  <h2>Secure codebase indexing</h2>
+  <p>
+    The code index is a semantic index of the workspace that stays on your machine. Roder
+    splits files into chunks and stores them in SQLite at
+    <code>~/.roder/code-index/&lt;workspace-key&gt;/code-index.sqlite3</code>. It skips
+    <code>.git</code>, <code>.roder</code>, <code>target</code>, and
+    <code>node_modules</code>, and stays inside the workspace. Index data is never uploaded,
+    and source chunks are never shared.
+  </p>
+  <ul>
+    <li><code>index/status</code>: shows the index location, version, root hash, stats, and whether it's out of date.</li>
+    <li><code>index/rebuild</code>: rebuilds the index and sends <code>index/statusChanged</code>.</li>
+    <li><code>index/search</code>: searches the index. Each response includes the index version and says whether the index is stale.</li>
+    <li><code>index/readChunk</code>: returns the source for one chunk, a page at a time.</li>
+    <li><code>index/proofs/list</code>: lists proofs that the indexed chunks match local files.</li>
+  </ul>
+  <div class="callout">
+    Search results don't include source code. To get the source for a chunk, a client calls
+    <code>index/readChunk</code> with <code>includeSource=true</code>. Roder resolves the path
+    inside the current workspace and rejects chunks that are unknown or no longer match the
+    files on disk.
+  </div>
+  <p>
+    Use <code>RODER_CODE_INDEX_HOME</code> to store indexes somewhere else. In this release,
+    tests use fake local embeddings. Live embedding checks only run when you set
+    <code>RODER_CODE_INDEX_LIVE_EMBEDDINGS=1</code>.
+  </p>
+
+  <h2>Search router</h2>
+  <p>
+    Before each model call, the retrieval router adds a short hint about which search to try
+    first. Error output points to saved artifact search (<code>grep_artifact</code>).
+    Questions about tools, skills, or plugins point to discovery. Filenames point to
+    <code>glob</code>, and exact symbols point to <code>grep</code>. Broad questions point to
+    <code>code_index.search</code>, but only when a ready semantic index is available;
+    otherwise they point to <code>grep</code>. When the prompt is about local code, the router
+    also suggests trying local search before web search.
+  </p>
+  <p>
+    The router never forces a tool call. It records what it suggested, what the model did, and
+    whether the result helped. You can read those records with
+    <code>retrieval/recommendations</code>, <code>retrieval/metrics</code>, and
+    <code>retrieval/promoted</code>. When the model ignores a suggestion, the metrics show a
+    reason such as <code>wrong_tool_family</code>, <code>missing_index</code>, or
+    <code>stale_index</code>. Falling back to exact search is expected and healthy. For how
+    discovery and promotion work, see <a href="/docs/tool-search/">tool search</a>.
+  </p>
+
+  <h2>Web search</h2>
+  <p>
+    By default, Roder uses OpenAI's hosted web search, which runs on the provider side rather
+    than as a local tool. Hosted search defaults to <code>cached</code>. Set
+    <code>mode = "live"</code> for live results, or <code>"disabled"</code> to turn it off. You
+    can also use <code>RODER_WEB_SEARCH_MODE</code> with <code>live</code>, <code>cached</code>,
+    <code>external</code>, or <code>disabled</code>.
+  </p>
+  <p>
+    <code>external</code> mode adds a local <code>web_search</code> tool backed by a
+    third-party provider. Tavily is included in the standard build. Firecrawl, Parallel,
+    Perplexity, and Synthetic are optional features that are only in <code>full</code> builds
+    or builds that enable them (<code>firecrawl-search</code>, <code>parallel-search</code>,
+    <code>perplexity-search</code>, <code>synthetic-search</code>).
+  </p>
+  <pre><code>{`[web_search]
+mode = "external"
+provider = "tavily"
+namespaced_tools = false
+max_results = 8
+timeout_seconds = 20
+
+[web_search.tavily]
+enabled = true
+api_key_env = "TAVILY_API_KEY"
+search_depth = "basic"`}</code></pre>
+  <ul>
+    <li><strong>Tavily</strong>: fast structured search, with options for answers and raw page content.</li>
+    <li><strong>Firecrawl</strong>: search that can also return page content as markdown.</li>
+    <li><strong>Perplexity</strong>: ranked search results.</li>
+    <li><strong>Parallel</strong>: goal-focused search with excerpts written for LLMs.</li>
+    <li><strong>Synthetic</strong>: uses the same <code>SYNTHETIC_API_KEY</code> as the Synthetic model provider, and sets itself up once that key is saved.</li>
+  </ul>
+  <p>
+    Each provider reads its key from an environment variable, such as
+    <code>TAVILY_API_KEY</code> or <code>FIRECRAWL_API_KEY</code>. Values in the config file
+    take priority over environment variables. Provider-specific tool names only appear when
+    <code>namespaced_tools = true</code>. The TUI's <strong>Web search provider</strong>
+    setting lists the hosted modes and each external provider, and shows whether a key is set
+    up. Hosted changes apply right away. Switching external providers takes effect the next
+    time Roder starts. API keys never appear in tool specs, errors, or discovery responses. See
+    <a href="/docs/providers/">Providers</a> and <a href="/docs/extensibility/">Extensibility</a>
+    for more.
+  </p>
+</DocsLayout>

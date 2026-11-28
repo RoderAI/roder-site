@@ -1,9 +1,15 @@
 ---
 import DocsLayout from "../layouts/DocsLayout.astro";
 
-import { categories } from "../data/extensions";
+import { categories, optInFeatures } from "../data/extensions";
 
 const totalCount = categories.reduce((sum, category) => sum + category.extensions.length, 0);
+
+const optInCount = Object.keys(optInFeatures).length;
+
+// Crates outside the released base build were "Default" before 0.4.24; they now need a feature build.
+const installLabel = (crate: string, install: string) =>
+  optInFeatures[crate] ? install.replace(/^Default( backend)?/, "Full build") : install;
 
 const installTone = (install: string) => {
   if (install.startsWith("Default")) return "is-default";
@@ -25,7 +31,7 @@ const installTone = (install: string) => {
   next={{ href: "/docs/event-bus/", title: "Events & replay" }}
 >
   <p>
-    This directory covers all {totalCount} <code>roder-ext-*</code> crates in the Roder workspace.
+    This directory covers all {totalCount} extension crates in the Roder workspace.
     Every extension implements the same contract: it declares a manifest
     (<code>id</code>, <code>version</code>, <code>provides</code>,
     <code>required_capabilities</code>) and installs typed services into the runtime registry.
@@ -36,9 +42,17 @@ const installTone = (install: string) => {
     <strong>Directory vs runtime.</strong> This page lists what exists in the source tree. The
     live runtime reports its installed set through the app-server <code>extensions/list</code>
     method — configuration, API keys, and distribution profiles decide which of these are
-    actually active. Distribution profiles (<code>full</code>, <code>minimal</code>,
-    <code>openai-only</code>, <code>anthropic-only</code>, <code>research-headless</code>) bundle
-    different subsets.
+    actually active.
+  </div>
+
+  <div class="callout">
+    <strong>Released binary vs full build.</strong> Since CLI 0.4.24, every opt-in extension is a
+    Cargo feature. The released <code>roder</code> binary ships the <code>base</code> build;
+    {optInCount} crates marked <span class="ext-feature">feature</span> below need
+    <code>--features &lt;name&gt;</code> or <code>--features full</code>.
+    <a href="/desktop/">Roder Desktop</a> embeds the full build. Custom profiles such as
+    <code>minimal</code>, <code>openai-only</code>, and <code>research-headless</code> are generated with
+    <code>roder-configure</code>; see <a href="/docs/distributions/">Distributions &amp; build features</a>.
   </div>
 
   <h2>Categories</h2>
@@ -59,7 +73,18 @@ const installTone = (install: string) => {
           <article class="ext-card">
             <header class="ext-head">
               <code class="ext-name">{ext.crate}</code>
-              <span class={`ext-install ${installTone(ext.install)}`}>{ext.install}</span>
+              <span class="ext-badges">
+                {optInFeatures[ext.crate] ? (
+                  <span class="ext-feature" title="Not in the released base binary">
+                    feature: {optInFeatures[ext.crate]}
+                  </span>
+                ) : (
+                  ext.crate.startsWith("roder-ext-") && <span class="ext-base" title="Included in the released roder binary">base</span>
+                )}
+                <span class={`ext-install ${installTone(installLabel(ext.crate, ext.install))}`}>
+                  {installLabel(ext.crate, ext.install)}
+                </span>
+              </span>
             </header>
             <div class="ext-provides">
               {ext.provides.map((service) => (
@@ -140,6 +165,31 @@ const installTone = (install: string) => {
     background: none;
     border: none;
     padding: 0;
+  }
+
+  .ext-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .ext-feature,
+  .ext-base {
+    border-radius: 999px;
+    padding: 0.1rem 0.55rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .ext-feature {
+    border: 1px solid var(--accent);
+    color: var(--accent-strong);
+  }
+
+  .ext-base {
+    border: 1px solid var(--teal);
+    color: var(--teal-dark);
   }
 
   .ext-install {

@@ -1,0 +1,172 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocFigure from "../../components/DocFigure.astro";
+import DistributionsDiagram from "../../components/diagrams/DistributionsDiagram.astro";
+---
+
+<DocsLayout
+  title="Distributions"
+  eyebrow="Architecture"
+  description="Choose what a Roder binary contains with Cargo features, or generate your own distribution crate with roder-configure."
+>
+  <p>
+    A Roder <strong>distribution</strong> is a binary built from <code>roder-cli</code>, optional
+    UI and control-plane crates, and a chosen set of extensions. What a binary contains is
+    decided at build time: an extension whose feature is off is left out entirely, so its
+    tools, providers, and commands never appear. Labs and products can ship their own
+    distribution without forking Roder core.
+  </p>
+
+  <DocFigure caption="Feature sets nest. Every build includes a core set; base (the default) adds the bundled providers and tools; full turns on every extension. Each shipped artifact picks one of these sets or a custom profile.">
+    <DistributionsDiagram />
+  </DocFigure>
+
+  <h2>Base, full, and minimal builds</h2>
+  <p>
+    Features live on the <code>roder</code> CLI crate and on <code>roder-extension-host</code>.
+  </p>
+  <ul>
+    <li>
+      <strong><code>base</code></strong> (the default) is what the released <code>roder</code>
+      binary, npm package, and Homebrew formula ship: Anthropic, the Claude Code provider,
+      Gemini, xAI, OpenRouter, roder.cloud, the Docker runner, and the cua desktop tools
+      (enabled with <code>[cua] enabled = true</code>).
+    </li>
+    <li>
+      <strong>Every build</strong>, including <code>--no-default-features</code>, includes OpenAI
+      Responses, custom OpenAI-compatible providers, the Codex and Claude Code
+      <a href="/docs/agent-backends/">agent backends</a>, git, plan mode, the task ledger,
+      verification, subagents, process tasks, process-hosted extensions, the local runner,
+      MCP, the inference router, terminal and desktop notifications, GitHub review, fork
+      rift, JSONL sessions, and Tavily web search.
+    </li>
+    <li><strong><code>full</code></strong> turns on every extension.</li>
+  </ul>
+
+  <pre><code>cargo build -p roder --release                                   # base
+cargo build -p roder --release --features full                   # everything
+cargo build -p roder --release --features zerolang,memory        # base plus two
+cargo build -p roder --release --no-default-features --features anthropic</code></pre>
+
+  <h2>Opt-in features</h2>
+  <p>Each opt-in extension has its own feature name:</p>
+  <ul>
+    <li><strong>Providers:</strong> <code>vertex</code>, <code>opencode</code>, <code>fireworks</code>, <code>poolside</code>, <code>cursor</code>, <code>xiaomi-mimo</code>, <code>kimi-code</code>, <code>synthetic</code>, <code>deepseek</code>, <code>hopper</code>, and (CLI only) <code>antigravity</code>, which also enables the Antigravity agent backend and its setup commands.</li>
+    <li><strong>Tools:</strong> <code>zerolang</code>, <code>design</code>, <code>webwright</code>, <code>jev</code>, <code>chrome</code>, <code>browser-use</code>, <code>knowledge</code>, <code>memory</code>, <code>honcho</code>, <code>embeddings</code>, <code>images</code>, <code>speech</code>.</li>
+    <li><strong>Search backends:</strong> <code>firecrawl-search</code>, <code>parallel-search</code>, <code>perplexity-search</code>, <code>synthetic-search</code>.</li>
+    <li><strong>Runners:</strong> <code>runner-blaxel</code>, <code>runner-cloudflare</code>, <code>runner-daytona</code>, <code>runner-e2b</code>, <code>runner-modal</code>, <code>runner-runloop</code>, <code>runner-sprites</code>, <code>runner-vercel</code>, or all of them with <code>hosted-runners</code>.</li>
+    <li><strong>Session stores:</strong> <code>mysql-session</code>, <code>postgres-session</code>.</li>
+  </ul>
+  <p>
+    <code>embeddings</code> builds the OpenAI, Google, and ZeroEntropy embedding providers
+    together; <code>images</code> and <code>speech</code> each cover their OpenAI and Google
+    providers. See <a href="/docs/media-generation/">media generation</a>,
+    <a href="/docs/speech/">speech</a>, and <a href="/docs/memories/">memories</a>.
+  </p>
+
+  <h2>"Not built into this Roder distribution"</h2>
+  <p>
+    If your configuration or command line names something the binary leaves out, Roder
+    fails with an error such as:
+  </p>
+  <pre><code>the antigravity backend is not built into this Roder distribution
+memory backend "honcho" is not built into this Roder distribution
+the postgres session store is not built into this Roder distribution</code></pre>
+  <p>
+    The same check covers the MySQL session store, an explicit
+    <code>web_search.provider</code>, the <code>roder zerolang</code> command, and Antigravity
+    sign-in commands. <code>--browser-use</code> prints a warning instead of failing. The fix is
+    to rebuild with the matching feature, or use a build that already includes it.
+  </p>
+
+  <h2>Shipped distributions</h2>
+  <ul>
+    <li><strong>Release binary</strong> (GitHub release, npm, Homebrew): <code>base</code>. See <a href="/docs/install/">Install</a>.</li>
+    <li><strong><a href="/docs/desktop/">Roder Desktop</a></strong> embeds a Roder binary built by its <code>roder-desktop-distro</code> crate with <code>roder/full</code>, so Desktop has every extension, including Antigravity.</li>
+    <li><strong><code>roder-hosted</code></strong> from the <code>roder-dist-hosted</code> crate is the multi-tenant <a href="/docs/hosted-service/">hosted service</a> binary. It builds the extension host with <code>base</code> plus <code>hosted-runners</code> and runs as <code>roder-hosted --config hosted.toml</code>.</li>
+    <li><strong><code>remote-roder-&lt;target&gt;</code></strong> is a small Linux app-server distribution for sandbox-hosted <a href="/docs/remote-nodes/">remote nodes</a>, described below.</li>
+  </ul>
+
+  <h2>Generating your own with roder-configure</h2>
+  <p>
+    <code>roder-configure</code> turns a profile into a standalone distribution crate. Run it
+    from a Roder checkout: generated crates reference the checkout's crates by path, depend
+    on <code>roder</code> with <code>default-features = false</code>, and turn on only the
+    features for the extensions in the profile.
+  </p>
+  <pre><code>cargo run -p roder-configure -- profile list
+cargo run -p roder-configure -- profile show openai-only &gt; profile.toml
+cargo run -p roder-configure -- validate profile.toml
+cargo run -p roder-configure -- generate --profile profile.toml --out dist/openai-roder
+cargo run -p roder-configure -- generate --profile profile.toml --out dist/openai-roder --build</code></pre>
+  <p>
+    Add <code>--format json</code> for CI-friendly output, and set
+    <code>RODER_CONFIGURE_OFFLINE=1</code> to pass <code>--offline</code> to Cargo during
+    <code>--build</code>. Browse extension metadata with <code>catalog list</code> and
+    <code>catalog show &lt;id&gt;</code>.
+  </p>
+
+  <h3>Built-in profiles</h3>
+  <ul>
+    <li><code>minimal</code>: CLI and TUI with JSONL threads, plan mode, and terminal notifications.</li>
+    <li><code>openai-only</code> / <code>anthropic-only</code>: one inference path plus CLI, TUI, and app-server.</li>
+    <li><code>research-headless</code>: no TUI; app-server, OpenAI Responses, disk context, memory, subagents, and process tasks.</li>
+    <li><code>remote-app-server</code>: no TUI or CLI; app-server for sandbox-hosted nodes.</li>
+    <li><code>tavily</code>: OpenAI Responses plus Tavily-backed web search via <code>TAVILY_API_KEY</code>.</li>
+    <li><code>zero-coder-edits</code>: headless, with only the <a href="/docs/zerolang/">Zerolang</a> checked graph-edit tools advertised.</li>
+    <li><code>full</code>: every first-party extension.</li>
+  </ul>
+
+  <h3>Custom profiles</h3>
+  <pre><code>{`id = "customer-headless"
+description = "Customer-facing app-server distribution with no TUI"
+
+[distribution]
+name = "customer-roder"
+version = "0.1.0"
+include_tui = false
+include_app_server = true
+include_cli = true
+extensions = [
+  "openai-responses",
+  "jsonl-thread-store",
+  "plan-mode",
+  "notify-terminal",
+]
+default_provider = "openai-responses"
+default_thread_store = "jsonl-thread-store"`}</code></pre>
+  <p>
+    Profiles are strict: unknown fields are rejected, extension ids must exist, the default
+    provider and thread store must be selected, and declared conflicts are caught before
+    generation. Each extension declares its id, category, required and optional environment
+    variables, and required capabilities in <code>[package.metadata.roder.distribution]</code>.
+  </p>
+
+  <div class="callout">
+    <p>
+      Generated configs never contain secret values. Set keys such as
+      <code>OPENAI_API_KEY</code> at runtime; don't write them into <code>profile.toml</code>
+      or the generated <code>config.toml</code>.
+    </p>
+  </div>
+
+  <h2>Remote app-server artifacts</h2>
+  <p>
+    The <code>remote-app-server</code> profile builds the binary published as
+    <code>remote-roder-&lt;target&gt;</code> (for example
+    <code>remote-roder-x86_64-unknown-linux-gnu</code>) with a matching <code>.sha256</code>,
+    alongside the default <code>roder-&lt;target&gt;</code> binaries on the <code>latest</code>
+    GitHub release. Sprites bootstraps download it, install it as
+    <code>.roder/bin/roder</code>, and run <code>roder app-server --remote</code> as a managed
+    background service. See <a href="/docs/cloud-machines/">Cloud machines</a>.
+  </p>
+  <pre><code>cargo run -p roder-configure -- profile show remote-app-server &gt; remote-app-server-profile.toml
+cargo run -p roder-configure -- generate --profile remote-app-server-profile.toml --out dist/remote-roder --build</code></pre>
+
+  <h2>Testing distributions</h2>
+  <p>
+    <code>make test</code> runs the workspace suite against the full build.
+    <code>make check-distributions</code> lints the minimal, base, and full builds and runs
+    the CLI and extension-host tests for minimal and base.
+  </p>
+</DocsLayout>

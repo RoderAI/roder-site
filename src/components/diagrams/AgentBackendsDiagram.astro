@@ -1,0 +1,61 @@
+---
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 860 410" role="img" aria-labelledby="dg-agent-backends-title">
+  <title id="dg-agent-backends-title">
+    Roder clients talk to one app-server protocol; the app-server runs either the native Roder backend or one external agent backend chosen with --backend.
+  </title>
+  <ArrowDefs />
+
+  <text class="dg-title" x="30" y="26">Clients (unchanged)</text>
+  <rect class="dg-box" x="90" y="38" width="200" height="52" rx="8"></rect>
+  <text class="dg-label" x="190" y="69" text-anchor="middle">Roder TUI</text>
+  <rect class="dg-box" x="330" y="38" width="200" height="52" rx="8"></rect>
+  <text class="dg-label" x="430" y="69" text-anchor="middle">Roder Desktop</text>
+  <rect class="dg-box" x="570" y="38" width="200" height="52" rx="8"></rect>
+  <text class="dg-label" x="670" y="69" text-anchor="middle">App-server client</text>
+
+  <path class="dg-arrow" d="M190 90 L330 138"></path>
+  <path class="dg-arrow" d="M430 90 L430 138"></path>
+  <path class="dg-arrow" d="M670 90 L530 138"></path>
+
+  <rect class="dg-box--dark" x="230" y="140" width="400" height="60" rx="8"></rect>
+  <text class="dg-label dg-on-dark" x="430" y="166" text-anchor="middle">roder app-server</text>
+  <text class="dg-mono dg-on-dark" x="430" y="187" text-anchor="middle">thread/start, turn/start, approvals</text>
+  <text class="dg-sub" x="645" y="176">bound at start: --backend &lt;id&gt;</text>
+
+  <path class="dg-arrow dg-arrow--teal" d="M330 200 L180 268"></path>
+  <path class="dg-arrow dg-arrow--accent" d="M430 200 L450 268"></path>
+  <path class="dg-arrow dg-arrow--accent" d="M500 200 L605 268"></path>
+  <path class="dg-arrow dg-arrow--accent" d="M560 200 L760 268"></path>
+
+  <rect class="dg-group" x="30" y="236" width="300" height="160" rx="8"></rect>
+  <text class="dg-title" x="46" y="256">Native backend (default)</text>
+  <rect class="dg-box--teal" x="50" y="270" width="260" height="50" rx="8"></rect>
+  <text class="dg-label" x="180" y="292" text-anchor="middle">Roder inference loop</text>
+  <text class="dg-sub" x="180" y="310" text-anchor="middle">Roder tools, policy, sessions</text>
+  <rect class="dg-box--muted" x="50" y="332" width="260" height="50" rx="8"></rect>
+  <text class="dg-label" x="180" y="354" text-anchor="middle">Inference providers</text>
+  <text class="dg-sub" x="180" y="372" text-anchor="middle">OpenAI, Anthropic, Claude Code, ...</text>
+
+  <rect class="dg-group" x="360" y="236" width="480" height="160" rx="8"></rect>
+  <text class="dg-title" x="376" y="256">External agent backends</text>
+  <rect class="dg-box--accent" x="380" y="270" width="140" height="112" rx="8"></rect>
+  <text class="dg-label" x="450" y="296" text-anchor="middle">Codex</text>
+  <text class="dg-mono" x="450" y="320" text-anchor="middle">codex</text>
+  <text class="dg-mono" x="450" y="336" text-anchor="middle">app-server</text>
+  <text class="dg-sub" x="450" y="364" text-anchor="middle">JSONL over stdio</text>
+
+  <rect class="dg-box--accent" x="535" y="270" width="140" height="112" rx="8"></rect>
+  <text class="dg-label" x="605" y="296" text-anchor="middle">Claude Code</text>
+  <text class="dg-mono" x="605" y="320" text-anchor="middle">claude CLI</text>
+  <text class="dg-mono" x="605" y="336" text-anchor="middle">private PTY</text>
+  <text class="dg-sub" x="605" y="364" text-anchor="middle">no tmux needed</text>
+
+  <rect class="dg-box--accent" x="690" y="270" width="140" height="112" rx="8"></rect>
+  <text class="dg-label" x="760" y="296" text-anchor="middle">Antigravity</text>
+  <text class="dg-mono" x="760" y="320" text-anchor="middle">agy acp</text>
+  <text class="dg-mono" x="760" y="336" text-anchor="middle">ACP over stdio</text>
+  <text class="dg-sub" x="760" y="364" text-anchor="middle">opt-in build</text>
+</svg>

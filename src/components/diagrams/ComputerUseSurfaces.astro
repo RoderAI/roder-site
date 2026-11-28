@@ -1,0 +1,76 @@
+---
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 880 400" role="img" aria-labelledby="cus-title cus-desc">
+  <title id="cus-title">Roder's computer-use and browser tool families</title>
+  <desc id="cus-desc">
+    The Roder agent loop reaches the cua desktop tools, which ship in the released base
+    build, and five browser families that need an opt-in build feature: native computer
+    use, Chrome, Jev, browser-use and Webwright.
+  </desc>
+  <ArrowDefs />
+
+  <rect class="dg-box--dark" x="320" y="18" width="240" height="58" rx="8"></rect>
+  <text class="dg-label dg-on-dark" x="440" y="42" text-anchor="middle">Roder agent loop</text>
+  <text class="dg-sub dg-on-dark" x="440" y="62" text-anchor="middle">policy modes and approvals</text>
+
+  <!-- Base build -->
+  <rect class="dg-group" x="20" y="118" width="250" height="262" rx="8"></rect>
+  <text class="dg-title" x="36" y="142">Released base build</text>
+
+  <rect class="dg-box--teal" x="40" y="160" width="210" height="64" rx="8"></rect>
+  <text class="dg-label" x="145" y="186" text-anchor="middle">cua_* desktop tools</text>
+  <text class="dg-mono" x="145" y="208" text-anchor="middle">[cua] enabled = true</text>
+
+  <rect class="dg-box--muted" x="40" y="262" width="210" height="96" rx="8"></rect>
+  <text class="dg-label" x="145" y="290" text-anchor="middle">Cua Driver desktop</text>
+  <text class="dg-sub" x="145" y="314" text-anchor="middle">Linux X11 runner sandbox</text>
+  <text class="dg-sub" x="145" y="334" text-anchor="middle">or local macOS app</text>
+  <path class="dg-arrow dg-arrow--teal" d="M145 224 L145 258"></path>
+
+  <!-- Opt-in features -->
+  <rect class="dg-group" x="290" y="118" width="570" height="262" rx="8"></rect>
+  <text class="dg-title" x="306" y="142">Opt-in build features</text>
+
+  <rect class="dg-box" x="300" y="160" width="104" height="124" rx="8"></rect>
+  <text class="dg-label" x="352" y="188" text-anchor="middle">Native CU</text>
+  <text class="dg-mono" x="352" y="212" text-anchor="middle">computer</text>
+  <text class="dg-sub" x="352" y="238" text-anchor="middle">OpenAI only</text>
+  <text class="dg-sub" x="352" y="256" text-anchor="middle">Chrome via CDP</text>
+
+  <rect class="dg-box" x="412" y="160" width="104" height="124" rx="8"></rect>
+  <text class="dg-label" x="464" y="188" text-anchor="middle">Chrome</text>
+  <text class="dg-mono" x="464" y="212" text-anchor="middle">chrome_*</text>
+  <text class="dg-sub" x="464" y="238" text-anchor="middle">your signed-in</text>
+  <text class="dg-sub" x="464" y="256" text-anchor="middle">Chrome tabs</text>
+
+  <rect class="dg-box" x="524" y="160" width="104" height="124" rx="8"></rect>
+  <text class="dg-label" x="576" y="188" text-anchor="middle">Jev</text>
+  <text class="dg-mono" x="576" y="212" text-anchor="middle">jev_browse</text>
+  <text class="dg-sub" x="576" y="238" text-anchor="middle">one bounded</text>
+  <text class="dg-sub" x="576" y="256" text-anchor="middle">goal per call</text>
+
+  <rect class="dg-box" x="636" y="160" width="104" height="124" rx="8"></rect>
+  <text class="dg-label" x="688" y="188" text-anchor="middle">browser-use</text>
+  <text class="dg-mono" x="688" y="212" text-anchor="middle">browser_use_*</text>
+  <text class="dg-sub" x="688" y="238" text-anchor="middle">fresh isolated</text>
+  <text class="dg-sub" x="688" y="256" text-anchor="middle">browser (uvx)</text>
+
+  <rect class="dg-box" x="748" y="160" width="104" height="124" rx="8"></rect>
+  <text class="dg-label" x="800" y="188" text-anchor="middle">Webwright</text>
+  <text class="dg-mono" x="800" y="212" text-anchor="middle">webwright.*</text>
+  <text class="dg-sub" x="800" y="238" text-anchor="middle">Playwright</text>
+  <text class="dg-sub" x="800" y="256" text-anchor="middle">scripts + runs</text>
+
+  <text class="dg-sub" x="575" y="326" text-anchor="middle">Build with the matching Cargo feature, or --features full.</text>
+  <text class="dg-sub" x="575" y="346" text-anchor="middle">Roder Desktop embeds the full build.</text>
+
+  <!-- Arrows from the agent loop -->
+  <path class="dg-arrow dg-arrow--teal" d="M380 76 L160 156"></path>
+  <path class="dg-arrow dg-arrow--dashed" d="M410 76 L356 156"></path>
+  <path class="dg-arrow dg-arrow--dashed" d="M430 76 L462 156"></path>
+  <path class="dg-arrow dg-arrow--dashed" d="M450 76 L572 156"></path>
+  <path class="dg-arrow dg-arrow--dashed" d="M470 76 L684 156"></path>
+  <path class="dg-arrow dg-arrow--dashed" d="M490 76 L794 156"></path>
+</svg>

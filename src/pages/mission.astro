@@ -365,44 +365,6 @@ const roadmap = [
   </section>
 
   <script>
-    const posthog = (window as Window & {
-      posthog?: {
-        capture: (event: string, properties: Record<string, string>) => void;
-        captureLog: (log: { body: string; level: "info"; attributes: Record<string, string> }) => void;
-      };
-    }).posthog;
-
-    const setActiveDiagramNode = (diagram, target) => {
-      diagram.dataset.active = target;
-      diagram.querySelectorAll(".diagram-node").forEach((node) => {
-        node.setAttribute("aria-pressed", String(node.dataset.target === target));
-      });
-      diagram.querySelectorAll(".diagram-detail").forEach((detail) => {
-        detail.classList.toggle("is-active", detail.dataset.detail === target);
-      });
-    };
-
-    document.querySelectorAll(".interactive-diagram").forEach((diagram) => {
-      const initial = diagram.dataset.active;
-      if (initial) setActiveDiagramNode(diagram, initial);
-
-      diagram.addEventListener("click", (event) => {
-        const node = event.target instanceof Element
-          ? event.target.closest(".diagram-node")
-          : null;
-        if (!(node instanceof HTMLElement) || !node.dataset.target) return;
-        setActiveDiagramNode(diagram, node.dataset.target);
-        const diagramName = diagram.dataset.analyticsDiagram || "unknown";
-        posthog?.capture("diagram_explored", {
-          diagram: diagramName,
-          selected_item: node.dataset.target,
-        });
-        posthog?.captureLog({
-          body: "architecture diagram explored",
-          level: "info",
-          attributes: { diagram: diagramName, selected_item: node.dataset.target },
-        });
-      });
-    });
+    import "../scripts/interactiveDiagrams";
   </script>
 </Layout>

@@ -1,0 +1,58 @@
+---
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 880 420" role="img" aria-labelledby="dg-distributions-title">
+  <title id="dg-distributions-title">
+    Cargo feature sets nest: every build contains a core set, base adds the default providers and tools, and full turns on every extension. Release binaries, Desktop, roder-configure crates, remote-roder, and roder-hosted each pick a set.
+  </title>
+  <ArrowDefs />
+
+  <rect class="dg-box--muted" x="30" y="30" width="470" height="370" rx="8"></rect>
+  <text class="dg-title" x="48" y="54">full</text>
+  <text class="dg-mono" x="100" y="54">--features full</text>
+  <text class="dg-sub" x="48" y="338">+ vertex, fireworks, cursor, deepseek, antigravity, ...</text>
+  <text class="dg-sub" x="48" y="358">+ memory, chrome, webwright, zerolang, images, speech</text>
+  <text class="dg-sub" x="48" y="378">+ hosted runners, MySQL / PostgreSQL sessions</text>
+
+  <rect class="dg-box--accent" x="50" y="70" width="430" height="246" rx="8"></rect>
+  <text class="dg-title" x="68" y="94">base (default)</text>
+  <text class="dg-sub" x="68" y="116">Anthropic, Claude Code provider, Gemini, xAI,</text>
+  <text class="dg-sub" x="68" y="134">OpenRouter, roder.cloud, Docker runner, cua</text>
+
+  <rect class="dg-box" x="70" y="152" width="390" height="146" rx="8"></rect>
+  <text class="dg-label" x="88" y="180">Every build</text>
+  <text class="dg-mono" x="190" y="180">--no-default-features</text>
+  <text class="dg-sub" x="88" y="206">OpenAI Responses, OpenAI-compatible providers,</text>
+  <text class="dg-sub" x="88" y="224">MCP, git, plan mode, subagents, task ledger,</text>
+  <text class="dg-sub" x="88" y="242">process tasks, JSONL sessions, Tavily search,</text>
+  <text class="dg-sub" x="88" y="260">local runner, notifications, GitHub review,</text>
+  <text class="dg-sub" x="88" y="278">Codex and Claude Code agent backends</text>
+
+  <text class="dg-title" x="560" y="24">Shipped artifacts</text>
+
+  <rect class="dg-box" x="560" y="36" width="300" height="54" rx="8"></rect>
+  <text class="dg-label" x="578" y="59">roder release binary</text>
+  <text class="dg-sub" x="578" y="78">GitHub release, npm, Homebrew</text>
+  <path class="dg-arrow dg-arrow--accent" d="M560 63 L484 100"></path>
+
+  <rect class="dg-box" x="560" y="104" width="300" height="54" rx="8"></rect>
+  <text class="dg-label" x="578" y="127">Roder Desktop</text>
+  <text class="dg-mono" x="578" y="146">roder-desktop-distro: roder/full</text>
+  <path class="dg-arrow dg-arrow--teal" d="M560 131 C 530 160, 520 250, 504 290"></path>
+
+  <rect class="dg-box" x="560" y="172" width="300" height="54" rx="8"></rect>
+  <text class="dg-label" x="578" y="195">roder-hosted</text>
+  <text class="dg-mono" x="578" y="214">base + hosted-runners</text>
+  <path class="dg-arrow dg-arrow--accent" d="M560 199 L484 220"></path>
+
+  <rect class="dg-box--teal" x="560" y="250" width="300" height="54" rx="8"></rect>
+  <text class="dg-label" x="578" y="273">roder-configure crate</text>
+  <text class="dg-sub" x="578" y="292">profile.toml picks extensions + features</text>
+  <path class="dg-arrow dg-arrow--dashed" d="M560 277 L464 262"></path>
+
+  <rect class="dg-box--muted" x="560" y="336" width="300" height="54" rx="8"></rect>
+  <text class="dg-label" x="578" y="359">remote-roder-&lt;target&gt;</text>
+  <text class="dg-sub" x="578" y="378">remote-app-server profile, Linux</text>
+  <path class="dg-arrow" d="M710 336 L710 306"></path>
+</svg>
