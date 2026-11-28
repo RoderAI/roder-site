@@ -25,6 +25,13 @@ roder acp`}</code></pre>
     use. With Codex selected, clients can request browser sign-in through
     <code>authenticate</code>. Roder owns provider credentials.
   </p>
+  <p>
+    Configure your ACP client to launch the <code>roder</code> executable with
+    <code>acp</code> as its argument. The executable must be on the client's
+    <code>PATH</code>; otherwise, use its absolute path. From a source checkout, run
+    <code>cargo run -p roder -- acp</code>.
+  </p>
+
   <h2>Persistent sessions</h2>
   <ul>
     <li>Create sessions with <code>session/new</code>; load or resume stored sessions after restarting the host.</li>
@@ -32,6 +39,12 @@ roder acp`}</code></pre>
     <li><code>session/close</code> releases active resources without deleting persisted history.</li>
     <li>Text, image prompts, resource links, assistant streaming, tool activity, cancellation, and permission requests translate to the native runtime.</li>
   </ul>
+
+  <p>
+    Send <code>session/cancel</code> as a notification. The outstanding
+    <code>session/prompt</code> request returns a successful response with
+    <code>stopReason: "cancelled"</code> after the turn ends.
+  </p>
 
   <h2>Choose a model and permission mode</h2>
   <p>
@@ -83,6 +96,12 @@ roder acp`}</code></pre>
     and <a href="https://github.com/RoderAI/roder/blob/master/docs/openclaw-acp.md">ACPx and OpenClaw setup</a>
     for host-specific configuration. Session deletion, additional workspace roots,
     audio, and embedded resource content remain unsupported.
+  </p>
+
+  <p>
+    Use <a href="/docs/app-server/">the native app-server JSON-RPC API</a> for Roder's
+    lifecycle, recovery, drain, and ownership diagnostics. Those details are not exposed
+    as ACP capabilities.
   </p>
 
   <div class="callout">
