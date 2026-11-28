@@ -1,0 +1,85 @@
+---
+import { getCollection } from "astro:content";
+import ChangelogSwitch from "../../../components/ChangelogSwitch.astro";
+import Layout from "../../../layouts/Layout.astro";
+import { desktopChangelogUrl, formatReleaseDate, sortChangelog, versionLabel } from "../../../lib/changelog";
+
+const entries = sortChangelog(await getCollection("desktopChangelog"));
+const [latest, ...olderEntries] = entries;
+---
+
+<Layout
+  title="Roder Desktop changelog"
+  description="User-facing release notes for the Roder Desktop app, sourced from the roder-desktop GitHub releases."
+>
+  <section class="changelog-hero">
+    <div class="container changelog-hero__inner">
+      <div>
+        <ChangelogSwitch current="desktop" />
+        <div class="eyebrow">Roder Desktop releases</div>
+        <h1>Changelog</h1>
+        <p>
+          User-facing notes for the <a href="/desktop/">Roder Desktop</a> app. These entries are based on the
+          {" "}<a href="https://github.com/RoderAI/roder-desktop/releases" rel="noopener">GitHub releases</a>
+          {" "}and the changes in each tag, rewritten around what you can now do in the app. Each release
+          names the <a href="/changelog/">Roder harness</a> version it embeds.
+        </p>
+      </div>
+      {
+        latest && (
+          <div class="changelog-release-card" aria-label="Latest Roder Desktop release">
+            <span>Latest</span>
+            <strong>{latest.data.version}</strong>
+            <a href={desktopChangelogUrl(latest)}>Read release</a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="container changelog-page">
+    {
+      latest ? (
+        <>
+          <article class="changelog-feature">
+            <div class="release-meta">
+              <span>{formatReleaseDate(latest.data.releaseDate)}</span>
+              <span>{latest.data.sinceVersion ? `Releases ${versionLabel(latest)}` : `${latest.data.tag}`}</span>
+              {latest.data.harnessVersion && <span>Harness {latest.data.harnessVersion}</span>}
+            </div>
+            <h2>
+              <a href={desktopChangelogUrl(latest)}>{latest.data.headline}</a>
+            </h2>
+            <p>{latest.data.summary}</p>
+            <div class="release-actions">
+              <a href={desktopChangelogUrl(latest)}>Read release notes</a>
+              <a href={latest.data.githubUrl} rel="noopener">{latest.data.sinceVersion ? "GitHub releases" : "GitHub release"}</a>
+            </div>
+          </article>
+
+          <div class="changelog-list" aria-label="Older Roder Desktop releases">
+            {olderEntries.map((entry) => (
+              <article class="changelog-entry">
+                <div class="release-meta">
+                  <span>{formatReleaseDate(entry.data.releaseDate)}</span>
+                  <span>{entry.data.sinceVersion ? `Releases ${versionLabel(entry)}` : `${entry.data.tag}`}</span>
+                  {entry.data.harnessVersion && <span>Harness {entry.data.harnessVersion}</span>}
+                </div>
+                <h2>
+                  <a href={desktopChangelogUrl(entry)}>{versionLabel(entry)}: {entry.data.headline}</a>
+                </h2>
+                <p>{entry.data.summary}</p>
+                <div class="release-actions">
+                  <a href={desktopChangelogUrl(entry)}>Read release notes</a>
+                  <a href={entry.data.githubUrl} rel="noopener">{entry.data.sinceVersion ? "GitHub releases" : "GitHub release"}</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </>
+      ) : (
+        <p class="empty-state">No Roder Desktop release notes have been published yet.</p>
+      )
+    }
+  </section>
+</Layout>

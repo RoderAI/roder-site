@@ -1,0 +1,21 @@
+---
+interface Props {
+  current: "cli" | "desktop";
+}
+
+const { current } = Astro.props;
+const options = [
+  { id: "cli", href: "/changelog/", label: "CLI" },
+  { id: "desktop", href: "/desktop/changelog/", label: "Desktop" },
+] as const;
+---
+
+<nav class="changelog-switch" aria-label="Changelog product">
+  {
+    options.map((option) => (
+      <a href={option.href} aria-current={option.id === current ? "page" : undefined}>
+        {option.label}
+      </a>
+    ))
+  }
+</nav>

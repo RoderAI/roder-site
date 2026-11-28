@@ -1,9 +1,9 @@
-import type { ChangelogEntry } from "./changelog";
+import { versionLabel, type ChangelogEntry, type DesktopChangelogEntry } from "./changelog";
 
 export const SITE_URL = "https://roder.sh";
 export const SITE_NAME = "Roder";
 export const DEFAULT_DESCRIPTION =
-  "Roder is reusable Rust infrastructure for building, evaluating, and embedding coding agents.";
+  "Roder is an open Rust harness for coding agents, with desktop and terminal clients for real project work.";
 export const DEFAULT_OG_IMAGE = "/og/default.png";
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
@@ -47,14 +47,28 @@ export const staticOgPages: OgImageMetadata[] = [
     slug: "default",
     title: "Roder",
     description: DEFAULT_DESCRIPTION,
-    eyebrow: "Runtime infrastructure",
+    eyebrow: "Open coding-agent harness",
     accent: "orange",
   },
   {
     slug: "index",
-    title: "Runtime infrastructure for coding agents",
-    description: "Real tools, policy, state, events, replay, and one control plane for every client.",
+    title: "The open coding-agent harness and desktop",
+    description: "Choose your models, coordinate agents, and keep tools and project work in one workspace. Use Roder or build on it.",
     eyebrow: "Roder",
+    accent: "orange",
+  },
+  {
+    slug: "harness",
+    title: "Build the agent. Reuse the harness.",
+    description: "An open Rust runtime for tools, policy, persistent state, and agent coordination. Bring your client and capabilities.",
+    eyebrow: "The Roder harness",
+    accent: "graphite",
+  },
+  {
+    slug: "cli",
+    title: "The Roder harness, in your terminal",
+    description: "Choose a model, work in a repository, delegate tasks, and inspect the results from the CLI.",
+    eyebrow: "Terminal client",
     accent: "orange",
   },
   {
@@ -70,6 +84,13 @@ export const staticOgPages: OgImageMetadata[] = [
     description: "User-facing release notes for the roder command-line interface.",
     eyebrow: "Release notes",
     accent: "orange",
+  },
+  {
+    slug: "desktop/changelog",
+    title: "Roder Desktop changelog",
+    description: "User-facing release notes for the Roder Desktop app.",
+    eyebrow: "Release notes",
+    accent: "mint",
   },
   {
     slug: "evals",
@@ -102,7 +123,7 @@ export const staticOgPages: OgImageMetadata[] = [
   {
     slug: "desktop",
     title: "Roder Desktop",
-    description: "Local coding-agent app with subagents, workspace panels, MCP, skills, and the full model catalog.",
+    description: "A local workspace for agent-powered coding: choose models, delegate work, inspect changes, and keep project context.",
     eyebrow: "Desktop app",
     accent: "orange",
   },
@@ -178,10 +199,31 @@ export const staticOgPages: OgImageMetadata[] = [
   },
   {
     slug: "docs/desktop",
-    title: "Desktop clients",
-    description: "How native desktop shells should integrate with the Roder app-server control plane.",
+    title: "Desktop guide",
+    description: "Use Roder Desktop threads, projects, workspace panels, configuration, and updates.",
     eyebrow: "Documentation",
     accent: "graphite",
+  },
+  {
+    slug: "docs/persistent-agents",
+    title: "Persistent agents & issues",
+    description: "Create a long-lived workspace assistant, enable work explicitly, and track local project issues.",
+    eyebrow: "Documentation",
+    accent: "mint",
+  },
+  {
+    slug: "docs/cloud-machines",
+    title: "Cloud Machines",
+    description: "Bind desktop threads to remote workspaces and understand where tools and data run.",
+    eyebrow: "Documentation",
+    accent: "graphite",
+  },
+  {
+    slug: "docs/thread-followups",
+    title: "Thread follow-ups",
+    description: "Request runtime-local reminders, recurring checks, and topic-triggered turns.",
+    eyebrow: "Documentation",
+    accent: "mint",
   },
   {
     slug: "docs/edit-tools",
@@ -261,6 +303,13 @@ export const staticOgPages: OgImageMetadata[] = [
     accent: "graphite",
   },
   {
+    slug: "docs/local-hooks",
+    title: "Local hooks",
+    description: "Project-local Codex-compatible hooks around sessions, prompts, tools, compaction, and subagents, with one SessionStart setup per opened thread.",
+    eyebrow: "Documentation",
+    accent: "graphite",
+  },
+  {
     slug: "docs/media-generation",
     title: "Media generation",
     description: "Provider-neutral image generation and media artifacts.",
@@ -277,7 +326,7 @@ export const staticOgPages: OgImageMetadata[] = [
   {
     slug: "docs/openrouter",
     title: "OpenRouter",
-    description: "Configure Roder's OpenRouter provider and Grok Build model route.",
+    description: "Configure Roder's OpenRouter provider and Grok 4.6 model route.",
     eyebrow: "Documentation",
     accent: "graphite",
   },
@@ -343,6 +392,13 @@ export const staticOgPages: OgImageMetadata[] = [
     description: "Provider-native discovery for large tool catalogs.",
     eyebrow: "Documentation",
     accent: "orange",
+  },
+  {
+    slug: "docs/browser-decisions",
+    title: "Browser decisions",
+    description: "Jev and OpenAI Decisions with semantic DOM evidence, shared browser sessions and observable completion checks.",
+    eyebrow: "Documentation",
+    accent: "graphite",
   },
   {
     slug: "docs/tools",
@@ -419,6 +475,7 @@ export function ogImageForPath(pathname: string): string {
   const slug = normalized.replace(/^\/|\/$/g, "");
   if (slug.startsWith("docs/")) return `/og/${slug}.png`;
   if (slug.startsWith("changelog/") && slug !== "changelog") return `/og/${slug}.png`;
+  if (slug.startsWith("desktop/changelog/")) return `/og/${slug}.png`;
   if (staticOgPages.some((page) => page.slug === slug)) return `/og/${slug}.png`;
   return DEFAULT_OG_IMAGE;
 }
@@ -429,6 +486,10 @@ export function docsOgImageForPath(pathname: string): string {
 
 export function changelogOgImage(entry: ChangelogEntry): string {
   return `/og/changelog/${entry.data.version}.png`;
+}
+
+export function desktopChangelogOgImage(entry: DesktopChangelogEntry): string {
+  return `/og/desktop/changelog/${entry.data.version}.png`;
 }
 
 export function buildSeo(input: SeoInput): SeoMetadata {
@@ -457,6 +518,17 @@ export function ogMetadataForChangelog(entry: ChangelogEntry): OgImageMetadata {
     description: entry.data.summary,
     eyebrow: "Roder CLI release",
     accent: "orange",
-    version: entry.data.version,
+    version: versionLabel(entry),
+  };
+}
+
+export function ogMetadataForDesktopChangelog(entry: DesktopChangelogEntry): OgImageMetadata {
+  return {
+    slug: `desktop/changelog/${entry.data.version}`,
+    title: entry.data.headline,
+    description: entry.data.summary,
+    eyebrow: "Roder Desktop release",
+    accent: "mint",
+    version: versionLabel(entry),
   };
 }

@@ -1,15 +1,23 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
+const semver = /^\d+\.\d+\.\d+$/;
+
+const releaseFields = {
+  version: z.string().regex(semver),
+  releaseDate: z.coerce.date(),
+  githubUrl: z.string().url(),
+  headline: z.string().min(1),
+  summary: z.string().min(1),
+  // Set when one entry summarizes every release from sinceVersion through version.
+  sinceVersion: z.string().regex(semver).optional(),
+};
+
 const changelog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/changelog" }),
   schema: z.object({
-    version: z.string().regex(/^\d+\.\d+\.\d+$/),
-    releaseDate: z.coerce.date(),
+    ...releaseFields,
     tag: z.string().regex(/^roder\/v\d+\.\d+\.\d+$/),
-    githubUrl: z.string().url(),
-    headline: z.string().min(1),
-    summary: z.string().min(1),
     demo: z
       .object({
         command: z.string().min(1),
@@ -21,4 +29,15 @@ const changelog = defineCollection({
   }),
 });
 
-export const collections = { changelog };
+// Roder Desktop releases, sourced from RoderAI/roder-desktop tags (`v<semver>`).
+const desktopChangelog = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/desktop-changelog" }),
+  schema: z.object({
+    ...releaseFields,
+    tag: z.string().regex(/^v\d+\.\d+\.\d+$/),
+    // Embedded Roder harness version pinned by the Desktop release.
+    harnessVersion: z.string().regex(semver).optional(),
+  }),
+});
+
+export const collections = { changelog, desktopChangelog };
