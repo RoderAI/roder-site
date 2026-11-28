@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import "../styles/nav.css";
 import "../styles/product-navigation.css";
+import PostHog from "../components/posthog.astro";
 import { buildSeo, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_NAME, type SeoType } from "../lib/seo";
 
 export interface Props {
@@ -99,6 +100,7 @@ const resourceLinks = [
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600;700&display=swap"
     />
     <title>{seo.title}</title>
+    <PostHog />
   </head>
   <body>
     <header class="site-header" data-site-header>

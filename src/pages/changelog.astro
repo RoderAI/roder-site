@@ -1,7 +1,8 @@
 ---
 import { getCollection } from "astro:content";
+import ChangelogSwitch from "../components/ChangelogSwitch.astro";
 import Layout from "../layouts/Layout.astro";
-import { changelogUrl, formatReleaseDate, sortChangelog } from "../lib/changelog";
+import { changelogUrl, formatReleaseDate, sortChangelog, versionLabel } from "../lib/changelog";
 
 const entries = sortChangelog(await getCollection("changelog"));
 const [latest, ...olderEntries] = entries;
@@ -14,6 +15,7 @@ const [latest, ...olderEntries] = entries;
   <section class="changelog-hero">
     <div class="container changelog-hero__inner">
       <div>
+        <ChangelogSwitch current="cli" />
         <div class="eyebrow">Roder CLI releases</div>
         <h1>Changelog</h1>
         <p>
@@ -42,7 +44,7 @@ const [latest, ...olderEntries] = entries;
           <article class="changelog-feature">
             <div class="release-meta">
               <span>{formatReleaseDate(latest.data.releaseDate)}</span>
-              <span>{latest.data.tag}</span>
+              <span>{latest.data.sinceVersion ? `Releases ${versionLabel(latest)}` : `${latest.data.tag}`}</span>
             </div>
             <h2>
               <a href={changelogUrl(latest)}>{latest.data.headline}</a>
@@ -58,7 +60,7 @@ const [latest, ...olderEntries] = entries;
 
             <div class="release-actions">
               <a href={changelogUrl(latest)}>Read release notes</a>
-              <a href={latest.data.githubUrl} rel="noopener">GitHub release</a>
+              <a href={latest.data.githubUrl} rel="noopener">{latest.data.sinceVersion ? "GitHub releases" : "GitHub release"}</a>
             </div>
           </article>
 
@@ -67,15 +69,15 @@ const [latest, ...olderEntries] = entries;
               <article class="changelog-entry">
                 <div class="release-meta">
                   <span>{formatReleaseDate(entry.data.releaseDate)}</span>
-                  <span>{entry.data.tag}</span>
+                  <span>{entry.data.sinceVersion ? `Releases ${versionLabel(entry)}` : `${entry.data.tag}`}</span>
                 </div>
                 <h2>
-                  <a href={changelogUrl(entry)}>{entry.data.version}: {entry.data.headline}</a>
+                  <a href={changelogUrl(entry)}>{versionLabel(entry)}: {entry.data.headline}</a>
                 </h2>
                 <p>{entry.data.summary}</p>
                 <div class="release-actions">
                   <a href={changelogUrl(entry)}>Read release notes</a>
-                  <a href={entry.data.githubUrl} rel="noopener">GitHub release</a>
+                  <a href={entry.data.githubUrl} rel="noopener">{entry.data.sinceVersion ? "GitHub releases" : "GitHub release"}</a>
                 </div>
               </article>
             ))}

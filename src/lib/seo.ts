@@ -1,4 +1,4 @@
-import type { ChangelogEntry } from "./changelog";
+import { versionLabel, type ChangelogEntry, type DesktopChangelogEntry } from "./changelog";
 
 export const SITE_URL = "https://roder.sh";
 export const SITE_NAME = "Roder";
@@ -84,6 +84,13 @@ export const staticOgPages: OgImageMetadata[] = [
     description: "User-facing release notes for the roder command-line interface.",
     eyebrow: "Release notes",
     accent: "orange",
+  },
+  {
+    slug: "desktop/changelog",
+    title: "Roder Desktop changelog",
+    description: "User-facing release notes for the Roder Desktop app.",
+    eyebrow: "Release notes",
+    accent: "mint",
   },
   {
     slug: "evals",
@@ -468,6 +475,7 @@ export function ogImageForPath(pathname: string): string {
   const slug = normalized.replace(/^\/|\/$/g, "");
   if (slug.startsWith("docs/")) return `/og/${slug}.png`;
   if (slug.startsWith("changelog/") && slug !== "changelog") return `/og/${slug}.png`;
+  if (slug.startsWith("desktop/changelog/")) return `/og/${slug}.png`;
   if (staticOgPages.some((page) => page.slug === slug)) return `/og/${slug}.png`;
   return DEFAULT_OG_IMAGE;
 }
@@ -478,6 +486,10 @@ export function docsOgImageForPath(pathname: string): string {
 
 export function changelogOgImage(entry: ChangelogEntry): string {
   return `/og/changelog/${entry.data.version}.png`;
+}
+
+export function desktopChangelogOgImage(entry: DesktopChangelogEntry): string {
+  return `/og/desktop/changelog/${entry.data.version}.png`;
 }
 
 export function buildSeo(input: SeoInput): SeoMetadata {
@@ -506,6 +518,17 @@ export function ogMetadataForChangelog(entry: ChangelogEntry): OgImageMetadata {
     description: entry.data.summary,
     eyebrow: "Roder CLI release",
     accent: "orange",
-    version: entry.data.version,
+    version: versionLabel(entry),
+  };
+}
+
+export function ogMetadataForDesktopChangelog(entry: DesktopChangelogEntry): OgImageMetadata {
+  return {
+    slug: `desktop/changelog/${entry.data.version}`,
+    title: entry.data.headline,
+    description: entry.data.summary,
+    eyebrow: "Roder Desktop release",
+    accent: "mint",
+    version: versionLabel(entry),
   };
 }

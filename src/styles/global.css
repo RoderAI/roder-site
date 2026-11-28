@@ -353,6 +353,34 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
   font-size: 1.08rem;
 }
 
+.changelog-switch {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+  padding: 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.changelog-switch a {
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+
+.changelog-switch a:hover {
+  color: inherit;
+}
+
+.changelog-switch a[aria-current="page"] {
+  background: var(--border);
+  color: inherit;
+}
+
 .changelog-release-card {
   border: 1px solid var(--border);
   border-radius: 8px;

@@ -105,6 +105,8 @@ const providers = [
             <a
               class="desktop-button desktop-button-primary"
               id="desktop-primary-download"
+              data-download
+              data-download-surface="hero"
               data-mac-href={macosDmgUrl}
               data-mac-label="Download for Mac"
               data-windows-href={windowsExeUrl}
@@ -241,6 +243,9 @@ const providers = [
                 </div>
                 <a
                   class="desktop-button desktop-button-primary"
+                  data-download
+                  data-download-surface="platform_card"
+                  data-download-platform={item.id}
                   href={item.href}
                   rel="noopener noreferrer"
                 >
@@ -315,6 +320,8 @@ const providers = [
         <a
           class="desktop-button desktop-button-primary"
           id="desktop-final-download"
+          data-download
+          data-download-surface="final_cta"
           data-mac-href={macosDmgUrl}
           data-mac-label="Download for Mac"
           data-windows-href={windowsExeUrl}
@@ -329,6 +336,13 @@ const providers = [
   </div>
 
   <script>
+    const posthog = (window as Window & {
+      posthog?: {
+        capture: (event: string, properties: Record<string, string>) => void;
+        captureLog: (log: { body: string; level: "info"; attributes: Record<string, string> }) => void;
+      };
+    }).posthog;
+
     const detectPlatform = (userAgent: string): "mac" | "windows" | "other" => {
       const ua = userAgent.toLowerCase();
       if (ua.includes("windows") || ua.includes("win32") || ua.includes("win64")) {
@@ -370,6 +384,23 @@ const providers = [
 
     document.querySelectorAll<HTMLElement>(".desktop-download-card").forEach((card) => {
       card.classList.toggle("is-preferred", card.dataset.platform === platform);
+    });
+
+    document.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target.closest("a[data-download]") : null;
+      if (!(target instanceof HTMLAnchorElement)) return;
+
+      const downloadPlatform = target.dataset.downloadPlatform || (platform === "windows" ? "windows" : "mac");
+      const surface = target.dataset.downloadSurface || "unknown";
+      posthog?.capture("desktop_download_started", {
+        download_platform: downloadPlatform,
+        surface,
+      });
+      posthog?.captureLog({
+        body: "desktop download initiated",
+        level: "info",
+        attributes: { download_platform: downloadPlatform, surface },
+      });
     });
   </script>
 </Layout>

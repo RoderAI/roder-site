@@ -1,7 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import { changelogUrl, formatReleaseDate, sortChangelog } from "../../lib/changelog";
+import { changelogUrl, formatReleaseDate, sortChangelog, versionLabel } from "../../lib/changelog";
 import { changelogOgImage } from "../../lib/seo";
 
 export async function getStaticPaths() {
@@ -27,10 +27,10 @@ const { Content } = await render(entry);
 ---
 
 <Layout
-  title={`${entry.data.version}: ${entry.data.headline}`}
+  title={`${versionLabel(entry)}: ${entry.data.headline}`}
   description={entry.data.summary}
   image={changelogOgImage(entry)}
-  imageAlt={`Roder ${entry.data.version} changelog social preview`}
+  imageAlt={`Roder ${versionLabel(entry)} changelog social preview`}
   type="article"
   publishedTime={entry.data.releaseDate}
   tags={["Roder CLI", "changelog", entry.data.tag]}
@@ -41,7 +41,7 @@ const { Content } = await render(entry);
     <header class="changelog-article__header">
       <div class="release-meta">
         <span>{formatReleaseDate(entry.data.releaseDate)}</span>
-        <span>{entry.data.tag}</span>
+        <span>{entry.data.sinceVersion ? `Releases ${versionLabel(entry)}` : `${entry.data.tag}`}</span>
       </div>
       <h1>{entry.data.headline}</h1>
       <p>{entry.data.summary}</p>
@@ -61,14 +61,14 @@ const { Content } = await render(entry);
     </div>
 
     <footer class="changelog-article__footer">
-      <a href={entry.data.githubUrl} rel="noopener">View GitHub release</a>
+      <a href={entry.data.githubUrl} rel="noopener">{entry.data.sinceVersion ? "View GitHub releases" : "View GitHub release"}</a>
 
       <nav class="changelog-pagination" aria-label="Release navigation">
         {
           newer ? (
             <a href={changelogUrl(newer)}>
               <span>Newer</span>
-              {newer.data.version}: {newer.data.headline}
+              {versionLabel(newer)}: {newer.data.headline}
             </a>
           ) : (
             <span></span>
@@ -78,7 +78,7 @@ const { Content } = await render(entry);
           older ? (
             <a href={changelogUrl(older)}>
               <span>Older</span>
-              {older.data.version}: {older.data.headline}
+              {versionLabel(older)}: {older.data.headline}
             </a>
           ) : (
             <span></span>
