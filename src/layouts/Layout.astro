@@ -49,6 +49,7 @@ const navItems = [
   { href: "/cli/", label: "CLI" },
   { href: "/docs/", label: "Docs" },
   { href: "/extensions/", label: "Extensions" },
+  { href: "/blog/", label: "Blog" },
   { href: "/changelog/", label: "Changelog" },
   { href: "https://github.com/RoderAI/roder", label: "GitHub", external: true },
 ];
@@ -56,8 +57,11 @@ const resourceLinks = [
   { href: "/docs/architecture/", label: "Architecture" },
   { href: "/mission/", label: "Design principles" },
   { href: "/evals/", label: "Evaluation results" },
+  { href: "/blog/", label: "Engineering blog" },
   { href: "/contact/", label: "Contact" },
 ];
+const navCurrent = (href: string) =>
+  Astro.url.pathname === href ? "page" : href === "/blog/" && Astro.url.pathname.startsWith(href) ? "location" : undefined;
 ---
 
 <!doctype html>
@@ -69,6 +73,7 @@ const resourceLinks = [
     {seo.noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={seo.canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title="Roder Blog" href="/blog/rss.xml" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:type" content={seo.type} />
     <meta property="og:title" content={seo.title} />
@@ -100,6 +105,7 @@ const resourceLinks = [
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600;700&display=swap"
     />
     <title>{seo.title}</title>
+    <slot name="head" />
     <PostHog />
   </head>
   <body>
@@ -108,7 +114,7 @@ const resourceLinks = [
         <a class="brand" href="/"><img src="/roder-icon.png" alt="" /> <span>Roder</span></a>
         <nav class="nav-links" aria-label="Primary">
           {navItems.map((item) => (
-            <a href={item.href} aria-current={Astro.url.pathname === item.href ? "page" : undefined} rel={item.external ? "noopener noreferrer" : undefined}>{item.label}</a>
+            <a href={item.href} aria-current={navCurrent(item.href)} rel={item.external ? "noopener noreferrer" : undefined}>{item.label}</a>
           ))}
         </nav>
         <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation" data-nav-toggle>
@@ -121,7 +127,7 @@ const resourceLinks = [
           {navItems.map((item, index) => (
             <a
               href={item.href}
-              aria-current={Astro.url.pathname === item.href ? "page" : undefined}
+              aria-current={navCurrent(item.href)}
               rel={item.external ? "noopener noreferrer" : undefined}
               style={`--nav-delay: ${120 + index * 55}ms`}
             >

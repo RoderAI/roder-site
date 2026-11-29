@@ -44,6 +44,13 @@ export type OgImageMetadata = {
 
 export const staticOgPages: OgImageMetadata[] = [
   {
+    slug: "blog",
+    title: "Roder Blog",
+    description: "Benchmarks, design decisions, and lessons from building an open coding-agent harness.",
+    eyebrow: "Engineering notes",
+    accent: "orange",
+  },
+  {
     slug: "default",
     title: "Roder",
     description: DEFAULT_DESCRIPTION,

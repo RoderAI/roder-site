@@ -70,6 +70,7 @@ The custom domain is configured through `public/CNAME`.
 ## Editing notes
 
 - Most content pages live in `src/pages/*.astro` or `src/pages/docs/*.astro`.
+- Engineering blog posts live in `src/content/blog/`. Use a stable filename as the URL slug and set `title`, `description`, `publishedAt`, `category`, and optional `tags` in frontmatter. The archive, RSS feed, sitemap, and social preview are generated at build time.
 - Shared navigation, metadata, and page chrome are managed by the layouts in `src/layouts/`.
 - Update `src/data/evalResults.ts` when refreshing eval dashboard results.
 - Keep static images and favicons in `public/` so they are served from the site root.

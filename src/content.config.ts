@@ -40,4 +40,17 @@ const desktopChangelog = defineCollection({
   }),
 });
 
-export const collections = { changelog, desktopChangelog };
+const blog = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/blog" }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    publishedAt: z.coerce.date(),
+    updatedAt: z.coerce.date().optional(),
+    category: z.string().min(1),
+    tags: z.array(z.string()).default([]),
+    benchmark: z.literal("apply-patch").optional(),
+  }),
+});
+
+export const collections = { changelog, desktopChangelog, blog };

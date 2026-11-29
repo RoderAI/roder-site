@@ -1,0 +1,53 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import {
+  BLOG_DESCRIPTION, BLOG_FEED, BLOG_TITLE, blogDate, blogImage, blogPath, getBlogPosts,
+} from "../../lib/blog";
+import "../../styles/blog.css";
+
+const [latest, ...posts] = await getBlogPosts();
+---
+
+<Layout title={BLOG_TITLE} description={BLOG_DESCRIPTION} canonicalPath="/blog/">
+  <section class="blog-shell blog-index" aria-labelledby="blog-title">
+    <header class="blog-heading">
+      <p class="blog-kicker">Roder / Engineering</p>
+      <h1 id="blog-title">Roder Blog</h1>
+      <p class="blog-dek">Benchmarks, design decisions, and lessons from building an open coding-agent harness.</p>
+      <a class="blog-feed" href={BLOG_FEED}>RSS feed <span aria-hidden="true">↗</span></a>
+    </header>
+
+    {latest && (
+      <article class="blog-feature">
+        <a class="blog-feature-link" href={blogPath(latest)}>
+          <img src={blogImage(latest)} alt="" width="1200" height="630" />
+          <div class="blog-feature-copy">
+            <p class="blog-meta">
+              <span>{latest.data.category}</span>
+              <time datetime={latest.data.publishedAt.toISOString()}>{blogDate(latest.data.publishedAt)}</time>
+            </p>
+            <h2>{latest.data.title}</h2>
+            <p>{latest.data.description}</p>
+            <span class="blog-feature-cta">Read the post <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+    )}
+
+    {posts.length > 0 && (
+      <section class="blog-archive" aria-label="Earlier posts">
+        <h2>Earlier posts</h2>
+        {posts.map((post) => (
+          <article>
+            <p class="blog-meta">
+              <span>{post.data.category}</span>
+              <time datetime={post.data.publishedAt.toISOString()}>{blogDate(post.data.publishedAt)}</time>
+            </p>
+            <h3><a href={blogPath(post)}>{post.data.title}</a></h3>
+            <p>{post.data.description}</p>
+          </article>
+        ))}
+      </section>
+    )}
+  </section>
+</Layout>

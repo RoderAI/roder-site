@@ -1,0 +1,78 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import ApplyPatchBenchmark from "../../components/blog/ApplyPatchBenchmark.astro";
+import Layout from "../../layouts/Layout.astro";
+import { blogDate, blogImage, blogPath, getBlogPosts, type BlogPost } from "../../lib/blog";
+import { absoluteUrl, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_NAME } from "../../lib/seo";
+import { benchmarkImageAlt } from "../../data/applyPatchBenchmark";
+import "../../styles/blog.css";
+
+export const getStaticPaths = (async () =>
+  (await getBlogPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }))
+) satisfies GetStaticPaths;
+
+interface Props { post: BlogPost }
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, publishedAt, updatedAt, category, tags, benchmark } = post.data;
+const pathname = blogPath(post);
+const image = blogImage(post);
+const imageAlt = benchmark === "apply-patch" ? benchmarkImageAlt : title;
+const organization = { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") };
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  url: absoluteUrl(pathname),
+  mainEntityOfPage: absoluteUrl(pathname),
+  datePublished: publishedAt.toISOString(),
+  dateModified: updatedAt?.toISOString(),
+  articleSection: category,
+  keywords: tags,
+  inLanguage: "en",
+  author: organization,
+  publisher: organization,
+  image: {
+    "@type": "ImageObject",
+    url: absoluteUrl(image),
+    width: OG_IMAGE_WIDTH,
+    height: OG_IMAGE_HEIGHT,
+  },
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath={pathname}
+  type="article"
+  publishedTime={publishedAt}
+  modifiedTime={updatedAt}
+  image={image}
+  imageAlt={imageAlt}
+  tags={tags}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />
+  <article class="blog-shell blog-post">
+    <header class="blog-heading">
+      <a class="blog-back" href="/blog/">← Roder Blog</a>
+      <h1>{title}</h1>
+      <p class="blog-dek">{description}</p>
+      <p class="blog-meta">
+        <span>{category}</span>
+        <span>By Roder</span>
+        <time datetime={publishedAt.toISOString()}>{blogDate(publishedAt)}</time>
+      </p>
+    </header>
+    {benchmark === "apply-patch" && <ApplyPatchBenchmark />}
+    <div class="blog-prose">
+      <Content />
+    </div>
+    <footer class="blog-post-footer">
+      <a href="/blog/">← All posts</a>
+      <a href="/docs/tools/">Explore Roder’s tools →</a>
+    </footer>
+  </article>
+</Layout>
