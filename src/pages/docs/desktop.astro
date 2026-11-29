@@ -13,7 +13,7 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     Roder Desktop keeps a project's conversation, terminal, browser, files, and code
     review in one window. It runs the same Roder harness as the CLI through a local
     app-server process. This guide covers desktop workflows available through
-    <strong>Desktop v0.1.25</strong>, which embeds <strong>Roder v0.4.28</strong>.
+    <strong>Desktop v0.1.26</strong>, which embeds <strong>Roder v0.4.28</strong>.
     Desktop and harness versions are separate release numbers.
   </p>
 
@@ -177,6 +177,7 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
 
   <h2>New since v0.1.11</h2>
   <ul>
+    <li><strong>Computers page (v0.1.26).</strong> <strong>Computers</strong> in the sidebar lists this computer, SSH and Tailscale machines, and cloud sandboxes, with their projects and running agents. Sidebar dots now mark threads that need you or finished while you were away.</li>
     <li><strong>Roders (v0.1.24&ndash;v0.1.25).</strong> Persistent Agents became <a href="/docs/persistent-agents/">Roders</a>: project coordinators that plan on the issue board and delegate to workers in their own worktrees. Earlier agents are not migrated.</li>
     <li><strong>Project picker (v0.1.24).</strong> Adding a project opens a keyboard-driven picker with type-to-filter and a bounded search of your home folder.</li>
     <li><strong>Full access by default (v0.1.22).</strong> Desktop no longer offers a per-thread permission picker. Every Roder thread runs with Full access, and Desktop verifies the engine applied that mode before each turn. Use the <a href="/cli/">CLI</a> when you need approval prompts or Plan mode.</li>
@@ -220,11 +221,11 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     Cloud Machines, indexed history, and accounting improvements. v0.1.10 added
     chat configuration and persistent-agent creation tools. v0.1.11 added sidebar
     project archives, the update pill, and full-history virtualization. Releases
-    v0.1.12 through v0.1.25 are summarized in the <a href="/desktop/changelog/">Desktop changelog</a>.
+    v0.1.12 through v0.1.26 are summarized in the <a href="/desktop/changelog/">Desktop changelog</a>.
     Reference the
-    <a href="https://github.com/RoderAI/roder-desktop/releases/tag/v0.1.25">v0.1.25 release</a>,
-    <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.25/docs/issues.md">local issues guide</a>,
-    and <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.25/docs/thread-accounting.md">accounting contract</a>.
+    <a href="https://github.com/RoderAI/roder-desktop/releases/tag/v0.1.26">v0.1.26 release</a>,
+    <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.26/docs/issues.md">local issues guide</a>,
+    and <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.26/docs/thread-accounting.md">accounting contract</a>.
     Unreleased desktop work is not included in this guide.
   </p>
 </DocsLayout>

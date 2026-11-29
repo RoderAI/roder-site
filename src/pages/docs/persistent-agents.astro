@@ -17,7 +17,7 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     edits code itself and never merges without your word.
   </p>
   <p>
-    This guide describes <strong>Desktop v0.1.25</strong>. Earlier builds had a simpler
+    This guide describes <strong>Desktop v0.1.26</strong>. Earlier builds had a simpler
     feature called Persistent Agents. Roders replaced it in v0.1.24&ndash;v0.1.25 as a
     clean break: nothing from Persistent Agents is migrated, so recreate those agents as
     Roders. See the <a href="/desktop/changelog/">Desktop changelog</a>.
@@ -37,6 +37,11 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     allowance limits how many runs start and how long they last, not tokens or money.
     Wakes for worker reports and for your comments don't use it. Desktop must be running
     for anything to happen; there is no background daemon.
+  </p>
+  <p>
+    Desktop requests Full access for Roder turns. Since v0.1.26, if the engine reports
+    the <code>default</code> mode for a manual chat in a Roder's own thread, Desktop
+    verifies that mode before sending, so normal tool approvals apply.
   </p>
 
   <h2>Files</h2>
@@ -113,8 +118,8 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
   <h2>Source reference</h2>
   <p>
     See the tagged
-    <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.25/docs/roders.md">Roders contract</a>
-    and <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.25/docs/issues.md">local issues guide</a>.
+    <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.26/docs/roders.md">Roders contract</a>
+    and <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.26/docs/issues.md">local issues guide</a>.
     Roders are a Desktop feature; for coordinating agents from the harness itself, see
     <a href="/docs/agent-control/">agent control</a>.
   </p>
