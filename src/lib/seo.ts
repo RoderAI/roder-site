@@ -206,8 +206,8 @@ export const staticOgPages: OgImageMetadata[] = [
   },
   {
     slug: "docs/persistent-agents",
-    title: "Persistent agents & issues",
-    description: "Create a long-lived workspace assistant, enable work explicitly, and track local project issues.",
+    title: "Roders & issues",
+    description: "Create a project coordinator that plans on an issue board and delegates to workers in their own worktrees.",
     eyebrow: "Documentation",
     accent: "mint",
   },

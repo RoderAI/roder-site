@@ -142,6 +142,15 @@ api_key = "..."`}</code></pre>
     <li><code>bypass</code> - auto-approves all tools and emits a bypass warning event.</li>
   </ul>
 
+  <p>
+    Since CLI 0.4.28 the TUI starts in <code>bypass</code> unless
+    <code>[policy_modes].default</code> or <code>--mode</code> says otherwise. The
+    <code>default</code> mode is labeled <strong>Approve</strong> in the TUI, and the bypass
+    startup warning is opt-in with <code>warn_on_bypass = true</code>.
+  </p>
+  <pre><code>{`[policy_modes]
+default = "default"`}</code></pre>
+
   <pre><code>cargo run -p roder-cli -- --mode plan
 cargo run -p roder-cli -- --mode accept-edits
 cargo run -p roder-cli -- --yolo</code></pre>
