@@ -144,9 +144,17 @@ CSS`}</code></pre>
     <code>gruvbox</code>, <code>dracula</code>, <code>tokyo-night</code>, <code>light</code>
     and <code>focus</code>). Themes from installed packages are found too. When two files
     share a basename, the project file wins over the user file. The
-    <code>ROADER_THEME</code> environment variable (note the spelling) picks a theme by
-    basename and takes precedence over the saved choice.
+    <code>RODER_THEME</code> environment variable picks a theme by basename and takes
+    precedence over the saved choice. Since CLI 0.4.29 you can also set a default in
+    <code>~/.roder/config.toml</code>, used when the picker hasn't saved a choice. Before
+    0.4.29 only the misspelled <code>ROADER_THEME</code> worked; it is still accepted.
   </p>
+  <pre><code>{`# Pin a theme for one session
+RODER_THEME=midnight roder
+
+# ~/.roder/config.toml
+[tui.theme]
+active = "midnight"`}</code></pre>
   <p>
     The easiest way to retheme is to override palette variables on <code>:root</code>,
     such as <code>--text</code>, <code>--muted</code>, <code>--accent</code>,
@@ -180,7 +188,8 @@ CSS`}</code></pre>
   <table>
     <thead><tr><th>Action</th><th>Keys</th></tr></thead>
     <tbody>
-      <tr><td>Settings and menus (palette)</td><td><code>ctrl+p</code></td></tr>
+      <tr><td>Command palette (threads, files, commands, themes, packages&hellip;)</td><td><code>ctrl+k</code></td></tr>
+      <tr><td>Models, providers, agent backend, and settings menu</td><td><code>ctrl+p</code></td></tr>
       <tr><td>Cycle policy mode (<code>default</code>, <code>accept_all</code>, <code>plan</code>, <code>bypass</code>)</td><td><code>shift+tab</code></td></tr>
       <tr><td>Move focus to the next or previous region</td><td><code>tab</code>, <code>shift+tab</code></td></tr>
       <tr><td>Queue a prompt while a turn runs</td><td><code>tab</code> (composer has content)</td></tr>
@@ -197,25 +206,32 @@ CSS`}</code></pre>
 
   <h2>Keymap customization</h2>
   <p>
-    The config file has a <code>[tui.keymap]</code> table that maps action ids to lists
-    of keys:
+    Since CLI 0.4.29, the <code>[tui.keymap]</code> table in
+    <code>~/.roder/config.toml</code> rebinds the TUI's global shortcuts. Each entry maps
+    an action id to one key or a list of keys, and replaces that action's defaults:
   </p>
   <pre><code>{`[tui.keymap]
-"palette/open" = ["ctrl+k"]
-"selection/copy" = ["y"]`}</code></pre>
+"palette/open" = ["ctrl+o", "f1"]
+"mode/cycle" = "alt+m"`}</code></pre>
+  <table>
+    <thead><tr><th>Action id</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>palette/open</code></td><td><code>ctrl+k</code></td></tr>
+      <tr><td><code>mode/cycle</code></td><td><code>shift+tab</code></td></tr>
+    </tbody>
+  </table>
   <p>
-    Action ids include <code>palette/open</code>, <code>mode/cycle</code>,
-    <code>region/focus_next</code>, <code>region/focus_previous</code>,
-    <code>tool_call/expand</code>, <code>tool_call/collapse</code>, <code>url/open</code>,
-    <code>file_ref/open</code>, <code>message/fold</code>, <code>selection/copy</code>,
-    <code>selection/paste_to_composer</code>, <code>diff/approve_hunk</code>,
-    <code>diff/reject_hunk</code>, and the <code>workflow/*</code> actions. An entry
-    replaces all default keys for that action. Unknown action ids are ignored.
+    Write keys as optional <code>ctrl+</code>, <code>shift+</code> or <code>alt+</code>
+    modifiers followed by a character or a named key: <code>enter</code>,
+    <code>esc</code>, <code>tab</code>, <code>space</code>, <code>backspace</code>,
+    <code>delete</code>, arrow keys, <code>home</code>, <code>end</code>,
+    <code>pageup</code>, <code>pagedown</code>, or <code>f1</code>&ndash;<code>f24</code>.
   </p>
   <div class="callout">
-    <strong>Not wired up yet in 0.4.26.</strong> Roder reads <code>[tui.keymap]</code> and
-    builds the keymap from it, but the TUI's key handlers don't consult that keymap yet,
-    so the default keys above still apply.
+    <strong>Other shortcuts keep their keys.</strong> Context-specific actions, such as
+    the workflow panel and diff hunk keys, can't be rebound yet. Entries for them, unknown
+    action ids, and keys Roder can't parse are ignored, and the TUI shows a warning for
+    each one at startup. In 0.4.26&ndash;0.4.28 the table was read but had no effect.
   </div>
   <p>
     The shell used for command execution is set separately, under <code>[tools]</code>
