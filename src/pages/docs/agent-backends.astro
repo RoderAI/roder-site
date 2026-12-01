@@ -7,13 +7,13 @@ import AgentBackendsDiagram from "../../components/diagrams/AgentBackendsDiagram
 <DocsLayout
   title="Agent backends"
   eyebrow="Architecture"
-  description="Run Codex, Claude Code, or Google Antigravity as the complete agent behind Roder's TUI, Desktop, and app-server."
+  description="Run Codex, Claude Code, Pi, or Google Antigravity as the complete agent behind Roder's TUI, Desktop, and app-server."
 >
   <p>
     An <strong>agent backend</strong> is a complete agent: it owns its own conversation,
     inference, tools, and policy. Roder's default backend is Roder itself, which runs
     Roder's inference and tool loop. Choosing another backend hands the whole turn to an
-    external agent such as Codex, Claude Code, or Antigravity, while Roder keeps
+    external agent such as Codex, Claude Code, Pi, or Antigravity, while Roder keeps
     supplying the UI and the app-server protocol.
   </p>
 
@@ -33,6 +33,7 @@ import AgentBackendsDiagram from "../../components/diagrams/AgentBackendsDiagram
     <li><strong>Roder</strong> (<code>roder</code>, the default): Roder's own inference loop, tools, and configured providers.</li>
     <li><strong>Codex</strong> (<code>--backend codex</code>): runs <code>codex app-server</code> and speaks its JSONL protocol.</li>
     <li><strong>Claude Code</strong> (<code>--backend claude-code</code>): runs the installed interactive <code>claude</code> CLI in a private terminal.</li>
+    <li><strong>Pi</strong> (<code>--backend pi</code>): runs the installed <code>pi</code> CLI over its <code>--mode rpc</code> protocol.</li>
     <li><strong>Antigravity</strong> (<code>--backend antigravity</code>): runs Google's official <code>agy acp</code> agent over ACP. This one is an opt-in build feature; see <a href="#antigravity">below</a>.</li>
   </ul>
 
@@ -40,7 +41,8 @@ import AgentBackendsDiagram from "../../components/diagrams/AgentBackendsDiagram
     Backends are extensions: each registers an <code>AgentBackend</code> service in the
     extension registry, and the app-server maps its thread, turn, event, and approval API
     onto it. The adapters live in <code>roder-ext-codex-backend</code>,
-    <code>roder-ext-claude-code-backend</code>, and <code>roder-ext-antigravity-backend</code>.
+    <code>roder-ext-claude-code-backend</code>, <code>roder-ext-pi-backend</code>, and
+    <code>roder-ext-antigravity-backend</code>.
     Other agent runtimes can implement the same interface without joining Roder's
     provider or tool registry.
   </p>
@@ -48,15 +50,17 @@ import AgentBackendsDiagram from "../../components/diagrams/AgentBackendsDiagram
   <h2>Switching backends</h2>
   <p>
     In the <a href="/docs/tui/">TUI</a>, press <kbd>Ctrl+P</kbd> and choose
-    <strong>Agent backend</strong>. A backend is bound when the app-server starts, so
-    picking a different one restarts Roder with <code>--backend &lt;id&gt;</code> and keeps
+    <strong>Agent backend</strong>, or run <code>/backend</code> or
+    <code>/model &lt;backend&gt;/&lt;provider&gt;/&lt;model_id&gt;</code>. A backend is bound when the app-server starts, so
+    picking a different one restarts Roder with <code>--backend &lt;id&gt;</code> (or
+    <code>--model &lt;backend&gt;/&lt;provider&gt;/&lt;model_id&gt;</code>) and keeps
     your other flags, such as <code>--yolo</code> and <code>--config-dir</code>.
   </p>
   <ul>
-    <li>The restart drops <code>--model</code> and <code>resume</code>, because models and threads belong to a backend.</li>
+    <li>The restart drops <code>resume</code>, because threads belong to a backend.</li>
     <li>A running turn must finish or be interrupted before you can switch.</li>
     <li>Antigravity runs its guided setup the first time you pick it.</li>
-    <li>Since CLI 0.4.29 the menu lists only backends built into the running binary. The released build therefore shows Roder, Codex and Claude Code; Antigravity appears in builds with the <code>antigravity</code> feature and in Desktop.</li>
+    <li>Since CLI 0.4.29 the menu lists only backends built into the running binary. The released build therefore shows Roder, Codex, Claude Code, and Pi; Antigravity appears in builds with the <code>antigravity</code> feature and in Desktop.</li>
   </ul>
 
   <p>
@@ -64,11 +68,12 @@ import AgentBackendsDiagram from "../../components/diagrams/AgentBackendsDiagram
     <a href="/docs/app-server/">app-server</a> to one:
   </p>
   <pre><code>roder --backend codex
+roder --backend pi --yolo
 roder app-server --backend claude-code</code></pre>
 
   <p>
     <a href="/docs/desktop/">Roder Desktop</a> has a backend picker that lists Roder,
-    Claude Code, Codex, and Antigravity. If the selected backend's CLI is not installed,
+    Claude Code, Codex, Antigravity, and Pi. If the selected backend's CLI is not installed,
     Desktop sends you to the provider settings to set it up.
   </p>
 
@@ -149,6 +154,24 @@ roder --backend codex resume &lt;codex-thread-id&gt;</code></pre>
     Codex's own configuration supplies everything else. Codex requests other than command
     approvals, file-change approvals, permission grants, and option-based questions get an
     explicit unsupported-method response, so the turn fails instead of hanging.
+  </p>
+
+  <h2 id="pi">Pi</h2>
+  <p>
+    Install the <a href="https://pi.dev/">Pi coding agent</a> so <code>pi</code> is on your
+    <code>PATH</code>, then open <code>pi</code> and run <code>/login</code> or configure a
+    provider in Pi. Roder uses Pi's credentials and model catalog over Pi's
+    <code>--mode rpc</code> protocol (<code>roder-ext-pi-backend</code>).
+  </p>
+  <pre><code>roder --backend pi --yolo
+roder --model pi/anthropic/claude-sonnet-4-5 --yolo
+roder app-server --backend pi --yolo</code></pre>
+  <p>
+    Pi owns its tools and runs with your local account permissions, so Pi turns require
+    Roder's Bypass mode (<code>--yolo</code> or Bypass in the TUI). Text, inline images,
+    streamed thinking, tool output, token usage, steering, interruption, extension dialogs,
+    compaction (<code>/compact</code>), and session-tree branching and ancestry work through
+    Roder's TUI, Desktop, and app-server.
   </p>
 
   <h2 id="antigravity">Antigravity</h2>

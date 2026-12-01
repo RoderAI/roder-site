@@ -177,6 +177,10 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
 
   <h2>New since v0.1.11</h2>
   <ul>
+    <li><strong>Claude Code steering and live models (v0.1.33).</strong> Claude Code threads forward model and effort choices to the CLI's live catalog and support in-turn steering from the composer.</li>
+    <li><strong>Terminals, file links, drafts, and runtime settings (v0.1.31&ndash;v0.1.34).</strong> Multi-tab searchable terminals with <strong>Add to chat</strong> and preserved scrollback, virtualized Cmd/Ctrl+F in-thread find, clickable <code>file://</code> and <code>path:line</code> links opening <strong>Files</strong> at the highlighted line, per-thread drafts and narrow split-pane composer layout, Review AI Review and VCS branch switching (with <code>diff.mnemonicPrefix</code> support), accurate Design Canvas diagnostics, Engine Runtime controls in <strong>Settings &gt; General</strong>, and synced Chrome Computer Use permissions with an unpaired off default.</li>
+    <li><strong>Swarm panel and subagents card (v0.1.30).</strong> Inspect multi-agent runs in the Swarm workspace panel (Overview, Board, Issues, Owners) and compact subagents cards in chat.</li>
+    <li><strong>Pi backend and Usage page (v0.1.27&ndash;v0.1.29).</strong> Run Pi threads with session-tree ancestry in the composer, track tokens, costs, and live Claude Code and Codex plan limits in <strong>Settings &gt; Usage</strong>, open web links in the side browser, generate titles with a utility model, and pick folders with the native Windows dialog.</li>
     <li><strong>Computers page (v0.1.26).</strong> <strong>Computers</strong> in the sidebar lists this computer, SSH and Tailscale machines, and cloud sandboxes, with their projects and running agents. Sidebar dots now mark threads that need you or finished while you were away.</li>
     <li><strong>Roders (v0.1.24&ndash;v0.1.25).</strong> Persistent Agents became <a href="/docs/persistent-agents/">Roders</a>: project coordinators that plan on the issue board and delegate to workers in their own worktrees. Earlier agents are not migrated.</li>
     <li><strong>Project picker (v0.1.24).</strong> Adding a project opens a keyboard-driven picker with type-to-filter and a bounded search of your home folder.</li>
@@ -221,11 +225,11 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     Cloud Machines, indexed history, and accounting improvements. v0.1.10 added
     chat configuration and persistent-agent creation tools. v0.1.11 added sidebar
     project archives, the update pill, and full-history virtualization. Releases
-    v0.1.12 through v0.1.26 are summarized in the <a href="/desktop/changelog/">Desktop changelog</a>.
+    v0.1.12 through v0.1.34 are summarized in the <a href="/desktop/changelog/">Desktop changelog</a>.
     Reference the
-    <a href="https://github.com/RoderAI/roder-desktop/releases/tag/v0.1.26">v0.1.26 release</a>,
-    <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.26/docs/issues.md">local issues guide</a>,
-    and <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.26/docs/thread-accounting.md">accounting contract</a>.
+    <a href="https://github.com/RoderAI/roder-desktop/releases/tag/v0.1.34">v0.1.34 release</a>,
+    <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.34/docs/issues.md">local issues guide</a>,
+    and <a href="https://github.com/RoderAI/roder-desktop/blob/v0.1.34/docs/thread-accounting.md">accounting contract</a>.
     Unreleased desktop work is not included in this guide.
   </p>
 </DocsLayout>

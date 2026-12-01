@@ -110,12 +110,6 @@ export const categories: ExtensionCategory[] = [
         install: "Default · needs key",
       },
       {
-        crate: "roder-ext-poolside",
-        provides: ["InferenceEngine(poolside)"],
-        how: "Poolside Laguna API-key provider using chat completions at inference.poolside.ai/v1 with cached /models discovery.",
-        install: "Default",
-      },
-      {
         crate: "roder-ext-roder-cloud",
         provides: ["InferenceEngine(roder-cloud)"],
         how: "Hosted roder.cloud inference: prunes requests down to a documented Responses-API subset, exchanges a roder_ API key for short-lived JWTs, and parses edge Responses payloads. Hosted tools are intentionally omitted.",
@@ -162,6 +156,12 @@ export const categories: ExtensionCategory[] = [
         crate: "roder-ext-claude-code-backend",
         provides: ["AgentBackend(claude-code)"],
         how: "Drives the installed interactive Claude Code CLI in a private PTY and terminal emulator owned by Roder. Assistant text, tool activity, trust and permission prompts, and Claude's own menus (/workflows, /tasks) appear in Roder's UI, with resumable threads and no tmux dependency.",
+        install: "When selected",
+      },
+      {
+        crate: "roder-ext-pi-backend",
+        provides: ["AgentBackend(pi)"],
+        how: "Runs the installed Pi coding agent over its --mode rpc protocol. Pi owns its models, credentials, and tools while Roder streams text, reasoning, tool output, usage, inline images, extension dialogs, and session-tree operations. Requires Bypass mode.",
         install: "When selected",
       },
     ],
@@ -237,12 +237,6 @@ export const categories: ExtensionCategory[] = [
     intro:
       "Memory extensions bundle three services: a MemoryStore for persistence, a ContextProvider that injects recalled records into turns, and a ToolProvider with memory CRUD and search tools. Only one memory backend is active at a time, chosen by RODER_MEMORY_BACKEND.",
     extensions: [
-      {
-        crate: "roder-ext-disk-context",
-        provides: ["Support library (no manifest)"],
-        how: "A library that reads workspace files and local disk context into Roder sessions. The stock registry does not install it; file-backed context artifacts are handled by the core context system.",
-        install: "Library",
-      },
       {
         crate: "roder-ext-memory",
         provides: [
@@ -458,12 +452,6 @@ export const categories: ExtensionCategory[] = [
         install: "Default",
       },
       {
-        crate: "roder-ext-task-subagent",
-        provides: ["TaskExecutor(subagent)"],
-        how: "Background subagent tasks: deserializes task input and delegates to the first registered SubagentDispatcher, so it requires the subagents extension to be installed first.",
-        install: "Opt-in",
-      },
-      {
         crate: "roder-ext-subagents",
         provides: [
           "SubagentDispatcher(in-process-subagents)",
@@ -597,7 +585,6 @@ export const optInFeatures: Record<string, string> = {
   "roder-ext-vertex": "vertex",
   "roder-ext-opencode": "opencode",
   "roder-ext-fireworks": "fireworks",
-  "roder-ext-poolside": "poolside",
   "roder-ext-cursor": "cursor",
   "roder-ext-xiaomi-mimo": "xiaomi-mimo",
   "roder-ext-kimi-code": "kimi-code",
