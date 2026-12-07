@@ -2,10 +2,12 @@
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import ApplyPatchBenchmark from "../../components/blog/ApplyPatchBenchmark.astro";
+import AdemarkBenchmark from "../../components/blog/AdemarkBenchmark.astro";
 import Layout from "../../layouts/Layout.astro";
 import { blogDate, blogImage, blogPath, getBlogPosts, type BlogPost } from "../../lib/blog";
 import { absoluteUrl, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_NAME } from "../../lib/seo";
 import { benchmarkImageAlt } from "../../data/applyPatchBenchmark";
+import { ademarkImageAlt } from "../../data/ademarkBenchmark";
 import "../../styles/blog.css";
 
 export const getStaticPaths = (async () =>
@@ -18,7 +20,12 @@ const { Content } = await render(post);
 const { title, description, publishedAt, updatedAt, category, tags, benchmark } = post.data;
 const pathname = blogPath(post);
 const image = blogImage(post);
-const imageAlt = benchmark === "apply-patch" ? benchmarkImageAlt : title;
+const imageAlt =
+  benchmark === "apply-patch"
+    ? benchmarkImageAlt
+    : benchmark === "ademark-v2"
+      ? ademarkImageAlt
+      : title;
 const organization = { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") };
 const structuredData = {
   "@context": "https://schema.org",
@@ -67,12 +74,17 @@ const structuredData = {
       </p>
     </header>
     {benchmark === "apply-patch" && <ApplyPatchBenchmark />}
+    {benchmark === "ademark-v2" && <AdemarkBenchmark />}
     <div class="blog-prose">
       <Content />
     </div>
     <footer class="blog-post-footer">
       <a href="/blog/">← All posts</a>
-      <a href="/docs/tools/">Explore Roder’s tools →</a>
+      {benchmark === "ademark-v2" ? (
+        <a href="/desktop">Explore Roder Desktop →</a>
+      ) : (
+        <a href="/docs/tools/">Explore Roder’s tools →</a>
+      )}
     </footer>
   </article>
 </Layout>

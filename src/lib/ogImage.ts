@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cwd } from "node:process";
 import { applyPatchBenchmark, ms, warmSpeedup } from "../data/applyPatchBenchmark";
+import { ADEMARK_OG_HIGHLIGHTS } from "../data/ademarkBenchmark";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_NAME, SITE_URL, type OgImageMetadata } from "./seo";
 
 type OgElement = {
@@ -106,6 +107,81 @@ export function renderBenchmarkOgImage(): Response {
       ),
       panel({ alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #43444e", paddingTop: 18 },
         panel({ color: "#c6c6cf", fontSize: 18 }, "Warm-cache median (ms)  /  NVMe-backed Btrfs  /  Lower is better"),
+        panel({ fontSize: 19, fontWeight: 700 }, "roder.sh/blog"),
+      ),
+    ),
+    { width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT },
+  );
+}
+
+export function renderAdemarkOgImage(): Response {
+  const orange = "#ff925f";
+  const mint = "#66d7ad";
+  const panel = (style: Style, ...children: unknown[]) => element("div", { style }, ...children);
+
+  return new ImageResponse(
+    panel(
+      {
+        width: "100%",
+        height: "100%",
+        color: "#f8f7f4",
+        background: "#18191d",
+        fontFamily: "Inter, Arial, sans-serif",
+        flexDirection: "column",
+        padding: "44px 54px",
+        borderTop: `8px solid ${orange}`,
+        justifyContent: "space-between",
+      },
+      panel(
+        { alignItems: "center", justifyContent: "space-between" },
+        panel(
+          { alignItems: "center", gap: 14 },
+          element("img", { src: roderIcon, width: 48, height: 48, style: { borderRadius: 10 } }),
+          panel({ fontSize: 26, fontWeight: 700 }, "Roder"),
+        ),
+        panel({ fontSize: 19, color: "#d7d7de" }, "Engineering benchmark"),
+      ),
+      panel(
+        { alignItems: "center", gap: 38 },
+        panel(
+          { width: 510, flexShrink: 0, flexDirection: "column", gap: 10 },
+          panel({ fontSize: 21, fontWeight: 650, color: orange }, "ADEMARK V2  ·  16 ADES"),
+          panel({ fontSize: 54, fontWeight: 750, letterSpacing: -2.5, lineHeight: 1.04 }, "Roder Desktop"),
+          panel(
+            { alignItems: "baseline", gap: 18, marginTop: 4 },
+            panel({ color: orange, fontSize: 104, fontWeight: 800, lineHeight: 1, letterSpacing: -5 }, "#2"),
+            panel(
+              { flexDirection: "column", gap: 4 },
+              panel({ fontSize: 24, fontWeight: 700, color: "#f8f7f4" }, "overall raw"),
+              panel({ fontSize: 20, color: "#c6c6cf" }, "#3 host-normalized"),
+            ),
+          ),
+          panel({ fontSize: 23, color: mint, fontWeight: 650, marginTop: 6 }, "Fastest average speed rank (2.33)"),
+        ),
+        panel(
+          {
+            width: 540,
+            flexDirection: "column",
+            borderLeft: "1px solid #43444e",
+            paddingLeft: 32,
+            gap: 13,
+          },
+          ...ADEMARK_OG_HIGHLIGHTS.map(({ label, roder, note }) =>
+            panel(
+              { justifyContent: "space-between", alignItems: "baseline", borderBottom: "1px solid #2b2d34", paddingBottom: 9 },
+              panel(
+                { flexDirection: "column", gap: 2 },
+                panel({ fontSize: 17, fontWeight: 650, color: "#f2f2f5" }, label),
+                panel({ fontSize: 14, color: "#a5a7b4" }, note),
+              ),
+              panel({ fontSize: 24, fontWeight: 750, color: orange }, roder),
+            ),
+          ),
+        ),
+      ),
+      panel(
+        { alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #43444e", paddingTop: 18 },
+        panel({ color: "#c6c6cf", fontSize: 18 }, "Claude Opus 5.5 (effort high)  /  Roder Desktop v0.1.34 (roder 0.4.36)"),
         panel({ fontSize: 19, fontWeight: 700 }, "roder.sh/blog"),
       ),
     ),

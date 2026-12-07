@@ -49,7 +49,7 @@ const blog = defineCollection({
     updatedAt: z.coerce.date().optional(),
     category: z.string().min(1),
     tags: z.array(z.string()).default([]),
-    benchmark: z.literal("apply-patch").optional(),
+    benchmark: z.enum(["apply-patch", "ademark-v2"]).optional(),
   }),
 });
 

@@ -8,9 +8,9 @@ import {
   staticOgPages,
   type OgImageMetadata,
 } from "../../lib/seo";
-import { renderBenchmarkOgImage, renderOgImage } from "../../lib/ogImage";
+import { renderAdemarkOgImage, renderBenchmarkOgImage, renderOgImage } from "../../lib/ogImage";
 
-type OgProps = { page: OgImageMetadata; benchmark?: "apply-patch" };
+type OgProps = { page: OgImageMetadata; benchmark?: "apply-patch" | "ademark-v2" };
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const changelogEntries = sortChangelog(await getCollection("changelog"));
@@ -38,5 +38,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const GET: APIRoute<OgProps> = ({ props }) => {
-  return props.benchmark === "apply-patch" ? renderBenchmarkOgImage() : renderOgImage(props.page);
+  if (props.benchmark === "apply-patch") return renderBenchmarkOgImage();
+  if (props.benchmark === "ademark-v2") return renderAdemarkOgImage();
+  return renderOgImage(props.page);
 };
