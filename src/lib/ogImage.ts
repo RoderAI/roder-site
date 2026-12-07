@@ -149,14 +149,14 @@ export function renderAdemarkOgImage(): Response {
           panel({ fontSize: 54, fontWeight: 750, letterSpacing: -2.5, lineHeight: 1.04 }, "Roder Desktop"),
           panel(
             { alignItems: "baseline", gap: 18, marginTop: 4 },
-            panel({ color: orange, fontSize: 104, fontWeight: 800, lineHeight: 1, letterSpacing: -5 }, "#2"),
+            panel({ color: orange, fontSize: 104, fontWeight: 800, lineHeight: 1, letterSpacing: -5 }, "#1"),
             panel(
               { flexDirection: "column", gap: 4 },
               panel({ fontSize: 24, fontWeight: 700, color: "#f8f7f4" }, "overall raw"),
-              panel({ fontSize: 20, color: "#c6c6cf" }, "#3 host-normalized"),
+              panel({ fontSize: 20, color: "#c6c6cf" }, "#1 host-normalized"),
             ),
           ),
-          panel({ fontSize: 23, color: mint, fontWeight: 650, marginTop: 6 }, "Fastest average speed rank (2.33)"),
+          panel({ fontSize: 23, color: mint, fontWeight: 650, marginTop: 6 }, "7 firsts raw  ·  0 mid/bottom norm"),
         ),
         panel(
           {
@@ -181,7 +181,7 @@ export function renderAdemarkOgImage(): Response {
       ),
       panel(
         { alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #43444e", paddingTop: 18 },
-        panel({ color: "#c6c6cf", fontSize: 18 }, "Claude Opus 5.5 (effort high)  /  Roder Desktop v0.1.34 (roder 0.4.36)"),
+        panel({ color: "#c6c6cf", fontSize: 18 }, "Claude Opus 5.5 (effort high)  /  Roder Desktop v0.1.36 (roder 0.4.38)"),
         panel({ fontSize: 19, fontWeight: 700 }, "roder.sh/blog"),
       ),
     ),

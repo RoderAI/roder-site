@@ -91,17 +91,92 @@ export function formatMetric(key: MetricKey, value: number): string {
 
 export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
   {
+    "id": "roder-desktop",
+    "name": "Roder Desktop",
+    "stack": "Electron + Rust",
+    "overallRank": 1,
+    "measured": 12,
+    "t1": 7,
+    "t2": 4,
+    "t3": 1,
+    "t4": 0,
+    "avgSpeedRank": 1.83,
+    "avgWeightTokensRank": 2.5,
+    "cells": {
+      "A1/cold": {
+        "value": 0.7,
+        "rank": 1,
+        "tier": "t1"
+      },
+      "A2/relaunch": {
+        "value": 0.59,
+        "rank": 2,
+        "tier": "t2"
+      },
+      "A3/default-mode": {
+        "value": 43,
+        "rank": 1,
+        "tier": "t1"
+      },
+      "A4/total": {
+        "value": 431,
+        "rank": 5,
+        "tier": "t2"
+      },
+      "A8/p95": {
+        "value": 36,
+        "rank": 1,
+        "tier": "t1"
+      },
+      "A11/open": {
+        "value": 40,
+        "rank": 1,
+        "tier": "t1"
+      },
+      "A5/total": {
+        "value": 527,
+        "rank": 3,
+        "tier": "t2"
+      },
+      "A6/front": {
+        "value": 0.78,
+        "rank": 7,
+        "tier": "t3"
+      },
+      "A7/total-p95": {
+        "value": 893,
+        "rank": 2,
+        "tier": "t2"
+      },
+      "A10/mb-per-thread": {
+        "value": 2,
+        "rank": 1,
+        "tier": "t1"
+      },
+      "B1/total": {
+        "value": 8225,
+        "rank": 1,
+        "tier": "t1"
+      },
+      "B3/total": {
+        "value": 36779,
+        "rank": 1,
+        "tier": "t1"
+      }
+    }
+  },
+  {
     "id": "super-engineering",
     "name": "super.engineering",
     "stack": "Rust",
-    "overallRank": 1,
+    "overallRank": 2,
     "measured": 12,
     "t1": 4,
     "t2": 5,
     "t3": 3,
     "t4": 0,
     "avgSpeedRank": 3.5,
-    "avgWeightTokensRank": 3.17,
+    "avgWeightTokensRank": 3.5,
     "cells": {
       "A1/cold": {
         "value": 1.5,
@@ -155,230 +230,13 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
       },
       "B1/total": {
         "value": 34532,
-        "rank": 4,
+        "rank": 5,
         "tier": "t2"
       },
       "B3/total": {
         "value": 111504,
-        "rank": 7,
-        "tier": "t3"
-      }
-    }
-  },
-  {
-    "id": "roder-desktop",
-    "name": "Roder Desktop",
-    "stack": "Electron + Rust",
-    "overallRank": 2,
-    "measured": 12,
-    "t1": 3,
-    "t2": 6,
-    "t3": 3,
-    "t4": 0,
-    "avgSpeedRank": 2.33,
-    "avgWeightTokensRank": 5.17,
-    "cells": {
-      "A1/cold": {
-        "value": 0.81,
-        "rank": 1,
-        "tier": "t1"
-      },
-      "A2/relaunch": {
-        "value": 0.63,
-        "rank": 3,
-        "tier": "t2"
-      },
-      "A3/default-mode": {
-        "value": 53,
-        "rank": 1,
-        "tier": "t1"
-      },
-      "A4/total": {
-        "value": 599,
-        "rank": 5,
-        "tier": "t2"
-      },
-      "A8/p95": {
-        "value": 47,
-        "rank": 3,
-        "tier": "t2"
-      },
-      "A11/open": {
-        "value": 40,
-        "rank": 1,
-        "tier": "t1"
-      },
-      "A5/total": {
-        "value": 592,
-        "rank": 3,
-        "tier": "t2"
-      },
-      "A6/front": {
-        "value": 0.83,
-        "rank": 7,
-        "tier": "t3"
-      },
-      "A7/total-p95": {
-        "value": 1401,
-        "rank": 2,
-        "tier": "t2"
-      },
-      "A10/mb-per-thread": {
-        "value": 6.5,
-        "rank": 4,
-        "tier": "t2"
-      },
-      "B1/total": {
-        "value": 37679,
-        "rank": 7,
-        "tier": "t3"
-      },
-      "B3/total": {
-        "value": 117853,
         "rank": 8,
         "tier": "t3"
-      }
-    }
-  },
-  {
-    "id": "paseo",
-    "name": "Paseo",
-    "stack": "Electron",
-    "overallRank": 3,
-    "measured": 12,
-    "t1": 3,
-    "t2": 0,
-    "t3": 6,
-    "t4": 3,
-    "avgSpeedRank": 8.33,
-    "avgWeightTokensRank": 5.17,
-    "cells": {
-      "A1/cold": {
-        "value": 4.32,
-        "rank": 13,
-        "tier": "t4"
-      },
-      "A2/relaunch": {
-        "value": 3.15,
-        "rank": 13,
-        "tier": "t4"
-      },
-      "A3/default-mode": {
-        "value": 292,
-        "rank": 10,
-        "tier": "t4"
-      },
-      "A4/total": {
-        "value": 626,
-        "rank": 6,
-        "tier": "t3"
-      },
-      "A8/p95": {
-        "value": 45,
-        "rank": 1,
-        "tier": "t1"
-      },
-      "A11/open": {
-        "value": 151,
-        "rank": 7,
-        "tier": "t3"
-      },
-      "A5/total": {
-        "value": 1286,
-        "rank": 7,
-        "tier": "t3"
-      },
-      "A6/front": {
-        "value": 0.87,
-        "rank": 8,
-        "tier": "t3"
-      },
-      "A7/total-p95": {
-        "value": 2205,
-        "rank": 6,
-        "tier": "t3"
-      },
-      "A10/mb-per-thread": {
-        "value": 12.5,
-        "rank": 8,
-        "tier": "t3"
-      },
-      "B1/total": {
-        "value": 19504,
-        "rank": 1,
-        "tier": "t1"
-      },
-      "B3/total": {
-        "value": 67047,
-        "rank": 1,
-        "tier": "t1"
-      }
-    }
-  },
-  {
-    "id": "diri",
-    "name": "Diri",
-    "stack": "Rust",
-    "overallRank": 4,
-    "measured": 10,
-    "t1": 1,
-    "t2": 5,
-    "t3": 2,
-    "t4": 2,
-    "avgSpeedRank": 5.5,
-    "avgWeightTokensRank": 6.25,
-    "cells": {
-      "A1/cold": {
-        "value": 3.01,
-        "rank": 8,
-        "tier": "t3"
-      },
-      "A2/relaunch": {
-        "value": 0.63,
-        "rank": 2,
-        "tier": "t2"
-      },
-      "A3/default-mode": {
-        "value": 505,
-        "rank": 11,
-        "tier": "t4"
-      },
-      "A4/total": {
-        "value": 249,
-        "rank": 3,
-        "tier": "t2"
-      },
-      "A8/p95": {
-        "value": 57,
-        "rank": 4,
-        "tier": "t2"
-      },
-      "A11/open": {
-        "value": 141,
-        "rank": 5,
-        "tier": "t2"
-      },
-      "A5/total": null,
-      "A6/front": {
-        "value": 0.78,
-        "rank": 6,
-        "tier": "t2"
-      },
-      "A7/total-p95": null,
-      "A10/mb-per-thread": {
-        "value": 2.6,
-        "rank": 1,
-        "tier": "t1"
-      },
-      "B1/total": {
-        "value": 36651,
-        "rank": 6,
-        "tier": "t3"
-      },
-      "B3/total": {
-        "value": 163855,
-        "rank": 12,
-        "tier": "t4"
       }
     }
   },
@@ -386,7 +244,7 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
     "id": "orca",
     "name": "Orca",
     "stack": "Electron",
-    "overallRank": 5,
+    "overallRank": 3,
     "measured": 11,
     "t1": 1,
     "t2": 2,
@@ -457,14 +315,14 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
     "id": "zeron",
     "name": "Zeron",
     "stack": "Rust",
-    "overallRank": 6,
+    "overallRank": 4,
     "measured": 12,
     "t1": 0,
-    "t2": 10,
-    "t3": 2,
+    "t2": 9,
+    "t3": 3,
     "t4": 0,
-    "avgSpeedRank": 3.83,
-    "avgWeightTokensRank": 3.83,
+    "avgSpeedRank": 4,
+    "avgWeightTokensRank": 4.33,
     "cells": {
       "A1/cold": {
         "value": 1.82,
@@ -488,7 +346,7 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
       },
       "A8/p95": {
         "value": 47,
-        "rank": 2,
+        "rank": 3,
         "tier": "t2"
       },
       "A11/open": {
@@ -513,18 +371,148 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
       },
       "A10/mb-per-thread": {
         "value": 3.8,
-        "rank": 2,
+        "rank": 3,
         "tier": "t2"
       },
       "B1/total": {
         "value": 34783,
-        "rank": 5,
-        "tier": "t2"
+        "rank": 6,
+        "tier": "t3"
       },
       "B3/total": {
         "value": 109216,
-        "rank": 6,
+        "rank": 7,
         "tier": "t3"
+      }
+    }
+  },
+  {
+    "id": "diri",
+    "name": "Diri",
+    "stack": "Rust",
+    "overallRank": 5,
+    "measured": 10,
+    "t1": 0,
+    "t2": 6,
+    "t3": 2,
+    "t4": 2,
+    "avgSpeedRank": 5.67,
+    "avgWeightTokensRank": 6.75,
+    "cells": {
+      "A1/cold": {
+        "value": 3.01,
+        "rank": 8,
+        "tier": "t3"
+      },
+      "A2/relaunch": {
+        "value": 0.63,
+        "rank": 3,
+        "tier": "t2"
+      },
+      "A3/default-mode": {
+        "value": 505,
+        "rank": 11,
+        "tier": "t4"
+      },
+      "A4/total": {
+        "value": 249,
+        "rank": 3,
+        "tier": "t2"
+      },
+      "A8/p95": {
+        "value": 57,
+        "rank": 4,
+        "tier": "t2"
+      },
+      "A11/open": {
+        "value": 141,
+        "rank": 5,
+        "tier": "t2"
+      },
+      "A5/total": null,
+      "A6/front": {
+        "value": 0.78,
+        "rank": 6,
+        "tier": "t2"
+      },
+      "A7/total-p95": null,
+      "A10/mb-per-thread": {
+        "value": 2.6,
+        "rank": 2,
+        "tier": "t2"
+      },
+      "B1/total": {
+        "value": 36651,
+        "rank": 7,
+        "tier": "t3"
+      },
+      "B3/total": {
+        "value": 163855,
+        "rank": 12,
+        "tier": "t4"
+      }
+    }
+  },
+  {
+    "id": "cloudroom",
+    "name": "Cloudroom",
+    "stack": "Electron",
+    "overallRank": 6,
+    "measured": 9,
+    "t1": 0,
+    "t2": 4,
+    "t3": 1,
+    "t4": 4,
+    "avgSpeedRank": 6.33,
+    "avgWeightTokensRank": 8.67,
+    "cells": {
+      "A1/cold": null,
+      "A2/relaunch": null,
+      "A3/default-mode": null,
+      "A4/total": {
+        "value": 939,
+        "rank": 10,
+        "tier": "t4"
+      },
+      "A8/p95": {
+        "value": 58,
+        "rank": 5,
+        "tier": "t2"
+      },
+      "A11/open": {
+        "value": 126,
+        "rank": 4,
+        "tier": "t2"
+      },
+      "A5/total": {
+        "value": 1343,
+        "rank": 8,
+        "tier": "t3"
+      },
+      "A6/front": {
+        "value": 10.03,
+        "rank": 15,
+        "tier": "t4"
+      },
+      "A7/total-p95": {
+        "value": 2908,
+        "rank": 11,
+        "tier": "t4"
+      },
+      "A10/mb-per-thread": {
+        "value": 22.2,
+        "rank": 10,
+        "tier": "t4"
+      },
+      "B1/total": {
+        "value": 24962,
+        "rank": 4,
+        "tier": "t2"
+      },
+      "B3/total": {
+        "value": 80144,
+        "rank": 4,
+        "tier": "t2"
       }
     }
   },
@@ -535,11 +523,11 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
     "overallRank": 7,
     "measured": 12,
     "t1": 0,
-    "t2": 4,
-    "t3": 6,
+    "t2": 3,
+    "t3": 7,
     "t4": 2,
     "avgSpeedRank": 6.67,
-    "avgWeightTokensRank": 7.83,
+    "avgWeightTokensRank": 8,
     "cells": {
       "A1/cold": {
         "value": 2.1,
@@ -598,70 +586,82 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
       },
       "B3/total": {
         "value": 99166,
-        "rank": 5,
-        "tier": "t2"
+        "rank": 6,
+        "tier": "t3"
       }
     }
   },
   {
-    "id": "cloudroom",
-    "name": "Cloudroom",
+    "id": "paseo",
+    "name": "Paseo",
     "stack": "Electron",
     "overallRank": 8,
-    "measured": 9,
+    "measured": 12,
     "t1": 0,
-    "t2": 4,
-    "t3": 1,
-    "t4": 4,
-    "avgSpeedRank": 6.33,
-    "avgWeightTokensRank": 8.33,
+    "t2": 3,
+    "t3": 6,
+    "t4": 3,
+    "avgSpeedRank": 8.5,
+    "avgWeightTokensRank": 5.5,
     "cells": {
-      "A1/cold": null,
-      "A2/relaunch": null,
-      "A3/default-mode": null,
-      "A4/total": {
-        "value": 939,
+      "A1/cold": {
+        "value": 4.32,
+        "rank": 13,
+        "tier": "t4"
+      },
+      "A2/relaunch": {
+        "value": 3.15,
+        "rank": 13,
+        "tier": "t4"
+      },
+      "A3/default-mode": {
+        "value": 292,
         "rank": 10,
         "tier": "t4"
       },
+      "A4/total": {
+        "value": 626,
+        "rank": 6,
+        "tier": "t3"
+      },
       "A8/p95": {
-        "value": 58,
-        "rank": 5,
+        "value": 45,
+        "rank": 2,
         "tier": "t2"
       },
       "A11/open": {
-        "value": 126,
-        "rank": 4,
-        "tier": "t2"
+        "value": 151,
+        "rank": 7,
+        "tier": "t3"
       },
       "A5/total": {
-        "value": 1343,
-        "rank": 8,
+        "value": 1286,
+        "rank": 7,
         "tier": "t3"
       },
       "A6/front": {
-        "value": 10.03,
-        "rank": 15,
-        "tier": "t4"
+        "value": 0.87,
+        "rank": 8,
+        "tier": "t3"
       },
       "A7/total-p95": {
-        "value": 2908,
-        "rank": 11,
-        "tier": "t4"
+        "value": 2205,
+        "rank": 6,
+        "tier": "t3"
       },
       "A10/mb-per-thread": {
-        "value": 22.2,
-        "rank": 10,
-        "tier": "t4"
+        "value": 12.5,
+        "rank": 8,
+        "tier": "t3"
       },
       "B1/total": {
-        "value": 24962,
-        "rank": 3,
+        "value": 19504,
+        "rank": 2,
         "tier": "t2"
       },
       "B3/total": {
-        "value": 80144,
-        "rank": 3,
+        "value": 67047,
+        "rank": 2,
         "tier": "t2"
       }
     }
@@ -677,7 +677,7 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
     "t3": 7,
     "t4": 3,
     "avgSpeedRank": 9.67,
-    "avgWeightTokensRank": 6.33,
+    "avgWeightTokensRank": 6.67,
     "cells": {
       "A1/cold": {
         "value": 3.4,
@@ -731,12 +731,12 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
       },
       "B1/total": {
         "value": 21752,
-        "rank": 2,
+        "rank": 3,
         "tier": "t2"
       },
       "B3/total": {
         "value": 73550,
-        "rank": 2,
+        "rank": 3,
         "tier": "t2"
       }
     }
@@ -752,7 +752,7 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
     "t3": 4,
     "t4": 6,
     "avgSpeedRank": 10.17,
-    "avgWeightTokensRank": 9.33,
+    "avgWeightTokensRank": 9.5,
     "cells": {
       "A1/cold": {
         "value": 4.27,
@@ -801,7 +801,7 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
       },
       "A10/mb-per-thread": {
         "value": 4.4,
-        "rank": 3,
+        "rank": 4,
         "tier": "t2"
       },
       "B1/total": {
@@ -827,7 +827,7 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
     "t3": 4,
     "t4": 6,
     "avgSpeedRank": 10.83,
-    "avgWeightTokensRank": 7.83,
+    "avgWeightTokensRank": 8,
     "cells": {
       "A1/cold": {
         "value": 4.65,
@@ -886,7 +886,7 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
       },
       "B3/total": {
         "value": 85384,
-        "rank": 4,
+        "rank": 5,
         "tier": "t2"
       }
     }
@@ -1209,38 +1209,38 @@ export const ADEMARK_RAW_STANDINGS: readonly AdeStanding[] = [
 ];
 
 export const RODER_NORMALIZED = {
-  overallRank: 3,
-  t1: 2,
-  t2: 8,
-  t3: 1,
-  t4: 1,
-  avgSpeedRank: 2.83,
-  avgWeightTokensRank: 5.67,
+  overallRank: 1,
+  t1: 6,
+  t2: 6,
+  t3: 0,
+  t4: 0,
+  avgSpeedRank: 2.33,
+  avgWeightTokensRank: 1.83,
   cells: {
   "A1/cold": {
-    "value": 2.39,
-    "rank": 4,
+    "value": 2.06,
+    "rank": 3,
     "tier": "t2"
   },
   "A2/relaunch": {
-    "value": 0.77,
+    "value": 0.72,
     "rank": 3,
     "tier": "t2"
   },
   "A3/default-mode": {
-    "value": 68,
+    "value": 54,
     "rank": 1,
     "tier": "t1"
   },
   "A4/total": {
-    "value": 494,
+    "value": 355,
     "rank": 5,
     "tier": "t2"
   },
   "A8/p95": {
-    "value": 47,
-    "rank": 3,
-    "tier": "t2"
+    "value": 36,
+    "rank": 1,
+    "tier": "t1"
   },
   "A11/open": {
     "value": 40,
@@ -1248,34 +1248,34 @@ export const RODER_NORMALIZED = {
     "tier": "t1"
   },
   "A5/total": {
-    "value": 597,
+    "value": 531,
     "rank": 3,
     "tier": "t2"
   },
   "A6/front": {
-    "value": 0.47,
+    "value": 0.44,
     "rank": 3,
     "tier": "t2"
   },
   "A7/total-p95": {
-    "value": 1412,
+    "value": 900,
     "rank": 2,
     "tier": "t2"
   },
   "A10/mb-per-thread": {
-    "value": 6.5,
-    "rank": 4,
-    "tier": "t2"
+    "value": 2,
+    "rank": 1,
+    "tier": "t1"
   },
   "B1/total": {
-    "value": 66952,
-    "rank": 12,
-    "tier": "t4"
+    "value": 14622,
+    "rank": 1,
+    "tier": "t1"
   },
   "B3/total": {
-    "value": 140508,
-    "rank": 10,
-    "tier": "t3"
+    "value": 43820,
+    "rank": 1,
+    "tier": "t1"
   }
 } as Record<MetricKey, CellScore>,
 };
@@ -1315,21 +1315,21 @@ export const ADEMARK_REFERENCE_ROWS: readonly ReferenceRow[] = [
   "A6/front": 0.67,
   "A7/total-p95": 918,
   "A10/mb-per-thread": 134.5,
-  "B1/total": 40889,
-  "B3/total": 130020
+  "B1/total": 40871,
+  "B3/total": 130107
 },
   },
 ];
 
 export const ADEMARK_OG_HIGHLIGHTS = [
-  { label: "New thread (A3)", roder: "53 ms", note: "#1 of 12  (68 ms norm)" },
+  { label: "Hello tokens (B1)", roder: "8.2K", note: "#1 of 15  (14.6K norm)" },
+  { label: "Real prompt (B3)", roder: "36.8K", note: "#1 of 15  (43.8K norm)" },
+  { label: "New thread (A3)", roder: "43 ms", note: "#1 of 12  (54 ms norm)" },
   { label: "Long thread 2K (A11)", roder: "40 ms", note: "#1 of 14  (0 scroll drops)" },
-  { label: "Typing lag p95 (A8)", roder: "47 ms", note: "#3 of 14  (5 agents live)" },
-  { label: "At rest, 5 threads (A5)", roder: "592 MB", note: "#3 of 15  (0 MB idle agents)" },
-  { label: "Under load p95 (A7)", roder: "1,401 MB", note: "#2 of 13  (5 streams live)" },
-  { label: "Hello tokens (B1)", roder: "37.7K", note: "-7.9% vs local Bare CLI" },
+  { label: "Typing lag p95 (A8)", roder: "36 ms", note: "#1 of 14  (5 agents live)" },
+  { label: "Under load p95 (A7)", roder: "893 MB", note: "#2 of 13  (527 MB at rest)" },
 ] as const;
 
 export const ademarkImageAlt =
-  "Roder Desktop v0.1.34 on ADEMark v2: #2 of 16 ADEs raw and #3 host-normalized, with the fastest average speed rank (2.33). " +
-  "New thread took 53 ms, long thread open took 40 ms, at-rest memory was 592 MB, and under-load p95 memory was 1,401 MB.";
+  "Roder Desktop v0.1.36 on ADEMark v2: #1 of 16 ADEs raw (7 firsts) and #1 host-normalized (6 firsts, 6 top-third, 0 middle or bottom third). " +
+  "Hello took 8.2K tokens, real prompt took 36.8K tokens, new thread took 43 ms, typing lag p95 was 36 ms, and under-load p95 memory was 893 MB.";
