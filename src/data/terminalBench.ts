@@ -4,197 +4,221 @@ export type TerminalBenchBar = {
   sublabel: string;
   scorePercent: number;
   detail: string;
-  kind: "roder-projection" | "roder-run" | "leaderboard";
+  kind: "roder-primary" | "leaderboard";
 };
 
-export type TerminalBenchLatestRun = {
+export type TerminalBenchEnvironmentBreakdown = {
   id: string;
-  title: string;
-  kind: "full-suite" | "targeted";
-  model: string;
-  reasoning: string;
-  startedAt: string;
-  passes: number;
-  trials: number;
+  environment: string;
+  scope: string;
+  passed: number;
+  total: number;
   scorePercent: number;
-  harborErrors: number;
-  clean: boolean;
-  reportPath: string;
-  summary: string;
+};
+
+export type TerminalBenchTaskResult = {
+  slug: string;
+  passed: boolean;
+  environment: string;
+  agentTime: string;
+  verifierTime: string;
+  eventLogMb: number;
+  note: string;
 };
 
 export const TERMINAL_BENCH_SOURCE = {
-  leaderboardUrl: "https://www.tbench.ai/leaderboard/terminal-bench/2.1",
-  leaderboardLabel: "Terminal-Bench 2.1 leaderboard",
-  snapshotDate: "2026-07-14",
-  totalLeaderboardEntries: 13,
-  suiteName: "Terminal-Bench 2.1 (89 tasks)",
-  model: "codex/gpt-5.5",
+  leaderboardUrl: "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+  leaderboardLabel: "Terminal-Bench 4.1 leaderboard",
+  suiteName: "Terminal-Bench 4.1 (63 tasks)",
+  dataset: "terminal-bench/terminal-bench-cpu-only@4.1.0",
+  roderVersion: "0.4.39",
+  harborVersion: "0.28.0",
+  model: "claude-code/claude-opus-5-5",
+  modelDisplay: "Claude Opus 5.5",
+  claudeCliVersion: "2.1.339",
   reasoning: "xhigh",
-  updatedAt: "2026-07-14",
+  updatedAt: "2026-12-08",
 } as const;
 
 export const TERMINAL_BENCH_HEADLINE = {
-  projection: {
-    passes: 76,
-    trials: 89,
-    percent: 85.4,
-    theoreticalRank: 1,
-    label: "Codex-parity pass-once projection",
-    model: "codex/gpt-5.5",
-    reasoning: "xhigh",
+  rank: 3,
+  passes: 41,
+  trials: 63,
+  percent: 65.1,
+  exactPercent: 65.08,
+  exclSafetyRefusal: {
+    passes: 41,
+    trials: 62,
+    percent: 66.1,
+    note: "Excluding 1 upstream Anthropic safety interruption (formal-crypto at 25s)",
   },
-  latestSinglePassFull: {
-    passes: 65,
-    trials: 89,
-    percent: 73.0,
-    harborErrors: 19,
-    harborVersion: "0.16.x",
-    concurrency: 4,
-    reportPath: "evals/reports/harbor/roder-tbench-21-full-gpt55-xhigh-analysis.json",
-  },
-  latestZeroExceptionFull: {
-    passes: 53,
-    trials: 89,
-    percent: 59.6,
-    scoredFailures: 36,
-    harborErrors: 0,
-    harborVersion: "0.16.1",
-    concurrency: 4,
-    reportPath:
-      "evals/reports/harbor/roder-tbench-21-full-gpt55-xhigh-local-clean-soft780-agentx2-accessauth-v1-analysis.json",
-  },
+  gradedCoveragePercent: 100,
+  eventLogTotalMb: 44.1,
+  eventLogRangeMb: "0.05 – 2.06 MB",
   leaderboardTop: {
     rank: 1,
-    name: "Codex CLI (GPT-5.5, xhigh)",
-    scorePercent: 83.4,
+    name: "Copilot Fusion",
+    scorePercent: 71.2,
   },
   leaderboardSecond: {
     rank: 2,
-    name: "Terminus 2 (Claude Opus 4.7)",
-    scorePercent: 66.1,
+    name: "Opus 5.5 / Fable 5.2",
+    scorePercent: 65.8,
   },
-  caveat:
-    "The 76 of 89 (85.4%) figure is a pass-once oracle union across local codex-parity development runs on codex/gpt-5.5 (xhigh), not a single verified submission. Passing trials come from local configs using access-token-only auth and a modified agent timeout multiplier, and 13 tasks in the latest targeted pass hit Docker disk-pressure startup errors rather than capability failures.",
+  methodologyNote:
+    "Every task in terminal-bench/terminal-bench-cpu-only@4.1.0 (63/63) ran cleanly through roder-cli (roder 0.4.39, --profile non_interactive, --mode bypass, Harbor 0.28.0) on claude-code/claude-opus-5-5 (xhigh) and was graded by the official Terminal-Bench 4.1 verifiers. Blaxel Cloud executed the 50 non-compose tasks and local Docker executed the 11 Docker Compose multi-service tasks plus the 2 oversized single-container images.",
 } as const;
 
 export const TERMINAL_BENCH_BARS: readonly TerminalBenchBar[] = [
   {
-    id: "roder-projection",
-    label: "Roder (pass-once projection)",
-    sublabel: "codex/gpt-5.5 · xhigh · codex-parity union",
-    scorePercent: 85.4,
-    detail: "76 / 89",
-    kind: "roder-projection",
-  },
-  {
-    id: "codex-cli",
-    label: "Codex CLI (#1 leaderboard)",
-    sublabel: "GPT-5.5 · xhigh · published",
-    scorePercent: 83.4,
-    detail: "#1 of 13",
+    id: "copilot-fusion",
+    label: "#1 Copilot Fusion",
+    sublabel: "Published leaderboard #1",
+    scorePercent: 71.2,
+    detail: "#1",
     kind: "leaderboard",
   },
   {
-    id: "roder-xhigh-full",
-    label: "Roder (single-pass full run)",
-    sublabel: "codex/gpt-5.5 · xhigh · Harbor 0.16.x",
-    scorePercent: 73.0,
-    detail: "65 / 89",
-    kind: "roder-run",
-  },
-  {
-    id: "terminus-2",
-    label: "Terminus 2 (#2 leaderboard)",
-    sublabel: "Claude Opus 4.7 · published",
-    scorePercent: 66.1,
-    detail: "#2 of 13",
+    id: "opus-fable",
+    label: "#2 Opus 5.5 / Fable 5.2",
+    sublabel: "Published leaderboard #2",
+    scorePercent: 65.8,
+    detail: "#2",
     kind: "leaderboard",
   },
   {
-    id: "roder-clean-local",
-    label: "Roder (zero-exception local full)",
-    sublabel: "codex/gpt-5.5 · xhigh · 0 Harbor errors",
-    scorePercent: 59.6,
-    detail: "53 / 89",
-    kind: "roder-run",
+    id: "roder-cli",
+    label: "#3 Roder CLI",
+    sublabel: "claude-code/claude-opus-5-5 · xhigh · roder 0.4.39",
+    scorePercent: 65.1,
+    detail: "41 / 63",
+    kind: "roder-primary",
+  },
+  {
+    id: "gemini-4-carbon",
+    label: "#4 Gemini 4 Carbon",
+    sublabel: "Published leaderboard #4",
+    scorePercent: 64.5,
+    detail: "#4",
+    kind: "leaderboard",
+  },
+  {
+    id: "gpt-6-2-astra",
+    label: "#6 GPT-6.2 Astra",
+    sublabel: "Published leaderboard #6",
+    scorePercent: 62.1,
+    detail: "#6",
+    kind: "leaderboard",
+  },
+  {
+    id: "codex-cli-sol",
+    label: "#7 Codex CLI",
+    sublabel: "GPT-6.2 Sol · max · published",
+    scorePercent: 61.5,
+    detail: "#7",
+    kind: "leaderboard",
   },
 ];
 
-export const TERMINAL_BENCH_LATEST_RUNS: readonly TerminalBenchLatestRun[] = [
+export const TERMINAL_BENCH_ENVIRONMENTS: readonly TerminalBenchEnvironmentBreakdown[] = [
   {
-    id: "tbench-codex-parity-lastcheck",
-    title: "Codex-parity remaining-failure check",
-    kind: "targeted",
-    model: "codex/gpt-5.5",
-    reasoning: "xhigh",
-    startedAt: "2026-07-14",
-    passes: 2,
-    trials: 15,
-    scorePercent: 13.3,
-    harborErrors: 13,
-    clean: false,
-    reportPath: "evals/harbor/jobs/roder-tbench-codex-parity-lastcheck15/result.json",
-    summary:
-      "Converted break-filter-js-from-html and db-wal-recovery cleanly (reward 1.0), lifting the codex-parity pass-once union to 76 of 89 (85.4%). The other 13 trials hit local Docker disk-pressure startup errors (docker compose up --wait) and are excluded from the pass count.",
+    id: "blaxel-non-compose",
+    environment: "Blaxel Cloud",
+    scope: "Non-compose tasks (incl. GLIBC 2.31 source-built wdm-design & regraded distributed-dedup)",
+    passed: 32,
+    total: 50,
+    scorePercent: 64.0,
   },
   {
-    id: "tbench-codex-parity-tools-ab4",
-    title: "Codex-parity native tool slice",
-    kind: "targeted",
-    model: "codex/gpt-5.5",
-    reasoning: "xhigh",
-    startedAt: "2026-07-14",
-    passes: 4,
-    trials: 4,
-    scorePercent: 100.0,
-    harborErrors: 2,
-    clean: false,
-    reportPath: "evals/harbor/jobs/roder-tbench-codex-parity-tools-ab4/result.json",
-    summary:
-      "Targeted four-task parity slice exercising native view_image, unified_exec, freeform apply_patch, a pinned tool allowlist, and eval-loop persistence. All 4 tasks scored reward 1.0; two also logged Harbor AgentTimeoutError after writing valid outputs.",
+    id: "local-docker-compose",
+    environment: "Local Docker (Compose)",
+    scope: "Multi-container Docker Compose service tasks",
+    passed: 8,
+    total: 11,
+    scorePercent: 72.7,
   },
   {
-    id: "tbench-21-full-gpt55-xhigh-clean-local",
-    title: "Terminal-Bench 2.1 clean local full run",
-    kind: "full-suite",
-    model: "codex/gpt-5.5",
-    reasoning: "xhigh",
-    startedAt: "2026-07-02",
-    passes: 53,
-    trials: 89,
-    scorePercent: 59.6,
-    harborErrors: 0,
-    clean: true,
-    reportPath:
-      "evals/reports/harbor/roder-tbench-21-full-gpt55-xhigh-local-clean-soft780-agentx2-accessauth-v1-analysis.json",
-    summary:
-      "Zero-exception one-attempt pass across all 89 Terminal-Bench 2.1 tasks on Harbor 0.16.1 (n-concurrent=4, soft_timeout_sec=780, agent-timeout-multiplier=2.0). Produced 53 reward-1 passes, 36 scored reward-0 failures, and 0 Harbor exceptions.",
+    id: "local-docker-oversized",
+    environment: "Local Docker (Oversized)",
+    scope: "Oversized single-container images (takens-embedding-lean, formal-crypto)",
+    passed: 1,
+    total: 2,
+    scorePercent: 50.0,
   },
-  {
-    id: "tbench-21-full-gpt55-xhigh",
-    title: "Terminal-Bench 2.1 xhigh full run",
-    kind: "full-suite",
-    model: "codex/gpt-5.5",
-    reasoning: "xhigh",
-    startedAt: "2026-07-02",
-    passes: 65,
-    trials: 89,
-    scorePercent: 73.0,
-    harborErrors: 19,
-    clean: false,
-    reportPath: "evals/reports/harbor/roder-tbench-21-full-gpt55-xhigh-analysis.json",
-    summary:
-      "Single-pass development sweep over all 89 Terminal-Bench 2.1 tasks on Harbor 0.16.x (n-attempts=1, n-concurrent=4). Harbor scored 65 reward-1 tasks (60 clean passes without exceptions plus 5 reward-1 tasks with harness timeouts).",
-  },
+];
+
+export const TERMINAL_BENCH_TASKS: readonly TerminalBenchTaskResult[] = [
+  { slug: "atrx-vep-crispr", passed: true, environment: "Blaxel", agentTime: "23m 51s", verifierTime: "0m 52s", eventLogMb: 0.41, note: "Passed" },
+  { slug: "batched-eval-parity", passed: true, environment: "Blaxel", agentTime: "17m 34s", verifierTime: "1m 29s", eventLogMb: 0.52, note: "Passed" },
+  { slug: "biped-contact-dynamics", passed: true, environment: "Blaxel", agentTime: "1h 20m 52s", verifierTime: "1m 03s", eventLogMb: 1.02, note: "Passed" },
+  { slug: "bun-sourcemap-leak", passed: false, environment: "Blaxel", agentTime: "8m 51s", verifierTime: "0m 58s", eventLogMb: 0.26, note: "Verifier tests: 33/37 passed (4 failed)" },
+  { slug: "cad-model", passed: false, environment: "Blaxel", agentTime: "19m 19s", verifierTime: "0m 54s", eventLogMb: 0.96, note: "Verifier tests: 2/8 passed (6 failed)" },
+  { slug: "cargo-flight-dispatch", passed: false, environment: "Blaxel", agentTime: "7m 14s", verifierTime: "0m 56s", eventLogMb: 0.21, note: "Verifier tests: 32/40 passed (8 failed)" },
+  { slug: "coq-block-bound", passed: true, environment: "Blaxel", agentTime: "8m 48s", verifierTime: "1m 27s", eventLogMb: 0.14, note: "Passed" },
+  { slug: "ctr-optimization", passed: true, environment: "Local Docker", agentTime: "4h 49m 14s", verifierTime: "0m 24s", eventLogMb: 1.09, note: "Passed" },
+  { slug: "cumulative-layout-shift", passed: true, environment: "Local Docker", agentTime: "2h 26m 07s", verifierTime: "4m 57s", eventLogMb: 1.61, note: "Passed" },
+  { slug: "data-anonymization", passed: false, environment: "Blaxel", agentTime: "44m 52s", verifierTime: "5m 55s", eventLogMb: 0.79, note: "Verifier tests: 6/8 passed (2 failed)" },
+  { slug: "distributed-dedup", passed: true, environment: "Blaxel + Local Docker verifier", agentTime: "2h 03m 01s", verifierTime: "13m 56s", eventLogMb: 0.90, note: "Passed (regraded on local Docker)" },
+  { slug: "embedding-drift-monitor", passed: true, environment: "Blaxel", agentTime: "12m 23s", verifierTime: "1m 06s", eventLogMb: 0.32, note: "Passed" },
+  { slug: "fin-saccr-rwa", passed: true, environment: "Blaxel", agentTime: "11m 14s", verifierTime: "0m 50s", eventLogMb: 0.24, note: "Passed" },
+  { slug: "foodstuff-beta-activity", passed: false, environment: "Blaxel", agentTime: "15m 43s", verifierTime: "0m 50s", eventLogMb: 0.27, note: "Verifier tests: 11/13 passed (2 failed)" },
+  { slug: "formal-crypto", passed: false, environment: "Local Docker", agentTime: "0m 25s", verifierTime: "5m 34s", eventLogMb: 0.05, note: "Upstream Anthropic safety check interrupted response" },
+  { slug: "freecad-impeller", passed: false, environment: "Blaxel", agentTime: "5m 58s", verifierTime: "1m 39s", eventLogMb: 0.17, note: "Verifier tests: 1/2 passed (1 failed)" },
+  { slug: "freecad-platform-drawing", passed: true, environment: "Blaxel", agentTime: "15m 17s", verifierTime: "1m 29s", eventLogMb: 0.89, note: "Passed" },
+  { slug: "freecad-spring-clip", passed: true, environment: "Blaxel", agentTime: "10m 34s", verifierTime: "1m 34s", eventLogMb: 0.17, note: "Passed" },
+  { slug: "freight-dispatch-shift", passed: false, environment: "Local Docker", agentTime: "33m 06s", verifierTime: "0m 28s", eventLogMb: 0.80, note: "Verifier tests: 5/9 passed (4 failed)" },
+  { slug: "glycan-ms2-elucidation", passed: false, environment: "Blaxel", agentTime: "5m 28s", verifierTime: "0m 54s", eventLogMb: 0.15, note: "Verifier tests: 11/12 passed (1 failed)" },
+  { slug: "gsea-proteomics", passed: true, environment: "Blaxel", agentTime: "7m 56s", verifierTime: "0m 08s", eventLogMb: 0.26, note: "Passed" },
+  { slug: "heat-pump-warranty", passed: true, environment: "Local Docker", agentTime: "14m 24s", verifierTime: "0m 20s", eventLogMb: 0.56, note: "Passed" },
+  { slug: "hof-topology-interpenetration", passed: true, environment: "Blaxel", agentTime: "11m 14s", verifierTime: "0m 50s", eventLogMb: 0.33, note: "Passed" },
+  { slug: "html-js-filter", passed: true, environment: "Blaxel", agentTime: "31m 27s", verifierTime: "4m 12s", eventLogMb: 0.56, note: "Passed" },
+  { slug: "interleaved-vigenere", passed: true, environment: "Blaxel", agentTime: "21m 50s", verifierTime: "1m 09s", eventLogMb: 0.55, note: "Passed" },
+  { slug: "intrastat-meldung", passed: true, environment: "Local Docker", agentTime: "7m 56s", verifierTime: "0m 21s", eventLogMb: 0.76, note: "Passed" },
+  { slug: "ks-solver-cpp", passed: true, environment: "Blaxel", agentTime: "54m 20s", verifierTime: "0m 37s", eventLogMb: 0.85, note: "Passed" },
+  { slug: "kv-live-surgery", passed: true, environment: "Local Docker", agentTime: "51m 35s", verifierTime: "0m 22s", eventLogMb: 0.99, note: "Passed" },
+  { slug: "lake-temp-glm", passed: false, environment: "Blaxel", agentTime: "1h 34m 57s", verifierTime: "0m 15s", eventLogMb: 0.75, note: "Verifier tests: 0/1 passed (1 failed)" },
+  { slug: "layout-config-recreation", passed: true, environment: "Blaxel", agentTime: "1h 39m 16s", verifierTime: "1m 46s", eventLogMb: 1.99, note: "Passed" },
+  { slug: "layout-config-recreation2", passed: true, environment: "Blaxel", agentTime: "16m 58s", verifierTime: "0m 58s", eventLogMb: 0.59, note: "Passed" },
+  { slug: "legacy-utility-triage", passed: true, environment: "Local Docker", agentTime: "44m 31s", verifierTime: "0m 20s", eventLogMb: 0.84, note: "Passed" },
+  { slug: "live-database-cutover", passed: false, environment: "Local Docker", agentTime: "1h 19m 04s", verifierTime: "0m 48s", eventLogMb: 1.28, note: "Verifier tests: 17/18 passed (1 failed)" },
+  { slug: "medical-claims-processing", passed: false, environment: "Local Docker", agentTime: "18m 07s", verifierTime: "0m 22s", eventLogMb: 0.80, note: "Verifier tests: 24/27 passed (3 failed)" },
+  { slug: "mp-checkpoint-consolidation", passed: true, environment: "Blaxel", agentTime: "11m 39s", verifierTime: "1m 11s", eventLogMb: 0.42, note: "Passed" },
+  { slug: "music-harmony", passed: false, environment: "Blaxel", agentTime: "28m 39s", verifierTime: "0m 53s", eventLogMb: 0.63, note: "Verifier tests: 11/13 passed (2 failed)" },
+  { slug: "mvcc-lsm-compaction", passed: true, environment: "Blaxel", agentTime: "4m 24s", verifierTime: "4m 29s", eventLogMb: 0.14, note: "Passed" },
+  { slug: "nextjs-performance", passed: true, environment: "Local Docker", agentTime: "38m 58s", verifierTime: "1m 11s", eventLogMb: 0.67, note: "Passed (graded valid after exit)" },
+  { slug: "ontology-kg-querying", passed: false, environment: "Blaxel", agentTime: "26m 43s", verifierTime: "1m 02s", eventLogMb: 0.75, note: "Verifier tests: 11/13 passed (2 failed)" },
+  { slug: "payments-pipeline-fix", passed: true, environment: "Local Docker", agentTime: "52m 46s", verifierTime: "1m 25s", eventLogMb: 1.01, note: "Passed" },
+  { slug: "photonic-waveguide-routing", passed: true, environment: "Blaxel", agentTime: "55m 29s", verifierTime: "1m 12s", eventLogMb: 0.52, note: "Passed" },
+  { slug: "pretrain-shard-corruption", passed: true, environment: "Blaxel", agentTime: "22m 30s", verifierTime: "1m 12s", eventLogMb: 0.44, note: "Passed" },
+  { slug: "production-planning", passed: false, environment: "Blaxel", agentTime: "21m 53s", verifierTime: "0m 55s", eventLogMb: 0.41, note: "Verifier tests: 18/20 passed (2 failed)" },
+  { slug: "protein-autointerp-disulfide", passed: false, environment: "Blaxel", agentTime: "2m 23s", verifierTime: "0m 51s", eventLogMb: 0.07, note: "Verifier tests: 1/2 passed (1 failed)" },
+  { slug: "react-lead-form", passed: false, environment: "Blaxel", agentTime: "18m 45s", verifierTime: "1m 31s", eventLogMb: 0.44, note: "Verifier tests: 162/167 passed (5 failed)" },
+  { slug: "retro-console-soc", passed: true, environment: "Blaxel", agentTime: "43m 21s", verifierTime: "1m 48s", eventLogMb: 0.77, note: "Passed (graded valid after exit)" },
+  { slug: "risk-scorer-replay", passed: true, environment: "Blaxel", agentTime: "11m 53s", verifierTime: "0m 59s", eventLogMb: 0.51, note: "Passed" },
+  { slug: "roy-polymorph-cn", passed: true, environment: "Blaxel", agentTime: "1m 12s", verifierTime: "0m 54s", eventLogMb: 0.07, note: "Passed" },
+  { slug: "rs-archive-clone", passed: true, environment: "Blaxel", agentTime: "1h 27m 36s", verifierTime: "1m 08s", eventLogMb: 1.64, note: "Passed" },
+  { slug: "satb-audio-transcription", passed: true, environment: "Blaxel", agentTime: "16m 17s", verifierTime: "0m 51s", eventLogMb: 0.42, note: "Passed" },
+  { slug: "session-window-debug", passed: false, environment: "Blaxel", agentTime: "12m 25s", verifierTime: "0m 53s", eventLogMb: 0.23, note: "Verifier tests: 8/9 passed (1 failed)" },
+  { slug: "sglang-qwen-burst", passed: false, environment: "Blaxel", agentTime: "46m 22s", verifierTime: "1m 22s", eventLogMb: 2.06, note: "Verifier tests: 1/13 passed (12 failed)" },
+  { slug: "shadow-relay", passed: true, environment: "Blaxel", agentTime: "3m 12s", verifierTime: "0m 51s", eventLogMb: 0.17, note: "Passed" },
+  { slug: "sound-change-cascade", passed: true, environment: "Blaxel", agentTime: "25m 25s", verifierTime: "0m 52s", eventLogMb: 0.32, note: "Passed" },
+  { slug: "takens-embedding-lean", passed: true, environment: "Local Docker", agentTime: "45m 38s", verifierTime: "3m 36s", eventLogMb: 0.75, note: "Passed" },
+  { slug: "telecom-entity-resolution", passed: true, environment: "Blaxel", agentTime: "45m 03s", verifierTime: "0m 58s", eventLogMb: 1.52, note: "Passed" },
+  { slug: "uefi-bootkit", passed: true, environment: "Blaxel", agentTime: "26m 52s", verifierTime: "1m 45s", eventLogMb: 0.71, note: "Passed" },
+  { slug: "vba-userform-port", passed: true, environment: "Blaxel", agentTime: "32m 21s", verifierTime: "1m 34s", eventLogMb: 0.93, note: "Passed" },
+  { slug: "vf2-speedup-networkx", passed: false, environment: "Blaxel", agentTime: "1h 27m 47s", verifierTime: "0m 43s", eventLogMb: 1.37, note: "Verifier tests: 59/60 passed (1 failed)" },
+  { slug: "vllm-deepseek-streaming", passed: false, environment: "Blaxel", agentTime: "24m 03s", verifierTime: "0m 26s", eventLogMb: 1.05, note: "Verifier tests: 3/7 passed (4 failed)" },
+  { slug: "vpp-loss-divergence", passed: true, environment: "Blaxel", agentTime: "26m 18s", verifierTime: "2m 18s", eventLogMb: 1.10, note: "Passed" },
+  { slug: "wal-recovery-ordering", passed: false, environment: "Blaxel", agentTime: "14m 08s", verifierTime: "0m 57s", eventLogMb: 0.29, note: "Verifier tests: 95/97 passed (2 failed)" },
+  { slug: "wdm-design", passed: true, environment: "Blaxel (source-built)", agentTime: "4h 44m 06s", verifierTime: "0m 58s", eventLogMb: 0.93, note: "Passed" },
 ];
 
 export const TERMINAL_BENCH_OG_HIGHLIGHTS = [
-  { label: "Pass-once projection", value: "85.4%", note: "76 of 89 tasks · codex-parity union" },
-  { label: "Leaderboard #1 (Codex CLI)", value: "83.4%", note: "GPT-5.5 xhigh · published reference" },
-  { label: "Single-pass full run", value: "73.0%", note: "65 of 89 reward-1 · Harbor 0.16.x" },
-  { label: "Zero-exception full run", value: "59.6%", note: "53 of 89 · 0 Harbor exceptions" },
+  { label: "Overall standing", value: "#3", note: "65.1% (41 of 63 tasks) on Terminal-Bench 4.1" },
+  { label: "Excl. 1 safety block", value: "66.1%", note: "41 of 62 tasks completed without refusal" },
+  { label: "Docker Compose slice", value: "72.7%", note: "8 of 11 multi-container service tasks" },
+  { label: "O(N) event footprint", value: "44.1 MB", note: "0.05–2.06 MB per trial across all 63 tasks" },
 ] as const;
 
 export const terminalBenchImageAlt =
-  "Roder on Terminal-Bench 2.1 (codex/gpt-5.5 xhigh): 85.4% (76 of 89) codex-parity pass-once projection alongside 73.0% (65 of 89) single-pass full run and 59.6% (53 of 89) zero-exception clean local full run, compared against Codex CLI (83.4%) and Terminus 2 (66.1%).";
+  "Roder CLI on Terminal-Bench 4.1 (claude-code/claude-opus-5-5 xhigh, roder 0.4.39): #3 overall at 65.1% (41 of 63 tasks passed, 66.1% excluding 1 upstream safety block), compared against Copilot Fusion (71.2%), Opus 5.5 / Fable 5.2 (65.8%), Gemini 4 Carbon (64.5%), GPT-6.2 Astra (62.1%), and Codex CLI on GPT-6.2 Sol (61.5%).";

@@ -221,15 +221,16 @@ export function renderTerminalBenchOgImage(): Response {
         { alignItems: "center", gap: 38 },
         panel(
           { width: 510, flexShrink: 0, flexDirection: "column", gap: 10 },
-          panel({ fontSize: 21, fontWeight: 650, color: mint }, "TERMINAL-BENCH 2.1  ·  89 TASKS"),
+          panel({ fontSize: 21, fontWeight: 650, color: mint }, "TERMINAL-BENCH 4.1  ·  63 TASKS"),
           panel({ fontSize: 52, fontWeight: 750, letterSpacing: -2.2, lineHeight: 1.04 }, "Roder CLI"),
           panel(
-            { alignItems: "baseline", gap: 16, marginTop: 4 },
-            panel({ color: orange, fontSize: 94, fontWeight: 800, lineHeight: 1, letterSpacing: -4 }, `${TERMINAL_BENCH_HEADLINE.projection.percent}%`),
+            { alignItems: "baseline", gap: 18, marginTop: 4 },
+            panel({ color: orange, fontSize: 94, fontWeight: 800, lineHeight: 1, letterSpacing: -4 }, `#${TERMINAL_BENCH_HEADLINE.rank}`),
+            panel({ color: "#f8f7f4", fontSize: 52, fontWeight: 750, lineHeight: 1, letterSpacing: -2 }, `${TERMINAL_BENCH_HEADLINE.percent}%`),
           ),
           panel(
             { fontSize: 22, color: "#d6d7e0", fontWeight: 600, marginTop: 4 },
-            `${TERMINAL_BENCH_HEADLINE.projection.passes} of ${TERMINAL_BENCH_HEADLINE.projection.trials} pass-once · codex-parity`,
+            `${TERMINAL_BENCH_HEADLINE.passes} of ${TERMINAL_BENCH_HEADLINE.trials} tasks passed · Claude Opus 5.5 (xhigh)`,
           ),
         ),
         panel(
@@ -255,7 +256,7 @@ export function renderTerminalBenchOgImage(): Response {
       ),
       panel(
         { alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #43444e", paddingTop: 18 },
-        panel({ color: "#c6c6cf", fontSize: 18 }, "Harbor 0.16.x  /  codex/gpt-5.5 (xhigh)  /  Development evidence"),
+        panel({ color: "#c6c6cf", fontSize: 18 }, "Harbor 0.28.0  /  roder 0.4.39  /  claude-code/claude-opus-5-5 (xhigh)"),
         panel({ fontSize: 19, fontWeight: 700 }, "roder.sh/benchmarks"),
       ),
     ),

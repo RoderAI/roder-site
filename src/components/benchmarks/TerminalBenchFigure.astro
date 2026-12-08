@@ -1,9 +1,10 @@
 ---
 import {
   TERMINAL_BENCH_BARS,
+  TERMINAL_BENCH_ENVIRONMENTS,
   TERMINAL_BENCH_HEADLINE,
-  TERMINAL_BENCH_LATEST_RUNS,
   TERMINAL_BENCH_SOURCE,
+  TERMINAL_BENCH_TASKS,
 } from "../../data/terminalBench";
 ---
 
@@ -11,19 +12,18 @@ import {
   <figure class="benchmark-figure">
     <div class="benchmark-intro">
       <div>
-        <p class="benchmark-kicker">Benchmark / Terminal-Bench 2.1 · 89 tasks</p>
-        <h2 id="tbench-figure-title">Codex-parity pass rate vs. leaderboard</h2>
-        <p>Percentage of 89 Terminal-Bench 2.1 tasks passed (reward 1.0). Higher is better.</p>
+        <p class="benchmark-kicker">Benchmark / Terminal-Bench 4.1 · 63 tasks</p>
+        <h2 id="tbench-figure-title">Roder CLI on Terminal-Bench 4.1</h2>
+        <p>Percentage of 63 Terminal-Bench 4.1 tasks passed (reward 1.0). Higher is better.</p>
       </div>
       <div class="benchmark-speed">
-        <strong>{TERMINAL_BENCH_HEADLINE.projection.percent}%</strong>
-        <span>{TERMINAL_BENCH_HEADLINE.projection.passes}/{TERMINAL_BENCH_HEADLINE.projection.trials} pass-once projection</span>
+        <strong>#{TERMINAL_BENCH_HEADLINE.rank} · {TERMINAL_BENCH_HEADLINE.percent}%</strong>
+        <span>{TERMINAL_BENCH_HEADLINE.passes}/{TERMINAL_BENCH_HEADLINE.trials} tasks passed</span>
       </div>
     </div>
 
     <div class="benchmark-legend" aria-label="Chart series">
-      <span class="roder-proj"><i aria-hidden="true"></i>Roder pass-once projection</span>
-      <span class="roder-run"><i aria-hidden="true"></i>Roder single full-suite pass</span>
+      <span class="roder-primary"><i aria-hidden="true"></i>Roder CLI (v{TERMINAL_BENCH_SOURCE.roderVersion})</span>
       <span class="leaderboard"><i aria-hidden="true"></i>Published leaderboard reference</span>
     </div>
 
@@ -49,42 +49,75 @@ import {
     </div>
 
     <figcaption>
-      Model: {TERMINAL_BENCH_SOURCE.model} ({TERMINAL_BENCH_SOURCE.reasoning}) · Reference: <a href={TERMINAL_BENCH_SOURCE.leaderboardUrl} rel="noopener noreferrer">{TERMINAL_BENCH_SOURCE.leaderboardLabel}</a> (snapshot {TERMINAL_BENCH_SOURCE.snapshotDate}, {TERMINAL_BENCH_SOURCE.totalLeaderboardEntries} entries). Pass-once union is development evidence, not an official leaderboard submission.
+      Dataset: <code>{TERMINAL_BENCH_SOURCE.dataset}</code> · Model: {TERMINAL_BENCH_SOURCE.model} ({TERMINAL_BENCH_SOURCE.reasoning}) · Harbor {TERMINAL_BENCH_SOURCE.harborVersion} · Reference: <a href={TERMINAL_BENCH_SOURCE.leaderboardUrl} rel="noopener noreferrer">{TERMINAL_BENCH_SOURCE.leaderboardLabel}</a> (updated {TERMINAL_BENCH_SOURCE.updatedAt}).
     </figcaption>
   </figure>
 
   <details class="benchmark-details" open>
-    <summary>Latest Terminal-Bench 2.1 runs and artifacts</summary>
-    <p class="tbench-caveat">{TERMINAL_BENCH_HEADLINE.caveat}</p>
+    <summary>Execution environment breakdown (63 / 63 graded)</summary>
+    <p class="tbench-caveat">{TERMINAL_BENCH_HEADLINE.methodologyNote}</p>
     <div class="tbench-table-scroll">
       <table class="tbench-table">
         <thead>
           <tr>
-            <th scope="col">Run</th>
-            <th scope="col">Scope</th>
-            <th scope="col">Reward-1</th>
-            <th scope="col">Harbor errors</th>
-            <th scope="col">Clean</th>
+            <th scope="col">Execution environment</th>
+            <th scope="col">Passed</th>
+            <th scope="col">Pass rate</th>
           </tr>
         </thead>
         <tbody>
-          {TERMINAL_BENCH_LATEST_RUNS.map((run) => (
+          {TERMINAL_BENCH_ENVIRONMENTS.map((env) => (
             <tr>
               <th scope="row">
-                <span class="run-title">{run.title}</span>
-                <span class="run-path">{run.reportPath}</span>
-                <span class="run-summary">{run.summary}</span>
+                <span class="run-title">{env.environment}</span>
+                <span class="run-summary">{env.scope}</span>
               </th>
               <td class="mono-col">
-                <span class="scope-pill">{run.kind}</span>
-                <span class="run-date">{run.startedAt}</span>
+                <strong>{env.passed}/{env.total}</strong>
               </td>
               <td class="mono-col">
-                <strong>{run.passes}/{run.trials}</strong>
-                <span class="run-pct">{run.scorePercent.toFixed(1)}%</span>
+                <strong>{env.scorePercent.toFixed(1)}%</strong>
               </td>
-              <td class="mono-col">{run.harborErrors}</td>
-              <td class="mono-col">{run.clean ? "clean" : "dev pass"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="benchmark-details">
+    <summary>All 63 Terminal-Bench 4.1 task results ({TERMINAL_BENCH_HEADLINE.passes} passed, {TERMINAL_BENCH_HEADLINE.trials - TERMINAL_BENCH_HEADLINE.passes} failed)</summary>
+    <div class="tbench-table-scroll">
+      <table class="tbench-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Task</th>
+            <th scope="col">Reward</th>
+            <th scope="col">Environment</th>
+            <th scope="col">Agent time</th>
+            <th scope="col">Verifier</th>
+            <th scope="col">Event log</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {TERMINAL_BENCH_TASKS.map((task, idx) => (
+            <tr>
+              <td class="mono-col">{idx + 1}</td>
+              <th scope="row">
+                <span class="task-slug">{task.slug}</span>
+              </th>
+              <td class="mono-col">
+                <span class:list={["status-pill", task.passed ? "pass" : "fail"]}>
+                  {task.passed ? "1.0" : "0.0"}
+                </span>
+              </td>
+              <td class="mono-col">{task.environment}</td>
+              <td class="mono-col">{task.agentTime}</td>
+              <td class="mono-col">{task.verifierTime}</td>
+              <td class="mono-col">{task.eventLogMb.toFixed(2)} MB</td>
+              <td class="task-note">{task.note}</td>
             </tr>
           ))}
         </tbody>
@@ -141,8 +174,7 @@ import {
   }
   .benchmark-legend span { display: inline-flex; align-items: center; gap: .42rem; }
   .benchmark-legend i { width: .72rem; height: .72rem; border-radius: 3px; background: var(--bar-color); }
-  .roder-proj { --bar-color: #ff824c; }
-  .roder-run { --bar-color: #66d7ad; }
+  .roder-primary { --bar-color: #ff824c; }
   .leaderboard { --bar-color: #8f93a2; }
 
   .tbench-chart { list-style: none; display: grid; gap: .9rem; padding: 0; margin: 0; }
@@ -167,8 +199,7 @@ import {
     height: .95rem;
     border-radius: 0 4px 4px 0;
   }
-  .tbench-bar.roder-projection .tbench-fill { background: #ff824c; }
-  .tbench-bar.roder-run .tbench-fill { background: #66d7ad; }
+  .tbench-bar.roder-primary .tbench-fill { background: #ff824c; }
   .tbench-bar.leaderboard .tbench-fill { background: #8f93a2; }
   .tbench-val {
     color: #f8f7f4;
@@ -187,6 +218,7 @@ import {
     width: 78%;
   }
   figcaption { margin-top: 1.15rem; font-size: .76rem; line-height: 1.5; }
+  figcaption code { color: #e4e4e7; font-family: var(--mono); font-size: .74rem; }
   figcaption a { color: #ff9b6c; text-decoration: underline; text-underline-offset: .16em; }
 
   .benchmark-details {
@@ -206,10 +238,10 @@ import {
     font-size: .85rem;
     line-height: 1.55;
   }
-  .tbench-table-scroll { overflow-x: auto; }
+  .tbench-table-scroll { overflow-x: auto; margin-top: .75rem; }
   .tbench-table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: .84rem; }
   .tbench-table th, .tbench-table td {
-    padding: .7rem .55rem;
+    padding: .62rem .55rem;
     border-bottom: 1px solid var(--border);
     text-align: left;
     vertical-align: top;
@@ -222,20 +254,27 @@ import {
   }
   .tbench-table tbody th { font-weight: 400; }
   .run-title { display: block; font-weight: 700; color: var(--fg); }
-  .run-path { display: block; font: 500 .72rem/1.35 var(--mono); color: var(--fg-dim); margin: .18rem 0 .35rem; word-break: break-all; }
   .run-summary { display: block; color: var(--fg-muted); font-size: .82rem; line-height: 1.48; }
+  .task-slug { font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--fg); }
+  .task-note { color: var(--fg-muted); font-size: .8rem; }
   .mono-col { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .mono-col strong { display: block; color: var(--graphite); }
-  .run-pct, .run-date { display: block; font-size: .74rem; color: var(--fg-muted); margin-top: .15rem; }
-  .scope-pill {
+  .status-pill {
     display: inline-block;
-    border: 1px solid var(--border);
     border-radius: 999px;
-    padding: .12rem .48rem;
-    font-size: .7rem;
+    padding: .12rem .5rem;
+    font-size: .72rem;
     font-weight: 700;
-    color: #a5350b;
-    background: #fff7f3;
+  }
+  .status-pill.pass {
+    color: #0e6f4a;
+    background: #ebfbf3;
+    border: 1px solid #b8edd4;
+  }
+  .status-pill.fail {
+    color: #8b3a2b;
+    background: #fdf3f1;
+    border: 1px solid #f2cec7;
   }
   .tbench-table tbody tr:last-child th, .tbench-table tbody tr:last-child td { border-bottom: 0; }
 

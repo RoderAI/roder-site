@@ -14,63 +14,41 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
     binary, isolated config/auth directories, JSON event capture, and structured run
     summaries. It is a first-class consumer of the runtime, not a separate benchmark-only
     agent.
-    Current pass/fail results live on the <a href="/benchmarks/terminal-bench/">Terminal-Bench 2.1 benchmark page</a>.
+    Current pass/fail results live on the <a href="/benchmarks/terminal-bench/">Terminal-Bench 4.1 benchmark page</a>.
   </p>
 
   <h2>Run shape</h2>
   <ul>
-    <li>Harbor launches <code>roder exec --json --profile eval</code> inside each task container.</li>
-    <li>The adapter records <code>roder-events.jsonl</code>, final assistant text, stderr diagnostics, and <code>roder-run-summary.json</code>.</li>
-    <li>Smoke and full-run configs preserve Docker task images by default so offline image preflight and targeted reruns can reuse them.</li>
-    <li>Minimal parity configs can pin <code>[tools].allowlist</code> to the native coding surface, including <code>unified_exec</code>, freeform <code>apply_patch</code>, and <code>view_image</code>.</li>
+    <li>Harbor launches <code>roder exec --json --profile non_interactive --mode bypass</code> inside each task container.</li>
+    <li>The adapter records compact <code>O(N)</code> incremental-delta <code>roder-events.jsonl</code>, final assistant text, stderr diagnostics, and <code>roder-run-summary.json</code>.</li>
+    <li>Roder runs with its unobstructed native tool surface and unbounded succeeding tool rounds unless an explicit per-turn model-call limit or deadline is configured.</li>
+    <li>Harbor capabilities (<code>skills</code> and <code>mcp_servers</code>) stage task skills and external MCP definitions directly into the runtime config directory.</li>
     <li>Analyzer scripts separate harness/setup/provider failures from ordinary reward-0 scored failures.</li>
   </ul>
 
   <h2>Deadline finalization</h2>
   <p>
-    Eval runs can set a turn deadline. Roder reserves a finalization window, prompts the
-    model to stop opening new work, and disables tools for the final answer pass. When a
-    task ledger is required, the runtime asks for scoreable output checkpoints and ledger
-    completion before finalizing.
+    Eval runs can optionally set a turn deadline. When configured, Roder reserves a
+    finalization window, prompts the model to stop opening new work, and disables tools
+    for the final answer pass. When a task ledger is required, the runtime asks for
+    scoreable output checkpoints and ledger completion before finalizing.
   </p>
 
   <h2>Command behavior</h2>
   <p>
-    <code>exec_command</code> and <code>shell</code> use the turn deadline to cap effective
-    process timeouts. Command output is formatted consistently, UTF-8 truncation is safe,
-    and timeout metadata is returned with the tool result so eval analysis can classify
-    the failure.
-  </p>
-
-  <p>
-    The eval profile also enables loop-persistence defaults that keep a task moving after
-    recoverable tool-failure loops or empty no-tool finalization. The safeguards remain
-    bounded by per-turn tool-failure, model-call, and tool-round caps.
-  </p>
-
-  <h2>Plan-first reruns</h2>
-  <p>
-    The Harbor adapter can run a planning turn first, store <code>roder-plan.md</code> and
-    its event/stderr artifacts, then resume the same thread for the implementation turn.
-    This mode is targeted at tasks where planning, artifact hygiene, or policy framing is
-    likely to matter; it is not the default for every full run because it adds wall time.
+    <code>exec_command</code> and <code>shell</code> use any active turn deadline to cap
+    effective process timeouts. Command output is formatted consistently, UTF-8
+    truncation is safe, and timeout metadata is returned with the tool result so eval
+    analysis can classify failures cleanly.
   </p>
 
   <h2>Current benchmark signal</h2>
   <p>
-    The latest documented full run is a non-submittable Terminal-Bench 2.1 local
-    development pass with <code>codex/gpt-5.5</code> at xhigh reasoning. Harbor reported
-    53 reward-1 tasks and 36 reward-0 scored failures across all 89 tasks, with 0 Harbor
-    exceptions. The local analyzer marked the run clean with no harness error classes.
-    It used an access-token-only auth file and an agent timeout multiplier to keep Roder
-    finalization inside Harbor's outer timeout, so it is trajectory evidence rather than
-    a leaderboard-valid submission.
-  </p>
-
-  <p>
-    The newest targeted parity slice covers four tasks that Codex passed while the
-    previous minimal Roder setup failed. With the native Codex-parity tool surface and
-    eval-loop persistence enabled, all four scored reward 1.0; two still reported Harbor <code>AgentTimeoutError</code> exceptions, so the result is published as targeted
-    trajectory evidence rather than a clean full-suite result.
+    On <code>terminal-bench/terminal-bench-cpu-only@4.1.0</code> (63 tasks) with Harbor
+    0.28.0 and <code>roder 0.4.39</code> running <code>claude-code/claude-opus-5-5</code>
+    at <code>xhigh</code> reasoning, Roder CLI scored <strong>65.1%</strong> (41 of 63
+    tasks passed, 66.1% excluding 1 upstream Anthropic safety interruption), placing
+    <strong>#3 overall</strong> on the Terminal-Bench 4.1 leaderboard with 100% graded
+    coverage and 44.1 MB total event logs across all 63 trials.
   </p>
 </DocsLayout>

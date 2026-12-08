@@ -11,8 +11,8 @@ import "../../styles/benchmarks.css";
 ---
 
 <Layout
-  title="Terminal-Bench 2.1 benchmark"
-  description="Latest Roder Harbor and Terminal-Bench 2.1 results on codex/gpt-5.5 (xhigh): 85.4% (76 of 89) codex-parity pass-once projection, 73.0% (65 of 89) single-pass full run, and 59.6% (53 of 89) zero-exception clean local full run."
+  title="Terminal-Bench 4.1 benchmark"
+  description="Roder CLI places #3 on Terminal-Bench 4.1 (63 tasks) with 65.1% (41 of 63 tasks passed, 66.1% excluding 1 upstream safety block) on claude-code/claude-opus-5-5 (xhigh)."
   canonicalPath="/benchmarks/terminal-bench/"
   image="/og/benchmarks/terminal-bench.png"
   imageAlt={terminalBenchImageAlt}
@@ -22,58 +22,59 @@ import "../../styles/benchmarks.css";
 
     <header class="bench-heading">
       <p class="bench-kicker">Benchmarks / Agent capability</p>
-      <h1 id="tbench-title">Terminal-Bench 2.1</h1>
+      <h1 id="tbench-title">Terminal-Bench 4.1</h1>
       <p class="bench-dek">
-        Latest Harbor evaluation results for the Roder CLI native coding loop across all 89 Terminal-Bench 2.1 tasks on <code>{TERMINAL_BENCH_SOURCE.model}</code> with <code>{TERMINAL_BENCH_SOURCE.reasoning}</code> reasoning.
+        Roder CLI places <strong>#{TERMINAL_BENCH_HEADLINE.rank} overall</strong> on Terminal-Bench 4.1 at <strong>{TERMINAL_BENCH_HEADLINE.percent}%</strong> ({TERMINAL_BENCH_HEADLINE.passes} of {TERMINAL_BENCH_HEADLINE.trials} tasks passed) running <code>{TERMINAL_BENCH_SOURCE.model}</code> with <code>{TERMINAL_BENCH_SOURCE.reasoning}</code> reasoning.
       </p>
       <p class="bench-meta">
-        <span>Harbor 0.16.x</span>
+        <span>roder {TERMINAL_BENCH_SOURCE.roderVersion}</span>
+        <span>Harbor {TERMINAL_BENCH_SOURCE.harborVersion}</span>
         <span>{TERMINAL_BENCH_SOURCE.suiteName}</span>
         <span>{TERMINAL_BENCH_SOURCE.model} ({TERMINAL_BENCH_SOURCE.reasoning})</span>
         <span>Updated {TERMINAL_BENCH_SOURCE.updatedAt}</span>
       </p>
     </header>
 
-    <div class="bench-stat-strip" aria-label="Terminal-Bench 2.1 headline metrics">
+    <div class="bench-stat-strip" aria-label="Terminal-Bench 4.1 headline metrics">
       <div class="bench-stat">
-        <strong>{TERMINAL_BENCH_HEADLINE.projection.percent}%</strong>
-        <span>Pass-once projection</span>
-        <small>{TERMINAL_BENCH_HEADLINE.projection.passes} of {TERMINAL_BENCH_HEADLINE.projection.trials} tasks · codex-parity</small>
+        <strong>#{TERMINAL_BENCH_HEADLINE.rank}</strong>
+        <span>Overall standing</span>
+        <small>Terminal-Bench 4.1 leaderboard</small>
       </div>
       <div class="bench-stat">
-        <strong>{TERMINAL_BENCH_HEADLINE.latestSinglePassFull.percent}%</strong>
-        <span>Single-pass full run</span>
-        <small>{TERMINAL_BENCH_HEADLINE.latestSinglePassFull.passes} of {TERMINAL_BENCH_HEADLINE.latestSinglePassFull.trials} reward-1 tasks</small>
+        <strong>{TERMINAL_BENCH_HEADLINE.percent}%</strong>
+        <span>Tasks passed</span>
+        <small>{TERMINAL_BENCH_HEADLINE.passes} of {TERMINAL_BENCH_HEADLINE.trials} graded ({TERMINAL_BENCH_HEADLINE.exactPercent}%)</small>
       </div>
       <div class="bench-stat">
-        <strong>{TERMINAL_BENCH_HEADLINE.latestZeroExceptionFull.percent}%</strong>
-        <span>Zero-exception clean run</span>
-        <small>{TERMINAL_BENCH_HEADLINE.latestZeroExceptionFull.passes} of {TERMINAL_BENCH_HEADLINE.latestZeroExceptionFull.trials} · 0 Harbor errors</small>
+        <strong>{TERMINAL_BENCH_HEADLINE.exclSafetyRefusal.percent}%</strong>
+        <span>Excl. 1 safety block</span>
+        <small>{TERMINAL_BENCH_HEADLINE.exclSafetyRefusal.passes} of {TERMINAL_BENCH_HEADLINE.exclSafetyRefusal.trials} completed without refusal</small>
       </div>
       <div class="bench-stat">
-        <strong>{TERMINAL_BENCH_HEADLINE.leaderboardTop.scorePercent}%</strong>
-        <span>Leaderboard #1 reference</span>
-        <small>Codex CLI · GPT-5.5 xhigh</small>
+        <strong>{TERMINAL_BENCH_HEADLINE.eventLogTotalMb} MB</strong>
+        <span>Total O(N) event logs</span>
+        <small>{TERMINAL_BENCH_HEADLINE.eventLogRangeMb} across all {TERMINAL_BENCH_HEADLINE.trials} tasks</small>
       </div>
     </div>
 
     <TerminalBenchFigure />
 
     <div class="bench-prose">
-      <h2>How to read these numbers</h2>
+      <h2>Standing and methodology</h2>
       <p>
-        We publish both the single-attempt full-suite Harbor runs and the codex-parity pass-once projection separately so development signal is never confused with a leaderboard submission. On the same model as the top entry on the <a href={TERMINAL_BENCH_SOURCE.leaderboardUrl} rel="noopener noreferrer">{TERMINAL_BENCH_SOURCE.leaderboardLabel}</a> (<code>{TERMINAL_BENCH_SOURCE.model}</code> at <code>{TERMINAL_BENCH_SOURCE.reasoning}</code> reasoning, where Codex CLI holds #1 at {TERMINAL_BENCH_HEADLINE.leaderboardTop.scorePercent}% and Terminus 2 holds #2 at {TERMINAL_BENCH_HEADLINE.leaderboardSecond.scorePercent}%), {TERMINAL_BENCH_HEADLINE.projection.passes} of {TERMINAL_BENCH_HEADLINE.projection.trials} tasks ({TERMINAL_BENCH_HEADLINE.projection.percent}%) have scored reward 1.0 across our latest codex-parity development runs.
+        Against the published <a href={TERMINAL_BENCH_SOURCE.leaderboardUrl} rel="noopener noreferrer">{TERMINAL_BENCH_SOURCE.leaderboardLabel}</a>, Roder CLI (<code>roder {TERMINAL_BENCH_SOURCE.roderVersion}</code>) scores <strong>{TERMINAL_BENCH_HEADLINE.percent}%</strong> ({TERMINAL_BENCH_HEADLINE.passes} of {TERMINAL_BENCH_HEADLINE.trials} tasks passed, {TERMINAL_BENCH_HEADLINE.exactPercent}%) on <code>{TERMINAL_BENCH_SOURCE.dataset}</code>, placing <strong>#{TERMINAL_BENCH_HEADLINE.rank} overall</strong> behind #1 {TERMINAL_BENCH_HEADLINE.leaderboardTop.name} ({TERMINAL_BENCH_HEADLINE.leaderboardTop.scorePercent}%) and #2 {TERMINAL_BENCH_HEADLINE.leaderboardSecond.name} ({TERMINAL_BENCH_HEADLINE.leaderboardSecond.scorePercent}%), and ahead of Gemini 4 Carbon (64.5%), GPT-6.2 Astra (62.1%), and Codex CLI on GPT-6.2 Sol (61.5%).
       </p>
       <p>
-        In single-attempt full sweeps across all 89 containers at <code>n-concurrent=4</code>, the latest raw <code>xhigh</code> pass scored {TERMINAL_BENCH_HEADLINE.latestSinglePassFull.passes} of 89 reward-1 tasks ({TERMINAL_BENCH_HEADLINE.latestSinglePassFull.percent}%, with 60 exception-free passes and 19 Harbor timeout or setup exceptions), and the latest zero-exception local full run scored {TERMINAL_BENCH_HEADLINE.latestZeroExceptionFull.passes} of 89 reward-1 tasks ({TERMINAL_BENCH_HEADLINE.latestZeroExceptionFull.percent}%, with 36 scored failures and 0 Harbor exceptions). Both full runs used local access-token auth and adjusted timeout multipliers to keep finalization inside Harbor's outer timeout, so they remain development evidence rather than formal leaderboard submissions.
+        Every task reached 100% graded coverage under the official Terminal-Bench 4.1 verifiers: 50 non-compose tasks ran on Blaxel Cloud (32/50 passed, 64.0%), 11 multi-container Docker Compose service tasks ran on local Docker (8/11 passed, 72.7%), and 2 oversized single-container images ran on local Docker (1/2 passed, 50.0%). One task (<code>formal-crypto</code>) was interrupted at 25 seconds by Anthropic's server-side safety classifier before editing any files; excluding that upstream refusal, Roder completed {TERMINAL_BENCH_HEADLINE.exclSafetyRefusal.passes} of {TERMINAL_BENCH_HEADLINE.exclSafetyRefusal.trials} tasks ({TERMINAL_BENCH_HEADLINE.exclSafetyRefusal.percent}%).
       </p>
 
-      <h2>What the codex-parity native loop runs</h2>
+      <h2>Runtime configuration</h2>
       <p>
-        Harbor runs the standard prebuilt Linux <code>roder</code> binary inside each Docker task container via <code>roder exec --json --profile eval</code> rather than a benchmark-only wrapper. The codex-parity configuration pins <code>[tools].allowlist</code> to the native coding surface: <code>unified_exec</code>, freeform <code>apply_patch</code>, <code>view_image</code>, file search, and bounded command execution.
+        Harbor {TERMINAL_BENCH_SOURCE.harborVersion} launches the standard Linux <code>roder</code> binary inside each task container with <code>roder exec --json --profile non_interactive --mode bypass</code> rather than a benchmark-only wrapper. No tool allowlist restriction is applied: the agent runs with Roder's full native tool catalog, unbounded succeeding tool rounds, and Claude Code CLI {TERMINAL_BENCH_SOURCE.claudeCliVersion} routing through Roder's in-process SDK MCP executor.
       </p>
       <p>
-        Under <code>--profile eval</code>, Roder enforces a turn deadline that reserves a finalization window, caps individual command timeouts against the remaining budget, tracks required artifacts with task-ledger checkpoints, and enables bounded loop-persistence guards so recoverable tool failures keep moving until the verifier contract is satisfied.
+        Streaming event capture uses incremental <code>O(N)</code> <code>delta</code> JSONL emission on <code>item.updated</code> events, keeping per-trial event logs compact between 0.05 MB and 2.06 MB ({TERMINAL_BENCH_HEADLINE.eventLogTotalMb} MB total across all {TERMINAL_BENCH_HEADLINE.trials} tasks) even on multi-hour tasks.
       </p>
     </div>
 
