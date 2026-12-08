@@ -9,6 +9,7 @@ const sitemap = {
     "astro:build:done": async ({ dir, pages }) => {
       const paths = new Set(pages.map(({ pathname }) => `/${pathname}/`.replace(/\/+/g, "/")));
       paths.delete("/404/");
+      paths.delete("/evals/"); // Redirects to /benchmarks/terminal-bench/.
       paths.delete("/font-lab/"); // Internal typography page with noindex metadata.
       const urls = [...paths].sort().map((path) => {
         const loc = new URL(path, site).href.replaceAll("&", "&amp;");

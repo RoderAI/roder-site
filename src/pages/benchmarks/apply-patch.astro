@@ -1,0 +1,81 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BenchmarksNav from "../../components/benchmarks/BenchmarksNav.astro";
+import ApplyPatchBenchmark from "../../components/blog/ApplyPatchBenchmark.astro";
+import { applyPatchBenchmark, benchmarkImageAlt, ms, warmSpeedup } from "../../data/applyPatchBenchmark";
+import "../../styles/benchmarks.css";
+
+const lf100k = applyPatchBenchmark.workloads[1];
+const mixedOps = applyPatchBenchmark.workloads[3];
+---
+
+<Layout
+  title="apply_patch filesystem benchmark"
+  description={`Roder's apply_patch executor won all five real-file disk workloads against Codex CLI, up to ${warmSpeedup}× faster at the median across 1,080 verified trials.`}
+  canonicalPath="/benchmarks/apply-patch/"
+  image="/og/benchmarks/apply-patch.png"
+  imageAlt={benchmarkImageAlt}
+>
+  <section class="bench-shell" aria-labelledby="apply-patch-bench-title">
+    <BenchmarksNav current="apply-patch" />
+
+    <header class="bench-heading">
+      <p class="bench-kicker">Benchmarks / Filesystem tools</p>
+      <h1 id="apply-patch-bench-title">apply_patch vs. Codex CLI</h1>
+      <p class="bench-dek">
+        Real-file disk timing comparing Roder's Rust <code>apply_patch</code> filesystem executor against the first-party Codex CLI binary across five workloads, warm and after cache eviction.
+      </p>
+      <p class="bench-meta">
+        <span>Rust 1.99.1</span>
+        <span>NVMe-backed Btrfs</span>
+        <span>vs. Codex CLI 065e18b040</span>
+        <span>1,080 verified runs</span>
+      </p>
+    </header>
+
+    <div class="bench-stat-strip" aria-label="apply_patch benchmark headline metrics">
+      <div class="bench-stat">
+        <strong>{warmSpeedup}×</strong>
+        <span>Peak warm speedup</span>
+        <small>100k-line LF file median</small>
+      </div>
+      <div class="bench-stat">
+        <strong>5 / 5</strong>
+        <span>Workloads won</span>
+        <small>Median and p90, warm &amp; evicted</small>
+      </div>
+      <div class="bench-stat">
+        <strong>{ms(lf100k.warm.roder[0])} ms</strong>
+        <span>100k-line LF patch</span>
+        <small>vs. {ms(lf100k.warm.codex[0])} ms Codex CLI</small>
+      </div>
+      <div class="bench-stat">
+        <strong>{ms(mixedOps.warm.roder[0])} ms</strong>
+        <span>Mixed add / move / delete</span>
+        <small>vs. {ms(mixedOps.warm.codex[0])} ms Codex CLI</small>
+      </div>
+    </div>
+
+    <ApplyPatchBenchmark />
+
+    <div class="bench-prose">
+      <h2>Why the executor stays fast</h2>
+      <p>
+        When a patch edits a few lines in a large source file, Roder borrows slices of the original buffer instead of allocating owned copies per line, then copies untouched byte ranges in bulk while preserving mixed line endings. The parser streams directly through one state machine without intermediate line buffers, and Unicode fallback matching compares characters directly without allocating temporary strings.
+      </p>
+      <p>
+        Preflight verifies every hunk before touching disk and resolves the workspace root once per patch while still checking symlink containment before writing. Across 3,744 update cases, 64 parser cases, and 25 filesystem fixtures checked against Codex, Roder matches valid outputs and avoids leaving partial edits on disk when a later hunk fails preflight.
+      </p>
+
+      <h2>Timing methodology</h2>
+      <p>
+        Release builds compiled with Rust 1.99.1 ran on an AMD Ryzen 7 8745HS on x86-64 Linux with NVMe-backed Btrfs (zstd). Each subprocess received the patch on stdin and was timed from process launch through the result summary across 48 warm trials and 24 trials after calling <code>fsync</code> and <code>POSIX_FADV_DONTNEED</code> on input files, checking every output path and byte on all runs.
+      </p>
+    </div>
+
+    <footer class="bench-footer-links">
+      <a href="/benchmarks/">← All benchmarks</a>
+      <a href="/blog/apply-patch-benchmark/">Read the full engineering write-up →</a>
+    </footer>
+  </section>
+</Layout>

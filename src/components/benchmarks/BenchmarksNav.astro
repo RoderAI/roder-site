@@ -1,0 +1,29 @@
+---
+export type BenchmarkSection = "overview" | "ademark-v2" | "terminal-bench" | "apply-patch";
+
+interface Props {
+  current: BenchmarkSection;
+}
+
+const { current } = Astro.props;
+
+const items: ReadonlyArray<{ id: BenchmarkSection; href: string; label: string; tag?: string }> = [
+  { id: "overview", href: "/benchmarks/", label: "Overview" },
+  { id: "ademark-v2", href: "/benchmarks/ademark-v2/", label: "ADEMark v2", tag: "Desktop" },
+  { id: "terminal-bench", href: "/benchmarks/terminal-bench/", label: "Terminal-Bench 2.1", tag: "Agent" },
+  { id: "apply-patch", href: "/benchmarks/apply-patch/", label: "apply_patch", tag: "Tools" },
+];
+---
+
+<nav class="bench-subnav" aria-label="Benchmark suites">
+  {items.map((item) => (
+    <a
+      href={item.href}
+      class:list={["bench-tab", { active: item.id === current }]}
+      aria-current={item.id === current ? "page" : undefined}
+    >
+      <span>{item.label}</span>
+      {item.tag && <small>{item.tag}</small>}
+    </a>
+  ))}
+</nav>

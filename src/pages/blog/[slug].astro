@@ -81,9 +81,11 @@ const structuredData = {
     <footer class="blog-post-footer">
       <a href="/blog/">← All posts</a>
       {benchmark === "ademark-v2" ? (
-        <a href="/desktop">Explore Roder Desktop →</a>
+        <a href="/benchmarks/ademark-v2/">View ADEMark v2 benchmark hub →</a>
+      ) : benchmark === "apply-patch" ? (
+        <a href="/benchmarks/apply-patch/">View apply_patch benchmark hub →</a>
       ) : (
-        <a href="/docs/tools/">Explore Roder’s tools →</a>
+        <a href="/benchmarks/">Explore Roder benchmarks →</a>
       )}
     </footer>
   </article>

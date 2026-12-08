@@ -1,0 +1,249 @@
+---
+import {
+  TERMINAL_BENCH_BARS,
+  TERMINAL_BENCH_HEADLINE,
+  TERMINAL_BENCH_LATEST_RUNS,
+  TERMINAL_BENCH_SOURCE,
+} from "../../data/terminalBench";
+---
+
+<section class="benchmark" aria-labelledby="tbench-figure-title">
+  <figure class="benchmark-figure">
+    <div class="benchmark-intro">
+      <div>
+        <p class="benchmark-kicker">Benchmark / Terminal-Bench 2.1 · 89 tasks</p>
+        <h2 id="tbench-figure-title">Codex-parity pass rate vs. leaderboard</h2>
+        <p>Percentage of 89 Terminal-Bench 2.1 tasks passed (reward 1.0). Higher is better.</p>
+      </div>
+      <div class="benchmark-speed">
+        <strong>{TERMINAL_BENCH_HEADLINE.projection.percent}%</strong>
+        <span>{TERMINAL_BENCH_HEADLINE.projection.passes}/{TERMINAL_BENCH_HEADLINE.projection.trials} pass-once projection</span>
+      </div>
+    </div>
+
+    <div class="benchmark-legend" aria-label="Chart series">
+      <span class="roder-proj"><i aria-hidden="true"></i>Roder pass-once projection</span>
+      <span class="roder-run"><i aria-hidden="true"></i>Roder single full-suite pass</span>
+      <span class="leaderboard"><i aria-hidden="true"></i>Published leaderboard reference</span>
+    </div>
+
+    <ul class="tbench-chart">
+      {TERMINAL_BENCH_BARS.map((bar) => (
+        <li>
+          <div class="tbench-label">
+            <strong>{bar.label}</strong>
+            <span>{bar.sublabel}</span>
+          </div>
+          <div class="tbench-track">
+            <div class:list={["tbench-bar", bar.kind]}>
+              <span class="tbench-fill" style={`--bar-width:${bar.scorePercent}%`} aria-hidden="true"></span>
+              <span class="tbench-val">{bar.scorePercent.toFixed(1)}% <small>({bar.detail})</small></span>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="tbench-axis" aria-hidden="true">
+      <div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+    </div>
+
+    <figcaption>
+      Model: {TERMINAL_BENCH_SOURCE.model} ({TERMINAL_BENCH_SOURCE.reasoning}) · Reference: <a href={TERMINAL_BENCH_SOURCE.leaderboardUrl} rel="noopener noreferrer">{TERMINAL_BENCH_SOURCE.leaderboardLabel}</a> (snapshot {TERMINAL_BENCH_SOURCE.snapshotDate}, {TERMINAL_BENCH_SOURCE.totalLeaderboardEntries} entries). Pass-once union is development evidence, not an official leaderboard submission.
+    </figcaption>
+  </figure>
+
+  <details class="benchmark-details" open>
+    <summary>Latest Terminal-Bench 2.1 runs and artifacts</summary>
+    <p class="tbench-caveat">{TERMINAL_BENCH_HEADLINE.caveat}</p>
+    <div class="tbench-table-scroll">
+      <table class="tbench-table">
+        <thead>
+          <tr>
+            <th scope="col">Run</th>
+            <th scope="col">Scope</th>
+            <th scope="col">Reward-1</th>
+            <th scope="col">Harbor errors</th>
+            <th scope="col">Clean</th>
+          </tr>
+        </thead>
+        <tbody>
+          {TERMINAL_BENCH_LATEST_RUNS.map((run) => (
+            <tr>
+              <th scope="row">
+                <span class="run-title">{run.title}</span>
+                <span class="run-path">{run.reportPath}</span>
+                <span class="run-summary">{run.summary}</span>
+              </th>
+              <td class="mono-col">
+                <span class="scope-pill">{run.kind}</span>
+                <span class="run-date">{run.startedAt}</span>
+              </td>
+              <td class="mono-col">
+                <strong>{run.passes}/{run.trials}</strong>
+                <span class="run-pct">{run.scorePercent.toFixed(1)}%</span>
+              </td>
+              <td class="mono-col">{run.harborErrors}</td>
+              <td class="mono-col">{run.clean ? "clean" : "dev pass"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<style>
+  .benchmark { margin: 0 0 clamp(2.8rem, 6vw, 4.5rem); }
+  .benchmark-figure {
+    margin: 0;
+    padding: clamp(1.25rem, 4vw, 2.4rem);
+    color: #f9f8f5;
+    background: #18191d;
+    border: 1px solid #333439;
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 55px #18191d1a;
+  }
+  .benchmark-intro { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .benchmark-intro h2 {
+    border: 0;
+    padding: 0;
+    margin: .35rem 0;
+    font-family: var(--sans);
+    font-size: clamp(1.38rem, 3.6vw, 2.05rem);
+    letter-spacing: -.04em;
+    color: #f9f8f5;
+  }
+  .benchmark-intro p, figcaption { color: #c0c1c7; margin: 0; font-size: .88rem; }
+  .benchmark-intro .benchmark-kicker {
+    font-family: var(--mono);
+    color: #ff9b6c;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    font-size: .73rem;
+  }
+  .benchmark-speed { display: grid; text-align: right; flex-shrink: 0; }
+  .benchmark-speed strong {
+    font-family: var(--mono);
+    color: #ff925f;
+    font-size: clamp(1.8rem, 4.8vw, 3.05rem);
+    line-height: 1.05;
+    letter-spacing: -.06em;
+  }
+  .benchmark-speed span { font-size: .74rem; color: #d0d0d6; font-family: var(--mono); }
+  .benchmark-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem 1.25rem;
+    margin: 1.2rem 0 1rem;
+    font-size: .8rem;
+    color: #e4e4e7;
+  }
+  .benchmark-legend span { display: inline-flex; align-items: center; gap: .42rem; }
+  .benchmark-legend i { width: .72rem; height: .72rem; border-radius: 3px; background: var(--bar-color); }
+  .roder-proj { --bar-color: #ff824c; }
+  .roder-run { --bar-color: #66d7ad; }
+  .leaderboard { --bar-color: #8f93a2; }
+
+  .tbench-chart { list-style: none; display: grid; gap: .9rem; padding: 0; margin: 0; }
+  .tbench-chart li, .tbench-axis {
+    display: grid;
+    grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+  }
+  .tbench-label { display: flex; flex-direction: column; gap: .12rem; }
+  .tbench-label strong { font-size: .88rem; font-weight: 650; color: #f5f5f7; }
+  .tbench-label span { font-size: .74rem; color: #9fa3b0; font-family: var(--mono); }
+  .tbench-track {
+    padding: .28rem 0;
+    background-image: linear-gradient(to right, #ffffff18 1px, transparent 1px);
+    background-size: 25% 100%;
+    border-right: 1px solid #ffffff18;
+  }
+  .tbench-bar { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+  .tbench-fill {
+    flex: 0 0 calc(var(--bar-width) * 0.78);
+    height: .95rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .tbench-bar.roder-projection .tbench-fill { background: #ff824c; }
+  .tbench-bar.roder-run .tbench-fill { background: #66d7ad; }
+  .tbench-bar.leaderboard .tbench-fill { background: #8f93a2; }
+  .tbench-val {
+    color: #f8f7f4;
+    font: 650 .78rem/1 var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .tbench-val small { color: #b6b9c6; font-weight: 500; }
+  .tbench-axis > div {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    padding-top: .45rem;
+    color: #9fa3b0;
+    font: 500 .68rem/1.4 var(--mono);
+    width: 78%;
+  }
+  figcaption { margin-top: 1.15rem; font-size: .76rem; line-height: 1.5; }
+  figcaption a { color: #ff9b6c; text-decoration: underline; text-underline-offset: .16em; }
+
+  .benchmark-details {
+    padding: 1rem clamp(.75rem, 2.5vw, 1.35rem) 1.25rem;
+    margin-top: .85rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+  }
+  .benchmark-details summary { cursor: pointer; font-weight: 700; }
+  .tbench-caveat {
+    margin: .75rem 0 1rem;
+    padding: .72rem .9rem;
+    border-left: 3px solid var(--accent);
+    background: #fbfcfa;
+    color: var(--fg-muted);
+    font-size: .85rem;
+    line-height: 1.55;
+  }
+  .tbench-table-scroll { overflow-x: auto; }
+  .tbench-table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: .84rem; }
+  .tbench-table th, .tbench-table td {
+    padding: .7rem .55rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .tbench-table thead th {
+    font: 650 .72rem/1.2 var(--mono);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    border-bottom: 1px solid #c9d0c8;
+  }
+  .tbench-table tbody th { font-weight: 400; }
+  .run-title { display: block; font-weight: 700; color: var(--fg); }
+  .run-path { display: block; font: 500 .72rem/1.35 var(--mono); color: var(--fg-dim); margin: .18rem 0 .35rem; word-break: break-all; }
+  .run-summary { display: block; color: var(--fg-muted); font-size: .82rem; line-height: 1.48; }
+  .mono-col { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mono-col strong { display: block; color: var(--graphite); }
+  .run-pct, .run-date { display: block; font-size: .74rem; color: var(--fg-muted); margin-top: .15rem; }
+  .scope-pill {
+    display: inline-block;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .12rem .48rem;
+    font-size: .7rem;
+    font-weight: 700;
+    color: #a5350b;
+    background: #fff7f3;
+  }
+  .tbench-table tbody tr:last-child th, .tbench-table tbody tr:last-child td { border-bottom: 0; }
+
+  @media (max-width: 680px) {
+    .benchmark-intro { flex-direction: column; }
+    .benchmark-speed { text-align: left; }
+    .tbench-chart li { grid-template-columns: 1fr; gap: .25rem; }
+    .tbench-axis { display: none; }
+    .tbench-fill { flex: 0 0 calc(var(--bar-width) * 0.65); }
+  }
+</style>

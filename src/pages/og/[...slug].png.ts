@@ -8,9 +8,14 @@ import {
   staticOgPages,
   type OgImageMetadata,
 } from "../../lib/seo";
-import { renderAdemarkOgImage, renderBenchmarkOgImage, renderOgImage } from "../../lib/ogImage";
+import {
+  renderAdemarkOgImage,
+  renderBenchmarkOgImage,
+  renderOgImage,
+  renderTerminalBenchOgImage,
+} from "../../lib/ogImage";
 
-type OgProps = { page: OgImageMetadata; benchmark?: "apply-patch" | "ademark-v2" };
+type OgProps = { page: OgImageMetadata; benchmark?: "apply-patch" | "ademark-v2" | "terminal-bench" };
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const changelogEntries = sortChangelog(await getCollection("changelog"));
@@ -32,7 +37,20 @@ export const getStaticPaths: GetStaticPaths = async () => {
   });
 
   return [
-    ...pages.map((page) => ({ params: { slug: page.slug }, props: { page } })),
+    ...pages.map((page) => ({
+      params: { slug: page.slug },
+      props: {
+        page,
+        benchmark:
+          page.slug === "benchmarks/ademark-v2"
+            ? ("ademark-v2" as const)
+            : page.slug === "benchmarks/terminal-bench"
+              ? ("terminal-bench" as const)
+              : page.slug === "benchmarks/apply-patch"
+                ? ("apply-patch" as const)
+                : undefined,
+      },
+    })),
     ...blogImages,
   ];
 };
@@ -40,5 +58,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
 export const GET: APIRoute<OgProps> = ({ props }) => {
   if (props.benchmark === "apply-patch") return renderBenchmarkOgImage();
   if (props.benchmark === "ademark-v2") return renderAdemarkOgImage();
+  if (props.benchmark === "terminal-bench") return renderTerminalBenchOgImage();
   return renderOgImage(props.page);
 };

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { cwd } from "node:process";
 import { applyPatchBenchmark, ms, warmSpeedup } from "../data/applyPatchBenchmark";
 import { ADEMARK_OG_HIGHLIGHTS } from "../data/ademarkBenchmark";
+import { TERMINAL_BENCH_HEADLINE, TERMINAL_BENCH_OG_HIGHLIGHTS } from "../data/terminalBench";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_NAME, SITE_URL, type OgImageMetadata } from "./seo";
 
 type OgElement = {
@@ -156,7 +157,7 @@ export function renderAdemarkOgImage(): Response {
               panel({ fontSize: 20, color: "#c6c6cf" }, "#1 host-normalized"),
             ),
           ),
-          panel({ fontSize: 23, color: mint, fontWeight: 650, marginTop: 6 }, "7 firsts raw  ·  0 mid/bottom norm"),
+          panel({ fontSize: 23, color: mint, fontWeight: 650, marginTop: 6 }, "8 firsts raw  ·  0 mid/bottom"),
         ),
         panel(
           {
@@ -181,8 +182,81 @@ export function renderAdemarkOgImage(): Response {
       ),
       panel(
         { alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #43444e", paddingTop: 18 },
-        panel({ color: "#c6c6cf", fontSize: 18 }, "Claude Opus 5.5 (effort high)  /  Roder Desktop v0.1.36 (roder 0.4.38)"),
-        panel({ fontSize: 19, fontWeight: 700 }, "roder.sh/blog"),
+        panel({ color: "#c6c6cf", fontSize: 18 }, "Claude Opus 5.5 (effort high)  /  Roder Desktop v0.1.37 (roder 0.4.39)"),
+        panel({ fontSize: 19, fontWeight: 700 }, "roder.sh/benchmarks"),
+      ),
+    ),
+    { width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT },
+  );
+}
+
+export function renderTerminalBenchOgImage(): Response {
+  const orange = "#ff925f";
+  const mint = "#66d7ad";
+  const panel = (style: Style, ...children: unknown[]) => element("div", { style }, ...children);
+
+  return new ImageResponse(
+    panel(
+      {
+        width: "100%",
+        height: "100%",
+        color: "#f8f7f4",
+        background: "#18191d",
+        fontFamily: "Inter, Arial, sans-serif",
+        flexDirection: "column",
+        padding: "44px 54px",
+        borderTop: `8px solid ${mint}`,
+        justifyContent: "space-between",
+      },
+      panel(
+        { alignItems: "center", justifyContent: "space-between" },
+        panel(
+          { alignItems: "center", gap: 14 },
+          element("img", { src: roderIcon, width: 48, height: 48, style: { borderRadius: 10 } }),
+          panel({ fontSize: 26, fontWeight: 700 }, "Roder"),
+        ),
+        panel({ fontSize: 19, color: "#d7d7de" }, "Benchmark"),
+      ),
+      panel(
+        { alignItems: "center", gap: 38 },
+        panel(
+          { width: 510, flexShrink: 0, flexDirection: "column", gap: 10 },
+          panel({ fontSize: 21, fontWeight: 650, color: mint }, "TERMINAL-BENCH 2.1  ·  89 TASKS"),
+          panel({ fontSize: 52, fontWeight: 750, letterSpacing: -2.2, lineHeight: 1.04 }, "Roder CLI"),
+          panel(
+            { alignItems: "baseline", gap: 16, marginTop: 4 },
+            panel({ color: orange, fontSize: 94, fontWeight: 800, lineHeight: 1, letterSpacing: -4 }, `${TERMINAL_BENCH_HEADLINE.projection.percent}%`),
+          ),
+          panel(
+            { fontSize: 22, color: "#d6d7e0", fontWeight: 600, marginTop: 4 },
+            `${TERMINAL_BENCH_HEADLINE.projection.passes} of ${TERMINAL_BENCH_HEADLINE.projection.trials} pass-once · codex-parity`,
+          ),
+        ),
+        panel(
+          {
+            width: 540,
+            flexDirection: "column",
+            borderLeft: "1px solid #43444e",
+            paddingLeft: 32,
+            gap: 16,
+          },
+          ...TERMINAL_BENCH_OG_HIGHLIGHTS.map(({ label, value, note }) =>
+            panel(
+              { justifyContent: "space-between", alignItems: "baseline", borderBottom: "1px solid #2b2d34", paddingBottom: 11 },
+              panel(
+                { flexDirection: "column", gap: 2 },
+                panel({ fontSize: 18, fontWeight: 650, color: "#f2f2f5" }, label),
+                panel({ fontSize: 14, color: "#a5a7b4" }, note),
+              ),
+              panel({ fontSize: 26, fontWeight: 750, color: mint }, value),
+            ),
+          ),
+        ),
+      ),
+      panel(
+        { alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #43444e", paddingTop: 18 },
+        panel({ color: "#c6c6cf", fontSize: 18 }, "Harbor 0.16.x  /  codex/gpt-5.5 (xhigh)  /  Development evidence"),
+        panel({ fontSize: 19, fontWeight: 700 }, "roder.sh/benchmarks"),
       ),
     ),
     { width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT },

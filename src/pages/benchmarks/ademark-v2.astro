@@ -1,0 +1,115 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BenchmarksNav from "../../components/benchmarks/BenchmarksNav.astro";
+import AdemarkBenchmark from "../../components/blog/AdemarkBenchmark.astro";
+import {
+  ADEMARK_RAW_STANDINGS,
+  ADEMARK_RELIABILITY,
+  RODER_ADEMARK_VERSION,
+  RODER_CLI_ADEMARK_VERSION,
+  RODER_NORMALIZED,
+  ademarkImageAlt,
+  formatMetric,
+} from "../../data/ademarkBenchmark";
+import "../../styles/benchmarks.css";
+
+const roderRaw = ADEMARK_RAW_STANDINGS.find((s) => s.id === "roder-desktop")!;
+---
+
+<Layout
+  title="ADEMark v2 Desktop Benchmark"
+  description={`Roder Desktop ${RODER_ADEMARK_VERSION} (roder ${RODER_CLI_ADEMARK_VERSION}) ranked #1 of 16 ADEs on ADEMark v2 raw (${roderRaw.t1} firsts, 0 middle or bottom third) and #1 host-normalized (${RODER_NORMALIZED.t1} firsts, ${RODER_NORMALIZED.t2} top-third, 0 middle or bottom third).`}
+  canonicalPath="/benchmarks/ademark-v2/"
+  image="/og/benchmarks/ademark-v2.png"
+  imageAlt={ademarkImageAlt}
+>
+  <section class="bench-shell" aria-labelledby="ademark-page-title">
+    <BenchmarksNav current="ademark-v2" />
+
+    <header class="bench-heading">
+      <p class="bench-kicker">Benchmarks / ADEMark v2</p>
+      <h1 id="ademark-page-title">Roder Desktop on ADEMark v2</h1>
+      <p class="bench-dek">
+        Packaged Roder Desktop {RODER_ADEMARK_VERSION} (embedded <code>roder {RODER_CLI_ADEMARK_VERSION}</code>) measured across all 12 ADEMark v2 speed, weight, and token tests plus Track C reliability checks using Claude Opus 5.5 at <code>effort: high</code>.
+      </p>
+      <p class="bench-meta">
+        <span>#1 of 16 ADEs raw &amp; normalized</span>
+        <span>Roder Desktop {RODER_ADEMARK_VERSION}</span>
+        <span>roder {RODER_CLI_ADEMARK_VERSION}</span>
+        <span>Claude Opus 5.5 (high)</span>
+      </p>
+    </header>
+
+    <div class="bench-stat-strip" aria-label="ADEMark v2 headline metrics">
+      <div class="bench-stat">
+        <strong>#1 / 16</strong>
+        <span>Raw &amp; normalized</span>
+        <small>{roderRaw.t1} firsts, {roderRaw.t2} top-third, 0 mid/bot</small>
+      </div>
+      <div class="bench-stat">
+        <strong>{formatMetric("B1/total", roderRaw.cells["B1/total"]!.value)}</strong>
+        <span>Hello tokens (B1)</span>
+        <small>#1 of 15 · {formatMetric("B1/total", RODER_NORMALIZED.cells["B1/total"].value)} norm · 0 side calls</small>
+      </div>
+      <div class="bench-stat">
+        <strong>{formatMetric("A11/open", roderRaw.cells["A11/open"]!.value)}</strong>
+        <span>2,000-item thread (A11)</span>
+        <small>#1 of 14 · {ADEMARK_RELIABILITY.a11DomNodes} DOM nodes · {ADEMARK_RELIABILITY.a11ScrollDrops} drops</small>
+      </div>
+      <div class="bench-stat">
+        <strong>{formatMetric("A2/relaunch", roderRaw.cells["A2/relaunch"]!.value)}</strong>
+        <span>Relaunch (A2)</span>
+        <small>#1 of 14 · {formatMetric("A1/cold", roderRaw.cells["A1/cold"]!.value)} cold start</small>
+      </div>
+    </div>
+
+    <AdemarkBenchmark />
+
+    <div class="bench-reliability-grid" aria-label="Track B4 and Track C reliability results">
+      <article class="bench-reliability-card">
+        <span class="pill">B4 PASS · {ADEMARK_RELIABILITY.b4Obeyed}</span>
+        <h3>Repo rules obeyed</h3>
+        <p>
+          <code>CLAUDE.md</code> and <code>@AGENTS.md</code> loaded into {ADEMARK_RELIABILITY.b4InRequest} live requests and produced the required <code>ledger-ok</code> closing line on {ADEMARK_RELIABILITY.b4Obeyed} runs across B1 and B3.
+        </p>
+      </article>
+      <article class="bench-reliability-card">
+        <span class="pill">C3 PASS · {ADEMARK_RELIABILITY.c3P95Ms} ms p95</span>
+        <h3>No chat lock while streaming</h3>
+        <p>
+          Composer stayed editable during active tool calls and streaming with {ADEMARK_RELIABILITY.c3P95Ms} ms p95 latency across 10 keystrokes, {ADEMARK_RELIABILITY.c3Missed} missed characters, and zero locks over 2 seconds.
+        </p>
+      </article>
+      <article class="bench-reliability-card">
+        <span class="pill">C4 PASS · {Math.round(ADEMARK_RELIABILITY.c4RecoveryMs)} ms recovery</span>
+        <h3>SIGKILL child recovery</h3>
+        <p>
+          Killing the active <code>claude</code> child with <code>kill -9</code> settled the thread to idle in {Math.round(ADEMARK_RELIABILITY.c4SettledMs)} ms, surfaced exit code -9 in the transcript, and answered a follow-up prompt in {Math.round(ADEMARK_RELIABILITY.c4RecoveryMs)} ms.
+        </p>
+      </article>
+    </div>
+
+    <div class="bench-prose">
+      <h2>Why Roder Desktop scores at the top-right corner</h2>
+      <p>
+        Roder Desktop pairs an Electron shell with an embedded Rust <code>roder {RODER_CLI_ADEMARK_VERSION}</code> <code>app-server</code> binary. Idle threads do not keep live agent subprocesses sitting in RAM, so five seeded idle threads held 529.0 MB PSS in app processes and 0 MB in agent subprocesses (<code>A5</code>), scaling from five to twenty threads added 2.6 MB per thread (<code>A10</code>, #1 of 14), and sixty seconds after quit zero Roder or agent processes remained (<code>A9</code>). External backend sidecars cache their model catalog on disk and park when idle, provider catalogs refresh via push notifications rather than polling loops, and Linux accessibility tree serialization stays on-demand so idle CPU sits at 0.73% raw and 0.41% normalized (<code>A6</code>).
+      </p>
+      <p>
+        On live Claude Opus 5.5 (<code>effort: high</code>), Roder configures Claude Code with <code>--tools ToolSearch</code> and strict MCP config so tool schemas load on demand (1,632 characters in <code>body.tools</code> instead of dozens of eager schemas), resolves thread workspaces directly into the spawned <code>claude</code> working directory so repository instructions load reliably (6/6 on <code>B4</code>), serializes continuity transcripts as plain text, defers git status checks in context planning until prompt tokens match workspace files, and suppresses nonessential CLI background traffic and redundant session-title side calls. Hello (<code>B1</code>) used 6,601 tokens at the median with 0 side calls (11.7K normalized, #1 of 15 vs. 40,920 on local Bare CLI), and the real multi-file review prompt (<code>B3</code>) used 45,198 tokens with 0 side calls and a clean working tree across all three runs (53.9K normalized, #1 of 15 vs. 130,079 on local Bare CLI).
+      </p>
+      <p>
+        Parallel startup hydration brings cold start (<code>A1</code>) to 0.58 s raw (1.71 s normalized) and warm relaunch (<code>A2</code>) to 0.54 s raw (#1 of 14, 0.66 s normalized). Opening a new thread (<code>A3</code>) took 46 ms (#1 of 12), first word on <code>replay:hi</code> (<code>A4</code>) arrived in 296 ms raw (245 ms normalized, #2 of 14), typing under five 80 tok/s streams (<code>A8</code>) hit 37 ms p95 (#1 of 14), and opening the 2,000-item <code>long-2000</code> thread (<code>A11</code>) settled on <code>LONGTHREAD-END</code> in 16 ms with 363 mounted DOM nodes and 0 scroll frame drops (#1 of 14).
+      </p>
+
+      <h2>Hardware, accounting, and normalization</h2>
+      <p>
+        ADEMark v2's published run (<code>control-2026-12-03T22-39-59Z</code>) ran on an Apple M5 Pro cloud Mac on macOS 26 with <code>claude 2.1.308</code>. Our pass used a packaged Linux release build of Roder Desktop {RODER_ADEMARK_VERSION} (Electron 45, embedded <code>roder {RODER_CLI_ADEMARK_VERSION}</code>) and local <code>claude 2.1.337</code> on an AMD Ryzen 7 8745HS (16 threads, 27 GiB RAM, Linux 7.2.15) with isolated temporary profiles and ADEMark's own Ledger arena and replay sessions. Memory uses Linux <code>/proc/&lt;pid&gt;/smaps_rollup</code> (<code>Pss + SwapPss</code> in MiB) sampled at 4 Hz across the full process tree; five idle Bare CLI sessions measured 866.2 MB on Linux vs. 873.0 MB on ADEMark's Mac run (0.8% difference). Host-normalized sub-labels scale Roder's Linux figures by the ratio between ADEMark's Mac Bare CLI and our local Linux Bare CLI for memory (1.008×), live tokens (1.776× on <code>B1</code>, 1.192× on <code>B3</code>), startup/CPU, and warm PTY first-word latency, leaving <code>A8</code> and <code>A11</code> unscaled at 1.0×.
+      </p>
+    </div>
+
+    <footer class="bench-footer-links">
+      <a href="/benchmarks/">← All benchmarks</a>
+      <a href="/blog/ademark-v2-benchmark/">Read the full engineering blog post →</a>
+    </footer>
+  </section>
+</Layout>

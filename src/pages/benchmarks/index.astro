@@ -1,0 +1,132 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BenchmarksNav from "../../components/benchmarks/BenchmarksNav.astro";
+import {
+  ADEMARK_RAW_STANDINGS,
+  RODER_ADEMARK_VERSION,
+  RODER_CLI_ADEMARK_VERSION,
+  RODER_NORMALIZED,
+  formatMetric,
+} from "../../data/ademarkBenchmark";
+import { TERMINAL_BENCH_HEADLINE, TERMINAL_BENCH_SOURCE } from "../../data/terminalBench";
+import { applyPatchBenchmark, ms, warmSpeedup } from "../../data/applyPatchBenchmark";
+import "../../styles/benchmarks.css";
+
+const roderRaw = ADEMARK_RAW_STANDINGS.find((s) => s.id === "roder-desktop")!;
+const lf100k = applyPatchBenchmark.workloads[1];
+---
+
+<Layout
+  title="Roder Benchmarks"
+  description="Current benchmark results for Roder Desktop (ADEMark v2), Roder CLI (Terminal-Bench 2.1), and Roder's Rust filesystem apply_patch executor."
+  canonicalPath="/benchmarks/"
+  image="/og/benchmarks.png"
+>
+  <section class="bench-shell" aria-labelledby="benchmarks-title">
+    <BenchmarksNav current="overview" />
+
+    <header class="bench-heading">
+      <p class="bench-kicker">Roder / Benchmarks</p>
+      <h1 id="benchmarks-title">Benchmarks</h1>
+      <p class="bench-dek">
+        Current measurements across three layers of Roder: desktop responsiveness, memory, and token efficiency on ADEMark v2; autonomous coding capability on Terminal-Bench 2.1; and real-file disk execution on <code>apply_patch</code>.
+      </p>
+    </header>
+
+    <div class="bench-cards">
+      <a class="bench-suite-card featured" href="/benchmarks/ademark-v2/">
+        <div>
+          <p class="bench-suite-eyebrow">Desktop ADE · ADEMark v2 · {RODER_ADEMARK_VERSION} (roder {RODER_CLI_ADEMARK_VERSION})</p>
+          <h2>Roder Desktop vs. 15 ADEs on ADEMark v2</h2>
+          <p>
+            Scored by ADEMark's medal rule on Claude Opus 5.5 (<code>effort: high</code>) across 12 Speed, Weight, and Token tests. Roder Desktop places #1 overall raw ({roderRaw.t1} firsts, {roderRaw.t2} top-third, 0 middle or bottom third) and #1 after Bare-CLI host normalization ({RODER_NORMALIZED.t1} firsts, {RODER_NORMALIZED.t2} top-third, 0 middle or bottom third), with 6/6 repo-rule compliance and passing C3/C4 reliability checks.
+          </p>
+          <span class="bench-suite-cta">Explore ADEMark v2 benchmark <span aria-hidden="true">→</span></span>
+        </div>
+        <div class="bench-suite-metrics">
+          <div class="bench-mini">
+            <strong>#1 / 16</strong>
+            <span>Raw &amp; normalized rank</span>
+          </div>
+          <div class="bench-mini mint">
+            <strong>{formatMetric("B1/total", roderRaw.cells["B1/total"]!.value)}</strong>
+            <span>Hello tokens (#1 of 15)</span>
+          </div>
+          <div class="bench-mini">
+            <strong>{formatMetric("A11/open", roderRaw.cells["A11/open"]!.value)}</strong>
+            <span>2,000-item thread open</span>
+          </div>
+          <div class="bench-mini mint">
+            <strong>{formatMetric("A5/total", roderRaw.cells["A5/total"]!.value)}</strong>
+            <span>At rest (0 MB agents)</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="bench-suite-card" href="/benchmarks/terminal-bench/">
+        <div>
+          <p class="bench-suite-eyebrow">Agent capability · Harbor · {TERMINAL_BENCH_SOURCE.suiteName}</p>
+          <h2>Roder CLI on Terminal-Bench 2.1</h2>
+          <p>
+            Latest Harbor evaluations of Roder's native coding loop on <code>{TERMINAL_BENCH_SOURCE.model}</code> (<code>{TERMINAL_BENCH_SOURCE.reasoning}</code>), reporting both the {TERMINAL_BENCH_HEADLINE.projection.percent}% ({TERMINAL_BENCH_HEADLINE.projection.passes}/{TERMINAL_BENCH_HEADLINE.projection.trials}) codex-parity pass-once projection and the latest single-pass 89-task full-suite runs alongside the published Terminal-Bench 2.1 leaderboard.
+          </p>
+          <span class="bench-suite-cta">Explore Terminal-Bench 2.1 results <span aria-hidden="true">→</span></span>
+        </div>
+        <div class="bench-suite-metrics">
+          <div class="bench-mini">
+            <strong>{TERMINAL_BENCH_HEADLINE.projection.percent}%</strong>
+            <span>Pass-once projection ({TERMINAL_BENCH_HEADLINE.projection.passes}/89)</span>
+          </div>
+          <div class="bench-mini">
+            <strong>{TERMINAL_BENCH_HEADLINE.latestSinglePassFull.percent}%</strong>
+            <span>Single-pass full ({TERMINAL_BENCH_HEADLINE.latestSinglePassFull.passes}/89)</span>
+          </div>
+          <div class="bench-mini">
+            <strong>{TERMINAL_BENCH_HEADLINE.latestZeroExceptionFull.percent}%</strong>
+            <span>Clean local full (0 errors)</span>
+          </div>
+          <div class="bench-mini">
+            <strong>{TERMINAL_BENCH_HEADLINE.leaderboardTop.scorePercent}%</strong>
+            <span>Leaderboard #1 (Codex CLI)</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="bench-suite-card" href="/benchmarks/apply-patch/">
+        <div>
+          <p class="bench-suite-eyebrow">Filesystem tools · Rust 1.99.1 · NVMe Btrfs</p>
+          <h2>apply_patch executor vs. Codex CLI</h2>
+          <p>
+            Subprocess-timed disk workloads comparing Roder's Rust <code>apply_patch</code> executor against the first-party Codex CLI binary across five real-file workloads, warm and after cache eviction, verified byte-for-byte across 1,080 runs.
+          </p>
+          <span class="bench-suite-cta">Explore apply_patch benchmark <span aria-hidden="true">→</span></span>
+        </div>
+        <div class="bench-suite-metrics">
+          <div class="bench-mini">
+            <strong>{warmSpeedup}×</strong>
+            <span>Peak warm speedup</span>
+          </div>
+          <div class="bench-mini">
+            <strong>5 / 5</strong>
+            <span>Workloads won (median &amp; p90)</span>
+          </div>
+          <div class="bench-mini">
+            <strong>{ms(lf100k.warm.roder[0])} ms</strong>
+            <span>100k-line LF patch</span>
+          </div>
+          <div class="bench-mini">
+            <strong>3,744</strong>
+            <span>Parity cases matched</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="bench-prose">
+      <h2>Reproducibility and methodology</h2>
+      <p>
+        Every suite above runs against public benchmarks or pinned reference binaries: <a href="https://ademark.dev" rel="noopener noreferrer">ADEMark v2</a> (<a href="https://github.com/zqkra/ademark" rel="noopener noreferrer">zqkra/ademark</a>), <a href={TERMINAL_BENCH_SOURCE.leaderboardUrl} rel="noopener noreferrer">Terminal-Bench 2.1</a> via Harbor (adapter checked into <code>evals/harbor/</code> in <a href="https://github.com/RoderAI/roder" rel="noopener noreferrer">RoderAI/roder</a>), and the first-party Codex CLI <code>apply_patch</code> binary. Each subpage records exact hardware, software versions, raw numbers, and normalization or qualification caveats.
+      </p>
+    </div>
+  </section>
+</Layout>

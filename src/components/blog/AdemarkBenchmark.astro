@@ -75,7 +75,7 @@ const rNormY = yPos(RODER_NORMALIZED.avgWeightTokensRank);
         class="scatter-svg"
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label="Scatter plot of 14 full-suite ADEs by average speed rank versus average weight and token rank. Roder Desktop sits in the top-right fast and light quadrant at #1 raw (1.83 speed, 2.5 weight and tokens) and #1 host-normalized (2.33 speed, 1.83 weight and tokens)."
+        aria-label="Scatter plot of 14 full-suite ADEs by average speed rank versus average weight and token rank. Roder Desktop sits in the top-right fast and light quadrant at #1 raw (1.67 speed, 2.17 weight and tokens) and #1 host-normalized (1.67 speed, 1.83 weight and tokens)."
       >
         <rect x={padL} y={padT} width={plotW} height={plotH} rx="8" fill="#131418" stroke="#2f3138" stroke-width="1" />
         <rect
@@ -117,7 +117,7 @@ const rNormY = yPos(RODER_NORMALIZED.avgWeightTokensRank);
           );
         })}
 
-        <text x={padL + plotW - 12} y={padT + 20} text-anchor="end" class="svg-quad fast">FAST &amp; LIGHT</text>
+        <text x={midX + 12} y={padT + 20} text-anchor="start" class="svg-quad fast">FAST &amp; LIGHT</text>
         <text x={padL + 12} y={padT + 20} text-anchor="start" class="svg-quad">SLOWER, LIGHT</text>
         <text x={padL + plotW - 12} y={padT + plotH - 12} text-anchor="end" class="svg-quad">FAST, HEAVY</text>
         <text x={padL + 12} y={padT + plotH - 12} text-anchor="start" class="svg-quad">SLOWER &amp; HEAVY</text>
@@ -176,7 +176,7 @@ const rNormY = yPos(RODER_NORMALIZED.avgWeightTokensRank);
     </div>
 
     <figcaption>
-      Claude Opus 5.5 (effort high) · ADEMark v2 Ledger arena and replay sessions · Roder Desktop v0.1.36 (roder 0.4.38) on Linux vs. ADEMark v2 M5 Pro pass
+      Claude Opus 5.5 (effort high) · ADEMark v2 Ledger arena and replay sessions · Roder Desktop v0.1.37 (roder 0.4.39) on Linux vs. ADEMark v2 M5 Pro pass
     </figcaption>
   </figure>
 
@@ -220,7 +220,7 @@ const rNormY = yPos(RODER_NORMALIZED.avgWeightTokensRank);
                 <th scope="row" class="app-col">
                   <span class="app-name">
                     {row.name}
-                    {isRoder && <span class="roder-tag">v0.1.36</span>}
+                    {isRoder && <span class="roder-tag">v0.1.37</span>}
                   </span>
                   <span class="app-stack">{row.stack}</span>
                 </th>

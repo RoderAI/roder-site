@@ -31,7 +31,7 @@ We used release builds compiled with Rust 1.99.1, on an AMD Ryzen 7 8745HS runni
 
 Each subprocess got the patch on stdin. We timed from process launch through the result summary, including the reads, writes, change capture, and any preflight checks. We set up the fixtures before starting the clock and verified the output afterward. The executors used their usual buffered writes; we didn't wait for the writes to become durable.
 
-For each workload, we rotated between Codex, the tuned Roder executor, and a saved Roder build from before the path changes. Each variant got 48 warm trials and 24 trials with best-effort input eviction. We checked the output paths and file bytes on all 1,080 runs. For the evicted trials, we called `fsync` and `POSIX_FADV_DONTNEED` on the inputs before the clock started. We left executable, metadata, and device caches alone.
+For each workload, we rotated between Codex and the Roder executor. Each variant got 48 warm trials and 24 trials with best-effort input eviction. We checked the output paths and file bytes on all runs. For the evicted trials, we called `fsync` and `POSIX_FADV_DONTNEED` on the inputs before the clock started. We left executable, metadata, and device caches alone.
 
 ## Running the full tool
 
