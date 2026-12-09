@@ -11,6 +11,21 @@
 .home-intro-note > span { color: var(--product-muted); }
 .home-intro-note > strong { font-weight: 500; margin-bottom: 0.8rem; }
 .home-intro-note > a { color: var(--product-ink); padding-block: 0.2rem; }
+.home-proof-band { padding-bottom: 3rem; }
+.home-proof-topline { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--product-rule); margin-bottom: 1.35rem; }
+.home-proof-topline h2 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); margin-bottom: 0; }
+.home-proof-topline > a { flex-shrink: 0; padding-bottom: 0.2rem; }
+.home-proof-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.home-proof-card { display: flex; flex-direction: column; gap: 0.55rem; padding: 1.35rem; border: 1px solid var(--product-rule); border-radius: 12px; background: #fff; }
+.home-proof-card.featured { background: #18191d; border-color: #333439; color: #f6f7f3; }
+.home-proof-card .product-index { color: var(--product-muted); font-size: 0.72rem; }
+.home-proof-card.featured .product-index { color: #ff9b6c; }
+.home-proof-card strong { font-family: var(--mono); font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: -0.04em; line-height: 1.1; color: var(--product-ink); }
+.home-proof-card.featured strong { color: #ff925f; }
+.home-proof-card p { margin: 0; color: var(--product-muted); font-size: 0.88rem; line-height: 1.55; flex: 1; }
+.home-proof-card.featured p { color: #c7c9d1; }
+.home-proof-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.15rem; margin-top: 0.35rem; }
+.home-proof-card.featured .product-text-link { color: #ff9b6c; }
 .home-desktop-topline { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--product-rule); margin-bottom: 1.5rem; }
 .home-desktop-topline h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); margin-bottom: 0; }
 .home-desktop-topline > a { flex-shrink: 0; padding-bottom: 0.2rem; }
@@ -59,6 +74,9 @@
   .home-differences { gap: 2rem 3rem; }
 }
 @media (max-width: 760px) {
+  .home-proof-topline { display: block; }
+  .home-proof-topline > a { margin-top: 0.75rem; }
+  .home-proof-grid { grid-template-columns: 1fr; }
   .home-desktop-topline { display: block; }
   .home-desktop-topline > a { margin-top: 1rem; }
   .home-app-frame { padding: 0.5rem 0.5rem 0; border-radius: 8px; }

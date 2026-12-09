@@ -3,6 +3,7 @@ import {
   TERMINAL_BENCH_BARS,
   TERMINAL_BENCH_ENVIRONMENTS,
   TERMINAL_BENCH_HEADLINE,
+  TERMINAL_BENCH_PROOFS,
   TERMINAL_BENCH_SOURCE,
   TERMINAL_BENCH_TASKS,
 } from "../../data/terminalBench";
@@ -85,19 +86,55 @@ import {
     </div>
   </details>
 
+  <details class="benchmark-details" open>
+    <summary>Verification proofs &amp; reproducibility artifacts (63 / 63 SHA-256 receipts)</summary>
+    <p class="tbench-caveat">
+      Every one of the 63 graded Harbor trials is backed by machine-verifiable receipts ({TERMINAL_BENCH_PROOFS.artifactDigestCount} SHA-256 digests across <code>result.json</code>, <code>verifier/reward.txt</code>, <code>verifier/test-stdout.txt</code>, <code>agent/roder-run-summary.json</code>, and ATIF-v1.8 <code>agent/trajectory.json</code>) plus the checked-in Harbor adapter and reproducible job configs in <code>RoderAI/roder</code>.
+    </p>
+    <div class="tbench-proof-links">
+      <a class="tbench-proof-chip primary" href={TERMINAL_BENCH_PROOFS.manifestUrl}>
+        <strong>63-trial JSON proof manifest</strong>
+        <span>All trial IDs, timings, pytest summaries &amp; SHA-256 hashes</span>
+      </a>
+      <a class="tbench-proof-chip" href={TERMINAL_BENCH_PROOFS.sha256SumsUrl}>
+        <strong>SHA-256 checksums (.txt)</strong>
+        <span>{TERMINAL_BENCH_PROOFS.artifactDigestCount} Harbor artifact digests</span>
+      </a>
+      <a class="tbench-proof-chip" href={TERMINAL_BENCH_PROOFS.adapterGithubUrl} rel="noopener noreferrer">
+        <strong>Harbor agent adapter</strong>
+        <span>evals/harbor/roder_harbor_agent.py ↗</span>
+      </a>
+      <a class="tbench-proof-chip" href={TERMINAL_BENCH_PROOFS.blaxelConfigGithubUrl} rel="noopener noreferrer">
+        <strong>Blaxel Harbor config</strong>
+        <span>tbench-41-cpu-blaxel-auto-xhigh.json ↗</span>
+      </a>
+      <a class="tbench-proof-chip" href={TERMINAL_BENCH_PROOFS.dockerConfigGithubUrl} rel="noopener noreferrer">
+        <strong>Docker Harbor config</strong>
+        <span>tbench-41-cpu-docker-auto-xhigh.json ↗</span>
+      </a>
+      <a class="tbench-proof-chip" href={TERMINAL_BENCH_PROOFS.submissionDocGithubUrl} rel="noopener noreferrer">
+        <strong>Submission &amp; reproduction guide</strong>
+        <span>TERMINAL_BENCH_41_SUBMISSION.md ↗</span>
+      </a>
+    </div>
+    <pre class="tbench-repro-cmd"><code>{TERMINAL_BENCH_PROOFS.reproduceCommands.join("\n")}</code></pre>
+  </details>
+
   <details class="benchmark-details">
-    <summary>All 63 Terminal-Bench 4.1 task results ({TERMINAL_BENCH_HEADLINE.passes} passed, {TERMINAL_BENCH_HEADLINE.trials - TERMINAL_BENCH_HEADLINE.passes} failed)</summary>
+    <summary>All 63 Terminal-Bench 4.1 task results &amp; SHA-256 proofs ({TERMINAL_BENCH_HEADLINE.passes} passed, {TERMINAL_BENCH_HEADLINE.trials - TERMINAL_BENCH_HEADLINE.passes} failed)</summary>
     <div class="tbench-table-scroll">
       <table class="tbench-table">
         <thead>
           <tr>
             <th scope="col">#</th>
-            <th scope="col">Task</th>
+            <th scope="col">Task &amp; Trial ID</th>
             <th scope="col">Reward</th>
+            <th scope="col">Verifier checks</th>
             <th scope="col">Environment</th>
             <th scope="col">Agent time</th>
             <th scope="col">Verifier</th>
             <th scope="col">Event log</th>
+            <th scope="col">result.json SHA-256</th>
             <th scope="col">Notes</th>
           </tr>
         </thead>
@@ -107,16 +144,21 @@ import {
               <td class="mono-col">{idx + 1}</td>
               <th scope="row">
                 <span class="task-slug">{task.slug}</span>
+                <span class="trial-id">{task.trialId}</span>
               </th>
               <td class="mono-col">
                 <span class:list={["status-pill", task.passed ? "pass" : "fail"]}>
                   {task.passed ? "1.0" : "0.0"}
                 </span>
               </td>
+              <td class="mono-col">{task.verifierChecks}</td>
               <td class="mono-col">{task.environment}</td>
               <td class="mono-col">{task.agentTime}</td>
               <td class="mono-col">{task.verifierTime}</td>
               <td class="mono-col">{task.eventLogMb.toFixed(2)} MB</td>
+              <td class="mono-col">
+                <code class="sha-chip" title={task.resultSha256}>{task.resultSha256.slice(0, 10)}</code>
+              </td>
               <td class="task-note">{task.note}</td>
             </tr>
           ))}
@@ -255,7 +297,66 @@ import {
   .tbench-table tbody th { font-weight: 400; }
   .run-title { display: block; font-weight: 700; color: var(--fg); }
   .run-summary { display: block; color: var(--fg-muted); font-size: .82rem; line-height: 1.48; }
-  .task-slug { font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--fg); }
+  .task-slug { display: block; font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--fg); }
+  .trial-id { display: block; font-family: var(--mono); font-size: .69rem; color: var(--fg-muted); margin-top: .12rem; }
+  .sha-chip {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: .72rem;
+    padding: .12rem .38rem;
+    border-radius: 5px;
+    background: #f3f5f2;
+    border: 1px solid #d6dcd5;
+    color: var(--graphite);
+  }
+  .tbench-proof-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: .65rem;
+    margin: .75rem 0;
+  }
+  .tbench-proof-chip {
+    display: flex;
+    flex-direction: column;
+    gap: .18rem;
+    padding: .7rem .85rem;
+    border-radius: .72rem;
+    border: 1px solid var(--border);
+    background: #fbfcfa;
+    text-decoration: none;
+    color: var(--fg);
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+  .tbench-proof-chip:hover {
+    border-color: var(--accent);
+    background: #fff;
+  }
+  .tbench-proof-chip.primary {
+    border-color: #ffb894;
+    background: #fff7f2;
+  }
+  .tbench-proof-chip strong {
+    font-size: .84rem;
+    font-weight: 700;
+    color: var(--fg);
+  }
+  .tbench-proof-chip span {
+    font-size: .74rem;
+    font-family: var(--mono);
+    color: var(--fg-muted);
+    word-break: break-word;
+  }
+  .tbench-repro-cmd {
+    margin: .7rem 0 0;
+    padding: .75rem .9rem;
+    border-radius: .65rem;
+    background: #18191d;
+    color: #f5f5f7;
+    font-family: var(--mono);
+    font-size: .76rem;
+    line-height: 1.55;
+    overflow-x: auto;
+  }
   .task-note { color: var(--fg-muted); font-size: .8rem; }
   .mono-col { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .mono-col strong { display: block; color: var(--graphite); }

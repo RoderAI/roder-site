@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import HarnessStack from "../components/HarnessStack.astro";
+import { TERMINAL_BENCH_HEADLINE, TERMINAL_BENCH_PROOFS } from "../data/terminalBench";
+import { applyPatchBenchmark, warmSpeedup } from "../data/applyPatchBenchmark";
 import "../styles/product.css";
 import "../styles/home-product.css";
 
@@ -94,6 +96,49 @@ const choices = [
         <a href="/desktop/">Desktop</a>
         <a href="/cli/">Terminal</a>
         <a href="/harness/#build">Your product</a>
+      </div>
+    </section>
+
+    <section class="product-container home-proof-band" aria-labelledby="home-proof-heading">
+      <div class="home-proof-topline">
+        <div>
+          <p class="product-kicker">Measured in public</p>
+          <h2 id="home-proof-heading">Benchmarks with verifiable proofs.</h2>
+        </div>
+        <a class="product-text-link" href="/benchmarks/">All benchmarks &amp; proofs <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="home-proof-grid">
+        <article class="home-proof-card featured">
+          <span class="product-index">Terminal-Bench 4.1 · Agent capability</span>
+          <strong>#{TERMINAL_BENCH_HEADLINE.rank} overall · {TERMINAL_BENCH_HEADLINE.percent}%</strong>
+          <p>
+            {TERMINAL_BENCH_HEADLINE.passes} of {TERMINAL_BENCH_HEADLINE.trials} tasks passed (0 safety blocks) in Auto mode across Claude Fable 5.2 and GPT-6.2 Astra — backed by {TERMINAL_BENCH_PROOFS.artifactDigestCount} SHA-256 Harbor trial digests.
+          </p>
+          <div class="home-proof-links">
+            <a class="product-text-link" href="/benchmarks/terminal-bench/">Results &amp; methodology <span aria-hidden="true">→</span></a>
+            <a class="product-text-link" href={TERMINAL_BENCH_PROOFS.manifestUrl}>63-trial proof JSON <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="home-proof-card">
+          <span class="product-index">ADEMark v2 · Desktop ADE</span>
+          <strong>#1 of 16 ADEs</strong>
+          <p>
+            #1 raw and #1 host-normalized on Claude Opus 5.5 (16 ms 2,000-item thread open, 0 side calls, 6/6 repo rules obeyed).
+          </p>
+          <div class="home-proof-links">
+            <a class="product-text-link" href="/benchmarks/ademark-v2/">Explore ADEMark v2 <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="home-proof-card">
+          <span class="product-index">apply_patch · Rust executor</span>
+          <strong>{warmSpeedup}× peak speedup</strong>
+          <p>
+            Wins {applyPatchBenchmark.workloads.length}/{applyPatchBenchmark.workloads.length} real-file disk workloads against Codex CLI, verified byte-for-byte across 1,080 runs.
+          </p>
+          <div class="home-proof-links">
+            <a class="product-text-link" href="/benchmarks/apply-patch/">Explore apply_patch <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
       </div>
     </section>
 

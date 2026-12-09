@@ -3,11 +3,13 @@ import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import ApplyPatchBenchmark from "../../components/blog/ApplyPatchBenchmark.astro";
 import AdemarkBenchmark from "../../components/blog/AdemarkBenchmark.astro";
+import TerminalBenchFigure from "../../components/benchmarks/TerminalBenchFigure.astro";
 import Layout from "../../layouts/Layout.astro";
 import { blogDate, blogImage, blogPath, getBlogPosts, type BlogPost } from "../../lib/blog";
 import { absoluteUrl, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_NAME } from "../../lib/seo";
 import { benchmarkImageAlt } from "../../data/applyPatchBenchmark";
 import { ademarkImageAlt } from "../../data/ademarkBenchmark";
+import { terminalBenchImageAlt } from "../../data/terminalBench";
 import "../../styles/blog.css";
 
 export const getStaticPaths = (async () =>
@@ -25,7 +27,9 @@ const imageAlt =
     ? benchmarkImageAlt
     : benchmark === "ademark-v2"
       ? ademarkImageAlt
-      : title;
+      : benchmark === "terminal-bench"
+        ? terminalBenchImageAlt
+        : title;
 const organization = { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") };
 const structuredData = {
   "@context": "https://schema.org",
@@ -75,6 +79,7 @@ const structuredData = {
     </header>
     {benchmark === "apply-patch" && <ApplyPatchBenchmark />}
     {benchmark === "ademark-v2" && <AdemarkBenchmark />}
+    {benchmark === "terminal-bench" && <TerminalBenchFigure />}
     <div class="blog-prose">
       <Content />
     </div>
@@ -82,6 +87,8 @@ const structuredData = {
       <a href="/blog/">← All posts</a>
       {benchmark === "ademark-v2" ? (
         <a href="/benchmarks/ademark-v2/">View ADEMark v2 benchmark hub →</a>
+      ) : benchmark === "terminal-bench" ? (
+        <a href="/benchmarks/terminal-bench/">View Terminal-Bench 4.1 benchmark &amp; proofs →</a>
       ) : benchmark === "apply-patch" ? (
         <a href="/benchmarks/apply-patch/">View apply_patch benchmark hub →</a>
       ) : (

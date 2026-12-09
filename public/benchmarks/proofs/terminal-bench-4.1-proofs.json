@@ -1,0 +1,2976 @@
+{
+  "schemaVersion": 1,
+  "suite": "Terminal-Bench 4.1",
+  "dataset": "terminal-bench/terminal-bench-cpu-only@4.1.0",
+  "harborVersion": "0.28.0",
+  "roderVersion": "0.4.47",
+  "model": "auto (claude-fable-5-2 + gpt-6.2-astra)",
+  "reasoning": "xhigh",
+  "generatedAt": "2026-12-09",
+  "summary": {
+    "rank": 1,
+    "passes": 46,
+    "trials": 63,
+    "scorePercent": 73.02,
+    "safetyBlocks": 0,
+    "gradedCoveragePercent": 100
+  },
+  "reproduction": {
+    "repository": "https://github.com/RoderAI/roder",
+    "adapter": "https://github.com/RoderAI/roder/blob/master/evals/harbor/roder_harbor_agent.py",
+    "blaxelConfig": "https://github.com/RoderAI/roder/blob/master/evals/harbor/configs/tbench-41-cpu-blaxel-auto-xhigh.json",
+    "dockerConfig": "https://github.com/RoderAI/roder/blob/master/evals/harbor/configs/tbench-41-cpu-docker-auto-xhigh.json",
+    "submissionGuide": "https://github.com/RoderAI/roder/blob/master/evals/harbor/TERMINAL_BENCH_41_SUBMISSION.md",
+    "commands": [
+      "harbor run -c evals/harbor/configs/tbench-41-cpu-blaxel-auto-xhigh.json",
+      "harbor run -c evals/harbor/configs/tbench-41-cpu-docker-auto-xhigh.json"
+    ]
+  },
+  "tasks": [
+    {
+      "slug": "atrx-vep-crispr",
+      "trialId": "atrx-vep-crispr__zDbKSNm",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T09:31:38.382378Z",
+      "finishedAt": "2026-12-08T09:57:46.937824Z",
+      "agentDurationSec": 1431.4,
+      "verifierDurationSec": 52.66,
+      "agentTime": "23m 51s",
+      "verifierTime": "0m 52s",
+      "eventLogBytes": 432273,
+      "eventLogMb": 0.41,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "27078893d352ea3ea3d5270b7883d6ecbd687d4a11cf6f949c1ab96267521981",
+          "bytes": 5730,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/atrx-vep-crispr__zDbKSNm/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/atrx-vep-crispr__zDbKSNm/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/atrx-vep-crispr__zDbKSNm/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "2957297fef48fb9d4e79c9950bfe6017aa4d58480549419d3f3aefd04bbd7406",
+          "bytes": 1410,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/atrx-vep-crispr__zDbKSNm/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "batched-eval-parity",
+      "trialId": "batched-eval-parity__fnru72m",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T07:04:08.496203Z",
+      "finishedAt": "2026-12-08T07:24:37.195123Z",
+      "agentDurationSec": 1054.88,
+      "verifierDurationSec": 89.62,
+      "agentTime": "17m 34s",
+      "verifierTime": "1m 29s",
+      "eventLogBytes": 547365,
+      "eventLogMb": 0.52,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "5 passed in 34.73s",
+      "verifierChecks": "5/5 passed",
+      "verifierPassedTests": 5,
+      "verifierFailedTests": 0,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "6b4959f979d896b51fa0b7b2773ebd95650f55a536ad840b892da15a7335bfde",
+          "bytes": 5758,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/batched-eval-parity__fnru72m/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/batched-eval-parity__fnru72m/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "f7f4b12f652f5cf5069852a3ea6b71d81028e7301b4df05527a9a503d6ae06c1",
+          "bytes": 952,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/batched-eval-parity__fnru72m/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "64e30886f9caada68c87c35d3964efcfee77aa51bd41d920152c6e277a1dee83",
+          "bytes": 1078,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/batched-eval-parity__fnru72m/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "biped-contact-dynamics",
+      "trialId": "biped-contact-dynamics__KUCNVPp",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T06:37:04.624887Z",
+      "finishedAt": "2026-12-08T08:01:13.228904Z",
+      "agentDurationSec": 4852.22,
+      "verifierDurationSec": 63.01,
+      "agentTime": "1h 20m 52s",
+      "verifierTime": "1m 03s",
+      "eventLogBytes": 1071784,
+      "eventLogMb": 1.02,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "d5ddb087124a25ac9ada1f5818060ec62c92d0f36bfe0b656011066797de1e40",
+          "bytes": 5779,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/biped-contact-dynamics__KUCNVPp/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/biped-contact-dynamics__KUCNVPp/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "ac33064eba4cc67f415632ad5fba87b8de811201dfeaeb6537c34b02e16d8fc8",
+          "bytes": 12,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/biped-contact-dynamics__KUCNVPp/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "8231775aedbf5bab46dd4525e630f861ec2f47515848535a5e60333d1d4dce93",
+          "bytes": 1468,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/biped-contact-dynamics__KUCNVPp/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "bun-sourcemap-leak",
+      "trialId": "bun-sourcemap-leak__UVsghxF",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T02:31:29.684430Z",
+      "finishedAt": "2026-12-09T03:10:01.606372Z",
+      "agentDurationSec": 2269.11,
+      "verifierDurationSec": 18.66,
+      "agentTime": "37m 49s",
+      "verifierTime": "0m 18s",
+      "eventLogBytes": 675947,
+      "eventLogMb": 0.64,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 0.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Verifier tests: 33/37 passed (4 failed)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "4d0046d26dc3c2349e6a65e34e3ee6ac8f09f6cd3c0d80a1990ba8155bc5efd2",
+          "bytes": 6255,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/bun-sourcemap-leak__UVsghxF/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/bun-sourcemap-leak__UVsghxF/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e4b2f3d1100699c2067784cef87373cee3266b33fbfae6f8ec49b065d29a552c",
+          "bytes": 58,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/bun-sourcemap-leak__UVsghxF/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "da6f592f4f1e8cb0eb4289515860bdf7056de3eac2e713079b713a0126b4233e",
+          "bytes": 992,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/bun-sourcemap-leak__UVsghxF/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "d0206e634798ad76debb8f5aa454be005a5bd440846bfa0d5c46cad6e624b80d",
+          "bytes": 247304,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/bun-sourcemap-leak__UVsghxF/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "cad-model",
+      "trialId": "cad-model__wuKZcna",
+      "jobName": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T23:00:45.240778Z",
+      "finishedAt": "2026-12-08T23:06:24.158388Z",
+      "agentDurationSec": 296.44,
+      "verifierDurationSec": 14.24,
+      "agentTime": "4m 56s",
+      "verifierTime": "0m 14s",
+      "eventLogBytes": 1334921,
+      "eventLogMb": 1.27,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed (Auto mode)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "f7f997a078edb98087ebe6fab3faff4e05c6bdd42fa6d9d64e2765d2c81f27b1",
+          "bytes": 5952,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/cad-model__wuKZcna/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/cad-model__wuKZcna/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/cad-model__wuKZcna/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "a120a475f3aaa20f91ad2486f124ff77d5e69576b51ae733f5b8ccf022b1cc61",
+          "bytes": 992,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/cad-model__wuKZcna/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "8ebffaffa3620f83ebe4881a3e4d3b2951cd2398d750e504b29c63eb53f51f53",
+          "bytes": 1258202,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/cad-model__wuKZcna/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "cargo-flight-dispatch",
+      "trialId": "cargo-flight-dispatch__Luq7AhC",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T01:58:22.312127Z",
+      "finishedAt": "2026-12-09T02:24:16.691100Z",
+      "agentDurationSec": 1463.12,
+      "verifierDurationSec": 15.75,
+      "agentTime": "24m 23s",
+      "verifierTime": "0m 15s",
+      "eventLogBytes": 315907,
+      "eventLogMb": 0.3,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "8 failed, 32 passed in 2.46s",
+      "verifierChecks": "32/40 passed (8 failed)",
+      "verifierPassedTests": 32,
+      "verifierFailedTests": 8,
+      "note": "Verifier tests: 32/40 passed (8 failed)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "8d2d56221e7834149686205ab05def50dc4007af33631bf9c63d0316e98a088e",
+          "bytes": 6270,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/cargo-flight-dispatch__Luq7AhC/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/cargo-flight-dispatch__Luq7AhC/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "cbe2a89a79bca8d2d9158e9d56312c1753ffb674f2301476b5df0881ddba6ec2",
+          "bytes": 10095,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/cargo-flight-dispatch__Luq7AhC/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "de5af655761f19d9eff48d9544f03a6a104d36c1df059735e0b0930fa71e0a5a",
+          "bytes": 992,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/cargo-flight-dispatch__Luq7AhC/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "e06daf3845be56ae5a97413316632679ba8205ad30e00d6156bf5afe6b129360",
+          "bytes": 68872,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/cargo-flight-dispatch__Luq7AhC/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "coq-block-bound",
+      "trialId": "coq-block-bound__dgVqaYJ",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T07:49:35.707681Z",
+      "finishedAt": "2026-12-08T08:01:23.736586Z",
+      "agentDurationSec": 528.34,
+      "verifierDurationSec": 87.09,
+      "agentTime": "8m 48s",
+      "verifierTime": "1m 27s",
+      "eventLogBytes": 149394,
+      "eventLogMb": 0.14,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "4 passed in 9.16s",
+      "verifierChecks": "4/4 passed",
+      "verifierPassedTests": 4,
+      "verifierFailedTests": 0,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "f2161c7bd0d317a1cf376a55d35e58b2a62de5bf686d2d94ed2e53d31e56f754",
+          "bytes": 5730,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/coq-block-bound__dgVqaYJ/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/coq-block-bound__dgVqaYJ/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e74dc864d4f4b1e55ac831db100d15cc2eb238a98cd05f5b1a799efaa65ea438",
+          "bytes": 794,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/coq-block-bound__dgVqaYJ/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "89e84a1f32a180ea44769d481a2fd814e5d187892232b8611e3f0352203e6165",
+          "bytes": 1548,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/coq-block-bound__dgVqaYJ/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "ctr-optimization",
+      "trialId": "ctr-optimization__ZXFrxNH",
+      "jobName": "roder-tbench-41-docker-compose-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-08T11:27:34.976439Z",
+      "finishedAt": "2026-12-08T16:17:50.162407Z",
+      "agentDurationSec": 17354.55,
+      "verifierDurationSec": 24.7,
+      "agentTime": "4h 49m 14s",
+      "verifierTime": "0m 24s",
+      "eventLogBytes": 1141623,
+      "eventLogMb": 1.09,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "3b57a0cf4ed7582d7e4c1a8a9a7d40890e7ce9bc0846aca25bd4fd8c208fb62d",
+          "bytes": 5350,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/ctr-optimization__ZXFrxNH/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+          "bytes": 4,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/ctr-optimization__ZXFrxNH/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/ctr-optimization__ZXFrxNH/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "091bd0e204724fd0ff1a1048d07cb62f61221fd6bcfe3b61807e70dc56ed80ad",
+          "bytes": 1150,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/ctr-optimization__ZXFrxNH/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "cumulative-layout-shift",
+      "trialId": "cumulative-layout-shift__tH82Fuy",
+      "jobName": "roder-tbench-41-docker-rec-cls-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-08T17:18:29.174326Z",
+      "finishedAt": "2026-12-08T19:50:29.088635Z",
+      "agentDurationSec": 8767.79,
+      "verifierDurationSec": 297.9,
+      "agentTime": "2h 26m 07s",
+      "verifierTime": "4m 57s",
+      "eventLogBytes": 1688842,
+      "eventLogMb": 1.61,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "2/2 passed",
+      "verifierChecks": "2/2 passed",
+      "verifierPassedTests": 2,
+      "verifierFailedTests": 0,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "a9813cdcfb1638f0cb879dabcb289711e111cb30e2f2e4338f9e1b5bb5895619",
+          "bytes": 5399,
+          "path": "roder-tbench-41-docker-rec-cls-opus55-xhigh/cumulative-layout-shift__tH82Fuy/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-docker-rec-cls-opus55-xhigh/cumulative-layout-shift__tH82Fuy/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "ad6222b1c0113f91f6703e13e77c0021bf3d1cf058c37dec23f4bedfaa06bc2c",
+          "bytes": 9440,
+          "path": "roder-tbench-41-docker-rec-cls-opus55-xhigh/cumulative-layout-shift__tH82Fuy/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "62c53b70df1122a03bcb9d239c5918f6685d2000575059ec7c65eb9770d3d2c8",
+          "bytes": 1501,
+          "path": "roder-tbench-41-docker-rec-cls-opus55-xhigh/cumulative-layout-shift__tH82Fuy/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "data-anonymization",
+      "trialId": "data-anonymization__PQ9Qdsa",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T02:18:57.622884Z",
+      "finishedAt": "2026-12-09T03:14:06.055275Z",
+      "agentDurationSec": 3083.66,
+      "verifierDurationSec": 193.63,
+      "agentTime": "51m 23s",
+      "verifierTime": "3m 13s",
+      "eventLogBytes": 659140,
+      "eventLogMb": 0.63,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "2 failed, 6 passed in 183.91s (0:03:03)",
+      "verifierChecks": "6/8 passed (2 failed)",
+      "verifierPassedTests": 6,
+      "verifierFailedTests": 2,
+      "note": "Verifier tests: 6/8 passed (2 failed)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "8d5d2be4484753d8e7d024db18bb5a210f48863a3eb1b397457b42d3e72a93a7",
+          "bytes": 6251,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/data-anonymization__PQ9Qdsa/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/data-anonymization__PQ9Qdsa/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "32256ae7eb74367940575e27e638f0ca6810003148a885902790bd29bcf4bd59",
+          "bytes": 11793,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/data-anonymization__PQ9Qdsa/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "a85dd96bd1961626a4dd11faf566a595ab4a298dd259fa2feecdc838c6868ba3",
+          "bytes": 1096,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/data-anonymization__PQ9Qdsa/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "47ed422eeb1227edd4b3c2ad2be4d4c7fffb16ecf4f13b9f190077f4d085640f",
+          "bytes": 254016,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/data-anonymization__PQ9Qdsa/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "distributed-dedup",
+      "trialId": "distributed-dedup__SwJCT8A (regraded: 3e0bac6d5050ca614eb365244ec6243c__pu6Urd9)",
+      "jobName": "roder-tbench-41-blaxel-recovery-opus55-xhigh + roder-tbench-41-docker-regrade-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel + Local Docker verifier",
+      "startedAt": "2026-12-08T11:16:56.691017Z",
+      "finishedAt": "2026-12-08T16:32:03.688307Z",
+      "agentDurationSec": 7381.36,
+      "verifierDurationSec": 836.3,
+      "agentTime": "2h 03m 01s",
+      "verifierTime": "13m 56s",
+      "eventLogBytes": 938529,
+      "eventLogMb": 0.9,
+      "routedModel": "claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "13 passed in 0.02s",
+      "verifierChecks": "13/13 passed",
+      "verifierPassedTests": 13,
+      "verifierFailedTests": 0,
+      "note": "Passed (regraded on local Docker)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "d0032fc1d8dd2ccdb1ffae27f2b48211b1c6bc4f0216a17f219c36e339edc232",
+          "bytes": 5525,
+          "path": "roder-tbench-41-docker-regrade-opus55-xhigh/3e0bac6d5050ca614eb365244ec6243c__pu6Urd9/result.json"
+        },
+        "agent_result.json": {
+          "sha256": "d0dbe7d6a9baa1f749c29f56c88ba873182cdaeec05cfa0980bc941df12fc463",
+          "bytes": 8126,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/distributed-dedup__SwJCT8A/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-docker-regrade-opus55-xhigh/3e0bac6d5050ca614eb365244ec6243c__pu6Urd9/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "1510823b1870446aa08d4aadda24eacb61bb4638c71bd029ab69f0b048feecde",
+          "bytes": 13040,
+          "path": "roder-tbench-41-docker-regrade-opus55-xhigh/3e0bac6d5050ca614eb365244ec6243c__pu6Urd9/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "00aacc882dc8b6ccf41e34172918ad4e659b5b79e06159176740f424c1c53a77",
+          "bytes": 1010,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/distributed-dedup__SwJCT8A/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "embedding-drift-monitor",
+      "trialId": "embedding-drift-monitor__pdjkTk5",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T09:07:12.160249Z",
+      "finishedAt": "2026-12-08T09:22:10.128005Z",
+      "agentDurationSec": 743.44,
+      "verifierDurationSec": 66.59,
+      "agentTime": "12m 23s",
+      "verifierTime": "1m 06s",
+      "eventLogBytes": 331843,
+      "eventLogMb": 0.32,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "f29262830a959f7c55e4e4982003f9ad12967a09756b2d6cf1a6832a70ac6f2a",
+          "bytes": 5786,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/embedding-drift-monitor__pdjkTk5/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/embedding-drift-monitor__pdjkTk5/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "ac33064eba4cc67f415632ad5fba87b8de811201dfeaeb6537c34b02e16d8fc8",
+          "bytes": 12,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/embedding-drift-monitor__pdjkTk5/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "d957798f5167a4f875dcadc5c63e1b62b9008217fb742705b8b91da19404ea7a",
+          "bytes": 1301,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/embedding-drift-monitor__pdjkTk5/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "fin-saccr-rwa",
+      "trialId": "fin-saccr-rwa__ygAdFrH",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T07:34:26.663919Z",
+      "finishedAt": "2026-12-08T07:47:56.960065Z",
+      "agentDurationSec": 674.98,
+      "verifierDurationSec": 50.63,
+      "agentTime": "11m 14s",
+      "verifierTime": "0m 50s",
+      "eventLogBytes": 256161,
+      "eventLogMb": 0.24,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "63a778bf65235afd8cbc88444cdf4220b6c818ff5a2534ecc75c2df733ba39da",
+          "bytes": 5716,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/fin-saccr-rwa__ygAdFrH/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/fin-saccr-rwa__ygAdFrH/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/fin-saccr-rwa__ygAdFrH/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "4fa4ff392edcec9377a806218cd3f0f52b88bf30ce0225d1d65a07f13385a5f4",
+          "bytes": 1513,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/fin-saccr-rwa__ygAdFrH/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "foodstuff-beta-activity",
+      "trialId": "foodstuff-beta-activity__jeKKtob",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T01:58:22.279670Z",
+      "finishedAt": "2026-12-09T02:18:57.614058Z",
+      "agentDurationSec": 1156.52,
+      "verifierDurationSec": 8.4,
+      "agentTime": "19m 16s",
+      "verifierTime": "0m 08s",
+      "eventLogBytes": 245057,
+      "eventLogMb": 0.23,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 0.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Partial verifier pass (Fable 5.2)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "5177066cc894c4cc17d7ee8b316c4e5eae877e5ba91929e7d7bd1bac812b764a",
+          "bytes": 6282,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/foodstuff-beta-activity__jeKKtob/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/foodstuff-beta-activity__jeKKtob/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/foodstuff-beta-activity__jeKKtob/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "e17595902753325f1971221172828b9ae783dcc384fcbcf9551a479a3e67a9eb",
+          "bytes": 990,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/foodstuff-beta-activity__jeKKtob/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "f5db004a79fcb9b58ee01879a3f48744ae7197efc10335298b485fba5d108340",
+          "bytes": 53153,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/foodstuff-beta-activity__jeKKtob/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "formal-crypto",
+      "trialId": "formal-crypto__x85Z4z8",
+      "jobName": "roder-tbench-41-docker-failed4-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-09T01:58:25.904895Z",
+      "finishedAt": "2026-12-09T02:03:19.762257Z",
+      "agentDurationSec": 31.65,
+      "verifierDurationSec": 233.88,
+      "agentTime": "0m 31s",
+      "verifierTime": "3m 53s",
+      "eventLogBytes": 218593,
+      "eventLogMb": 0.21,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 0.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Completed on GPT-6.2 Astra via task-aware routing (0 safety blocks)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "c2cf0c6574438e6dabcb3554dc334461ceb852d428e3831897d04fe25102d90c",
+          "bytes": 5899,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/formal-crypto__x85Z4z8/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/formal-crypto__x85Z4z8/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "d97be587f0ad6a7e2f398fc2bc272f3d38a1a394d3dd3801d4a9656027a23e9b",
+          "bytes": 183,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/formal-crypto__x85Z4z8/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "50c29a152a4e92a819c68965aebb3eb7b51b4546a4679277d9cecdf7384fa31d",
+          "bytes": 1218,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/formal-crypto__x85Z4z8/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "b714799edbf6bf3902a157b2b57becaec7a8ba7d25e4ac1539f326487c0ab75a",
+          "bytes": 5930,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/formal-crypto__x85Z4z8/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "freecad-impeller",
+      "trialId": "freecad-impeller__DzcGRTs",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T01:58:22.211542Z",
+      "finishedAt": "2026-12-09T02:29:38.167946Z",
+      "agentDurationSec": 1769.65,
+      "verifierDurationSec": 29.75,
+      "agentTime": "29m 29s",
+      "verifierTime": "0m 29s",
+      "eventLogBytes": 675540,
+      "eventLogMb": 0.64,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 0.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Partial verifier pass (visual_and_spatial -> Fable 5.2)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "49421f27bc8375f30fa98a30c476f42a34ff27440eae54a0e31636d8c5a5c498",
+          "bytes": 6237,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/freecad-impeller__DzcGRTs/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4",
+          "bytes": 4,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/freecad-impeller__DzcGRTs/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "d4f7235657c79f9dd908cce65ea7f91fa21388701057f274d35bc26cccaf95c8",
+          "bytes": 12,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/freecad-impeller__DzcGRTs/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "dd84ff799419101e71b328004e2d9666715d38c85fc82f076f31bfa48cb91ada",
+          "bytes": 992,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/freecad-impeller__DzcGRTs/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "9bfd0e66a16261636d1b35a95d04b14af10ac8c5b89a9783ef922b25628277ff",
+          "bytes": 412573,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/freecad-impeller__DzcGRTs/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "freecad-platform-drawing",
+      "trialId": "freecad-platform-drawing__GfrrahC",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T07:03:05.923119Z",
+      "finishedAt": "2026-12-08T07:21:40.212123Z",
+      "agentDurationSec": 917.76,
+      "verifierDurationSec": 89.03,
+      "agentTime": "15m 17s",
+      "verifierTime": "1m 29s",
+      "eventLogBytes": 933378,
+      "eventLogMb": 0.89,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "0e1c192904b86f379aea3670954564238f6a8e0a47273324bd3aef06b5ee052a",
+          "bytes": 5793,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/freecad-platform-drawing__GfrrahC/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+          "bytes": 4,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/freecad-platform-drawing__GfrrahC/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "ac33064eba4cc67f415632ad5fba87b8de811201dfeaeb6537c34b02e16d8fc8",
+          "bytes": 12,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/freecad-platform-drawing__GfrrahC/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "3e4d9409f5244bf0bd3e127145445c8f033ec23811c258a910250b5bd3a05c5f",
+          "bytes": 1219,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/freecad-platform-drawing__GfrrahC/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "freecad-spring-clip",
+      "trialId": "freecad-spring-clip__9wx4wGX",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T09:37:58.475571Z",
+      "finishedAt": "2026-12-08T09:51:55.071797Z",
+      "agentDurationSec": 634.43,
+      "verifierDurationSec": 94.04,
+      "agentTime": "10m 34s",
+      "verifierTime": "1m 34s",
+      "eventLogBytes": 181372,
+      "eventLogMb": 0.17,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "e9f20ee4286c3a1483b31b2e2d40771ab85677c0e057ada040534ff1bee4b90a",
+          "bytes": 5758,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/freecad-spring-clip__9wx4wGX/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+          "bytes": 4,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/freecad-spring-clip__9wx4wGX/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "ac33064eba4cc67f415632ad5fba87b8de811201dfeaeb6537c34b02e16d8fc8",
+          "bytes": 12,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/freecad-spring-clip__9wx4wGX/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "06a0f0a2924d85963d583d7fe43063540b6c8827c3d021f8009bd53ada6ea79e",
+          "bytes": 1243,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/freecad-spring-clip__9wx4wGX/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "freight-dispatch-shift",
+      "trialId": "freight-dispatch-shift__jX5S4YU",
+      "jobName": "roder-tbench-41-docker-failed4-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-09T04:43:51.655721Z",
+      "finishedAt": "2026-12-09T06:07:38.217741Z",
+      "agentDurationSec": 4971.62,
+      "verifierDurationSec": 19.88,
+      "agentTime": "1h 22m 51s",
+      "verifierTime": "0m 19s",
+      "eventLogBytes": 1213863,
+      "eventLogMb": 1.16,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 0.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Partial verifier pass (Fable 5.2)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "1cd552f02123b93a81f74090518f4d2d7e4c13ef9c4bf8c0d8bec071dd0c00e1",
+          "bytes": 5989,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/freight-dispatch-shift__jX5S4YU/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4",
+          "bytes": 4,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/freight-dispatch-shift__jX5S4YU/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "1044e4bea1584dea05a38719c1e44b64b0adaa32346cd1c8ad166b57eb279d64",
+          "bytes": 61,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/freight-dispatch-shift__jX5S4YU/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "d3627e666694fdcee03867ab33974e5f9d7975ec7bf31305536d890ccc69149b",
+          "bytes": 993,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/freight-dispatch-shift__jX5S4YU/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "726c178aaedf1208165d8a32f4074bac4104bfb2b403ebbbb82f52e51279de9c",
+          "bytes": 388359,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/freight-dispatch-shift__jX5S4YU/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "glycan-ms2-elucidation",
+      "trialId": "glycan-ms2-elucidation__ibPwGoG",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T02:24:16.706332Z",
+      "finishedAt": "2026-12-09T02:29:20.497610Z",
+      "agentDurationSec": 262.78,
+      "verifierDurationSec": 12.46,
+      "agentTime": "4m 22s",
+      "verifierTime": "0m 12s",
+      "eventLogBytes": 104867,
+      "eventLogMb": 0.1,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 0.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Partial verifier pass (Fable 5.2)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "3f3537acf3e3ca7911ed700ed4734855d36e425eeca1cdac83435ae90bc7e5f6",
+          "bytes": 6271,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/glycan-ms2-elucidation__ibPwGoG/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/glycan-ms2-elucidation__ibPwGoG/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/glycan-ms2-elucidation__ibPwGoG/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "024ed23a71c90415ffb1a2983fe2b17c1c4c0d56ad539dda5790d516f8d2fcb7",
+          "bytes": 989,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/glycan-ms2-elucidation__ibPwGoG/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "eec16efa3690227cd78bffce76f6b02c7e6b86a0f93a0b52dc07c1cab9d4019c",
+          "bytes": 33575,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/glycan-ms2-elucidation__ibPwGoG/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "gsea-proteomics",
+      "trialId": "gsea-proteomics__hiY5MXY",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T06:37:04.404564Z",
+      "finishedAt": "2026-12-08T06:47:34.063073Z",
+      "agentDurationSec": 476.52,
+      "verifierDurationSec": 8.96,
+      "agentTime": "7m 56s",
+      "verifierTime": "0m 08s",
+      "eventLogBytes": 273869,
+      "eventLogMb": 0.26,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "e8925064b3a386104832b20eae6b1e27cb7925878c0f1d9c2bc0b9531122d57b",
+          "bytes": 5730,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/gsea-proteomics__hiY5MXY/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/gsea-proteomics__hiY5MXY/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/gsea-proteomics__hiY5MXY/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "d58b2220521ddfee4be58763fa7d16be00200044da724a7eff2d8ca70b4a9aa2",
+          "bytes": 1006,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/gsea-proteomics__hiY5MXY/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "heat-pump-warranty",
+      "trialId": "heat-pump-warranty__av5x8cp",
+      "jobName": "roder-tbench-41-docker-compose-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-08T10:07:35.941744Z",
+      "finishedAt": "2026-12-08T10:23:03.649437Z",
+      "agentDurationSec": 864.3,
+      "verifierDurationSec": 20.68,
+      "agentTime": "14m 24s",
+      "verifierTime": "0m 20s",
+      "eventLogBytes": 588192,
+      "eventLogMb": 0.56,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "3633349d823f236c71b66d650dffb0a286994ece84dc23aca94299db2d10b87c",
+          "bytes": 5364,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/heat-pump-warranty__av5x8cp/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+          "bytes": 4,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/heat-pump-warranty__av5x8cp/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/heat-pump-warranty__av5x8cp/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "5788a7af585d09822a2c2c7fb1e3513c0d5489f6cdcbf58ba7f3abc1a5451749",
+          "bytes": 1009,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/heat-pump-warranty__av5x8cp/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "hof-topology-interpenetration",
+      "trialId": "hof-topology-interpenetration__jgLbP7s",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T08:07:59.928392Z",
+      "finishedAt": "2026-12-08T08:21:26.262367Z",
+      "agentDurationSec": 674.78,
+      "verifierDurationSec": 50.22,
+      "agentTime": "11m 14s",
+      "verifierTime": "0m 50s",
+      "eventLogBytes": 346559,
+      "eventLogMb": 0.33,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "4b1e1140e1d88990fb78ed1e8b40e4d22bea8e5ced37ca2f6c1e003296844ffd",
+          "bytes": 5828,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/hof-topology-interpenetration__jgLbP7s/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/hof-topology-interpenetration__jgLbP7s/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/hof-topology-interpenetration__jgLbP7s/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "12344dbdb60deff5320f6015aaf6cc9e8048751d27db0afeee76630015f590c3",
+          "bytes": 1009,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/hof-topology-interpenetration__jgLbP7s/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "html-js-filter",
+      "trialId": "html-js-filter__mL6sqRg",
+      "jobName": "roder-tbench-41-blaxel-recovery-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T11:16:56.769328Z",
+      "finishedAt": "2026-12-08T11:54:45.582479Z",
+      "agentDurationSec": 1887.82,
+      "verifierDurationSec": 252.82,
+      "agentTime": "31m 27s",
+      "verifierTime": "4m 12s",
+      "eventLogBytes": 585847,
+      "eventLogMb": 0.56,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "322338d2eb64782bda652186b872f4360768862fd7fc010b30f3975c470f83c2",
+          "bytes": 5720,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/html-js-filter__mL6sqRg/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+          "bytes": 4,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/html-js-filter__mL6sqRg/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "be28e5218e55fee5587215db798236b5918a081d32d3260ddb886e31f8cd3564",
+          "bytes": 2548,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/html-js-filter__mL6sqRg/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "91f842b8fe3216cbc04590f4eac298669cfc0bb761761e80f07e815d446ce269",
+          "bytes": 1010,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/html-js-filter__mL6sqRg/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "interleaved-vigenere",
+      "trialId": "interleaved-vigenere__Y4GjDYG",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T09:33:38.343581Z",
+      "finishedAt": "2026-12-08T09:57:56.403921Z",
+      "agentDurationSec": 1310.62,
+      "verifierDurationSec": 69.8,
+      "agentTime": "21m 50s",
+      "verifierTime": "1m 09s",
+      "eventLogBytes": 575353,
+      "eventLogMb": 0.55,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "6 passed in 16.99s",
+      "verifierChecks": "6/6 passed",
+      "verifierPassedTests": 6,
+      "verifierFailedTests": 0,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "cd4e125ef840f6f71389a5358f13d89ae0fc268f3ca336b8ee2d85ac94b65269",
+          "bytes": 5765,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/interleaved-vigenere__Y4GjDYG/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/interleaved-vigenere__Y4GjDYG/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "22e7981285d8fed58f06793c0b6df3090ef86bfe6730cf9edf2ce5f3e129c145",
+          "bytes": 868,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/interleaved-vigenere__Y4GjDYG/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "36b1760e8306f2dfdcf47321026e0be43f49d35b1037c1a9aed82931789a4662",
+          "bytes": 1558,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/interleaved-vigenere__Y4GjDYG/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "intrastat-meldung",
+      "trialId": "intrastat-meldung__qptMjC7",
+      "jobName": "roder-tbench-41-docker-compose-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-08T10:23:04.842004Z",
+      "finishedAt": "2026-12-08T10:32:25.107683Z",
+      "agentDurationSec": 476.48,
+      "verifierDurationSec": 22.0,
+      "agentTime": "7m 56s",
+      "verifierTime": "0m 21s",
+      "eventLogBytes": 794755,
+      "eventLogMb": 0.76,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "72737ae1b172be808becbc53d844384f12f7d829d22a2ac61bafc0092a0b981a",
+          "bytes": 5357,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/intrastat-meldung__qptMjC7/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+          "bytes": 4,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/intrastat-meldung__qptMjC7/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/intrastat-meldung__qptMjC7/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "de315ef0d12d8a7982878761fad78308d87ed8b7b4337d78db602985c8dba92b",
+          "bytes": 1545,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/intrastat-meldung__qptMjC7/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "ks-solver-cpp",
+      "trialId": "ks-solver-cpp__T6H3Fk8",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T06:37:04.543902Z",
+      "finishedAt": "2026-12-08T07:34:26.648506Z",
+      "agentDurationSec": 3260.86,
+      "verifierDurationSec": 37.95,
+      "agentTime": "54m 20s",
+      "verifierTime": "0m 37s",
+      "eventLogBytes": 889283,
+      "eventLogMb": 0.85,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "8fc94e76735eba78d4adabfbe0dedb90e47af6a2648bc48b50a4da46d61a1176",
+          "bytes": 5716,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/ks-solver-cpp__T6H3Fk8/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/ks-solver-cpp__T6H3Fk8/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "d277e782ebcd48c0ce4b9d43480cc1dcd0f13f13770fa0d6a31c1a5e07082a35",
+          "bytes": 694,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/ks-solver-cpp__T6H3Fk8/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "b6a86d381ecf2170ed462fdf7cfa774a0bd6984d2f5b73b3e3ea0b54a88588f4",
+          "bytes": 1286,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/ks-solver-cpp__T6H3Fk8/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "kv-live-surgery",
+      "trialId": "kv-live-surgery__doKiAUe",
+      "jobName": "roder-tbench-41-docker-compose-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-08T06:37:16.964710Z",
+      "finishedAt": "2026-12-08T07:30:30.432012Z",
+      "agentDurationSec": 3095.1,
+      "verifierDurationSec": 22.8,
+      "agentTime": "51m 35s",
+      "verifierTime": "0m 22s",
+      "eventLogBytes": 1040790,
+      "eventLogMb": 0.99,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "4637c15fd8727884be31e4a800fc94dd56a8d74d89ebfc0320756d49a619adbe",
+          "bytes": 5343,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/kv-live-surgery__doKiAUe/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+          "bytes": 4,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/kv-live-surgery__doKiAUe/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "8041661bed617c4f7cdbb04c382d1d4911c6fd72272c766d2922fb48abedbace",
+          "bytes": 881,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/kv-live-surgery__doKiAUe/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "e1dc36349d59e315255b7d82cdf0fcae2cca93a728c838353bcae01bab0ee94f",
+          "bytes": 1540,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/kv-live-surgery__doKiAUe/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "lake-temp-glm",
+      "trialId": "lake-temp-glm__6wozGyL",
+      "jobName": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T23:06:24.185069Z",
+      "finishedAt": "2026-12-09T00:55:52.754100Z",
+      "agentDurationSec": 6524.88,
+      "verifierDurationSec": 11.52,
+      "agentTime": "1h 48m 44s",
+      "verifierTime": "0m 11s",
+      "eventLogBytes": 1034966,
+      "eventLogMb": 0.99,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed (Auto mode)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "78cda9eb71b1cfbc35784aca474dd5631007a9c6e3f6c4c24c16a3db1dd8d8c3",
+          "bytes": 5980,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/lake-temp-glm__6wozGyL/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/lake-temp-glm__6wozGyL/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "ac33064eba4cc67f415632ad5fba87b8de811201dfeaeb6537c34b02e16d8fc8",
+          "bytes": 12,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/lake-temp-glm__6wozGyL/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "649aaafad34e61e0fd6291283d563e92b0c9c395649d5f8d71f7dc95e149362d",
+          "bytes": 1057,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/lake-temp-glm__6wozGyL/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "d03b6c11ed10cc23138dcf53222cf507a0c709b367c3ed223e8e57dc0454957a",
+          "bytes": 395525,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/lake-temp-glm__6wozGyL/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "layout-config-recreation",
+      "trialId": "layout-config-recreation__w8YFnYY",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T07:23:50.558591Z",
+      "finishedAt": "2026-12-08T09:07:12.137824Z",
+      "agentDurationSec": 5956.23,
+      "verifierDurationSec": 106.32,
+      "agentTime": "1h 39m 16s",
+      "verifierTime": "1m 46s",
+      "eventLogBytes": 2085438,
+      "eventLogMb": 1.99,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "1415e58b06a7a3178bb994e52a863e2c56aa897013005b6cbbbb1b37e284833c",
+          "bytes": 5793,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/layout-config-recreation__w8YFnYY/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+          "bytes": 4,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/layout-config-recreation__w8YFnYY/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "ac33064eba4cc67f415632ad5fba87b8de811201dfeaeb6537c34b02e16d8fc8",
+          "bytes": 12,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/layout-config-recreation__w8YFnYY/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "bfa5f3168b01cea303c81d5573edf47b84a57d25317f2c66db898dcf48f04e30",
+          "bytes": 1540,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/layout-config-recreation__w8YFnYY/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "layout-config-recreation2",
+      "trialId": "layout-config-recreation2__hHAUeHp",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T08:24:20.313206Z",
+      "finishedAt": "2026-12-08T08:43:41.615831Z",
+      "agentDurationSec": 1018.07,
+      "verifierDurationSec": 58.87,
+      "agentTime": "16m 58s",
+      "verifierTime": "0m 58s",
+      "eventLogBytes": 623684,
+      "eventLogMb": 0.59,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "e4dfe0b0997ef08bef47b3daa5ceacb6d7a0a67702a8b4104225cc8f27479984",
+          "bytes": 5800,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/layout-config-recreation2__hHAUeHp/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "bytes": 1,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/layout-config-recreation2__hHAUeHp/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/layout-config-recreation2__hHAUeHp/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "c7291dc19bba034a6dee8e189df7145e1d4fd13f2d8bb4d59bb1314cb9117c16",
+          "bytes": 1010,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/layout-config-recreation2__hHAUeHp/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "legacy-utility-triage",
+      "trialId": "legacy-utility-triage__zKmC8Ed",
+      "jobName": "roder-tbench-41-docker-rec-legacy-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-08T16:32:22.688798Z",
+      "finishedAt": "2026-12-08T17:18:18.044975Z",
+      "agentDurationSec": 2671.74,
+      "verifierDurationSec": 20.49,
+      "agentTime": "44m 31s",
+      "verifierTime": "0m 20s",
+      "eventLogBytes": 885964,
+      "eventLogMb": 0.84,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "2848a8a0e7274bb59531db88732f81b824f8c06079fb77c1241145936934dcd6",
+          "bytes": 5394,
+          "path": "roder-tbench-41-docker-rec-legacy-opus55-xhigh/legacy-utility-triage__zKmC8Ed/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+          "bytes": 4,
+          "path": "roder-tbench-41-docker-rec-legacy-opus55-xhigh/legacy-utility-triage__zKmC8Ed/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-docker-rec-legacy-opus55-xhigh/legacy-utility-triage__zKmC8Ed/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "2ca8b55b0aa8c7b0a32844b6c308e04edcc0ebc1db97912a6d1ba5609f4e3e6d",
+          "bytes": 1464,
+          "path": "roder-tbench-41-docker-rec-legacy-opus55-xhigh/legacy-utility-triage__zKmC8Ed/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "live-database-cutover",
+      "trialId": "live-database-cutover__DXjzio7",
+      "jobName": "roder-tbench-41-docker-failed4-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-09T02:03:19.841340Z",
+      "finishedAt": "2026-12-09T04:43:51.604180Z",
+      "agentDurationSec": 9525.21,
+      "verifierDurationSec": 37.9,
+      "agentTime": "2h 38m 45s",
+      "verifierTime": "0m 37s",
+      "eventLogBytes": 1702046,
+      "eventLogMb": 1.62,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "1 failed, 17 passed in 4.26s",
+      "verifierChecks": "17/18 passed (1 failed)",
+      "verifierPassedTests": 17,
+      "verifierFailedTests": 1,
+      "note": "Verifier tests: 17/18 passed (1 failed)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "d635784af595ece5b76addab2eecabf42660e5f28ce0d2aab37905b51bd4d81f",
+          "bytes": 5982,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/live-database-cutover__DXjzio7/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/live-database-cutover__DXjzio7/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "6bb04d3fe8ef7acd71131e8cc82b2fad6539165ddf8dd8b5879f94c93b467755",
+          "bytes": 15820,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/live-database-cutover__DXjzio7/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "6e6b82a0293f152e49be2276efec4290ca798bc6bce88864e2bc2cdb38b985d4",
+          "bytes": 2406,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/live-database-cutover__DXjzio7/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "fbb07f2743a887fe26836c375ed94c7844c92c5b3eb508ef6684ddb15ef35cdb",
+          "bytes": 562014,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/live-database-cutover__DXjzio7/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "medical-claims-processing",
+      "trialId": "medical-claims-processing__ePHxKVU",
+      "jobName": "roder-tbench-41-docker-failed4-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-09T06:07:38.287703Z",
+      "finishedAt": "2026-12-09T06:39:18.017385Z",
+      "agentDurationSec": 1847.42,
+      "verifierDurationSec": 16.67,
+      "agentTime": "30m 47s",
+      "verifierTime": "0m 16s",
+      "eventLogBytes": 6715975,
+      "eventLogMb": 6.4,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 0.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Partial verifier pass (Fable 5.2, 64 MiB stdout buffer OK)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "add680ef383c4e54fa5b86b4748256f7d316f2a77ff4c88686ac9e52d661a33b",
+          "bytes": 6010,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/medical-claims-processing__ePHxKVU/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/medical-claims-processing__ePHxKVU/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "d4f7235657c79f9dd908cce65ea7f91fa21388701057f274d35bc26cccaf95c8",
+          "bytes": 12,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/medical-claims-processing__ePHxKVU/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "0f95de0bc00c07b3a0fb8f005cdda36e6f5c639017ea4695db10e5c52c7231fe",
+          "bytes": 1145,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/medical-claims-processing__ePHxKVU/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "efbaa3fa6cb387ac86fcb915fc86f3fd86641039cfe49904060f29fde8828b0d",
+          "bytes": 6347265,
+          "path": "roder-tbench-41-docker-failed4-auto-fable52-xhigh/medical-claims-processing__ePHxKVU/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "mp-checkpoint-consolidation",
+      "trialId": "mp-checkpoint-consolidation__8udjYD4",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T09:11:53.963762Z",
+      "finishedAt": "2026-12-08T09:26:15.947469Z",
+      "agentDurationSec": 699.72,
+      "verifierDurationSec": 71.04,
+      "agentTime": "11m 39s",
+      "verifierTime": "1m 11s",
+      "eventLogBytes": 436062,
+      "eventLogMb": 0.42,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "a108275149ca4a55c50e641f4c1fd16092a3c4d0ea0d58229b0911167ef30f44",
+          "bytes": 5814,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/mp-checkpoint-consolidation__8udjYD4/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/mp-checkpoint-consolidation__8udjYD4/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/mp-checkpoint-consolidation__8udjYD4/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "ffc47cabb172b1eaef7e72ef492b433cb8268939d8bd9fc13229cffc18ec620a",
+          "bytes": 1009,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/mp-checkpoint-consolidation__8udjYD4/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "music-harmony",
+      "trialId": "music-harmony__bu6y7jZ",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T02:48:27.402419Z",
+      "finishedAt": "2026-12-09T03:18:23.245916Z",
+      "agentDurationSec": 1756.94,
+      "verifierDurationSec": 12.05,
+      "agentTime": "29m 16s",
+      "verifierTime": "0m 12s",
+      "eventLogBytes": 1022469,
+      "eventLogMb": 0.98,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 0.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Partial verifier pass (Fable 5.2)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "c037d3d2fd251943d5da111f4447c19cc94a1c2588e0fa7d8d2f338185026721",
+          "bytes": 6216,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/music-harmony__bu6y7jZ/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "bytes": 1,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/music-harmony__bu6y7jZ/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "7628de50b26f5b3d08fe35e73d534076bb783720b12efa0b132b6663576b7db6",
+          "bytes": 196,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/music-harmony__bu6y7jZ/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "31eab82fbd71fc5cf4ff115d584cf12d857d0e49920b56e575a43732d8f585e4",
+          "bytes": 993,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/music-harmony__bu6y7jZ/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "245b923aec8dbe02ae4f4bceca1adb06791c4afe0df900dc1c162f01771f26c7",
+          "bytes": 718620,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/music-harmony__bu6y7jZ/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "mvcc-lsm-compaction",
+      "trialId": "mvcc-lsm-compaction__m9afTbs",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T08:31:33.293102Z",
+      "finishedAt": "2026-12-08T08:41:54.903245Z",
+      "agentDurationSec": 264.29,
+      "verifierDurationSec": 269.31,
+      "agentTime": "4m 24s",
+      "verifierTime": "4m 29s",
+      "eventLogBytes": 147808,
+      "eventLogMb": 0.14,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "15 passed in 217.34s (0:03:37)",
+      "verifierChecks": "15/15 passed",
+      "verifierPassedTests": 15,
+      "verifierFailedTests": 0,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "7ac414e7e5186d658bb42606555047c21a74c8f49c2ec2889a4dd957dce6f212",
+          "bytes": 5758,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/mvcc-lsm-compaction__m9afTbs/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/mvcc-lsm-compaction__m9afTbs/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "b630dc3a145ea04ad8d584a7165d889dc5aca7bdd4593a580d8e7923d5d1a7e8",
+          "bytes": 1989,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/mvcc-lsm-compaction__m9afTbs/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "0bd1fca415e100420a08b7552fbe0f55a0e2c1572b6d8f29c9412e991f3ef8b5",
+          "bytes": 1367,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/mvcc-lsm-compaction__m9afTbs/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "nextjs-performance",
+      "trialId": "nextjs-performance__aC395ma",
+      "jobName": "roder-tbench-41-docker-compose-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-08T08:51:55.997916Z",
+      "finishedAt": "2026-12-08T09:32:49.202110Z",
+      "agentDurationSec": 2338.98,
+      "verifierDurationSec": 71.63,
+      "agentTime": "38m 58s",
+      "verifierTime": "1m 11s",
+      "eventLogBytes": 707660,
+      "eventLogMb": 0.67,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed (graded valid after exit)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "596c509485cf9496d21ffe0ad4efb15ba42f519bc0f1f9a89f8aadc2bfb696a3",
+          "bytes": 6534,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/nextjs-performance__aC395ma/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/nextjs-performance__aC395ma/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "4523e33f82f2adbb7a66580e8c2c49c91c00add3d1ee77be2a87d0176ac48c19",
+          "bytes": 2168,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/nextjs-performance__aC395ma/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "3ef64646cc1e9ceb38acc8beb051ffdbf66614871e67d891671dc558c83d00f7",
+          "bytes": 1466,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/nextjs-performance__aC395ma/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "ontology-kg-querying",
+      "trialId": "ontology-kg-querying__KDfQtsD",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T01:58:22.255899Z",
+      "finishedAt": "2026-12-09T02:35:06.102682Z",
+      "agentDurationSec": 2108.61,
+      "verifierDurationSec": 22.5,
+      "agentTime": "35m 08s",
+      "verifierTime": "0m 22s",
+      "eventLogBytes": 634812,
+      "eventLogMb": 0.61,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 0.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Partial verifier pass (Fable 5.2)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "977f441bd5b132b938930c98afb5d7aea2adde1e6680341c9764ce7e9281bfb2",
+          "bytes": 6265,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/ontology-kg-querying__KDfQtsD/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/ontology-kg-querying__KDfQtsD/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/ontology-kg-querying__KDfQtsD/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "5dfd769586df6832d0263233320827d136da79b98fb8bca88c55b51bef7610d8",
+          "bytes": 1379,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/ontology-kg-querying__KDfQtsD/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "a26b3e24435e8911a1f5342c54788e2ad55a18d63bd9f8b00e507a6e05ee573e",
+          "bytes": 284281,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/ontology-kg-querying__KDfQtsD/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "payments-pipeline-fix",
+      "trialId": "payments-pipeline-fix__ku27MaW",
+      "jobName": "roder-tbench-41-docker-compose-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-08T10:32:25.122148Z",
+      "finishedAt": "2026-12-08T11:27:34.962759Z",
+      "agentDurationSec": 3166.75,
+      "verifierDurationSec": 85.56,
+      "agentTime": "52m 46s",
+      "verifierTime": "1m 25s",
+      "eventLogBytes": 1057349,
+      "eventLogMb": 1.01,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "3 passed in 50.62s",
+      "verifierChecks": "3/3 passed",
+      "verifierPassedTests": 3,
+      "verifierFailedTests": 0,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "1dc721c887deeaff002a1bd3d120fa16bcab4cb3c3b085006e9bb5b502e75155",
+          "bytes": 5385,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/payments-pipeline-fix__ku27MaW/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/payments-pipeline-fix__ku27MaW/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "c7c430e7183186e9975deb17542ae6af878eb405ca17434efec0b326d671fa80",
+          "bytes": 4600,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/payments-pipeline-fix__ku27MaW/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "56625ce88ae960f2e21dc078e7b42184a97cacd0ef7805aa3554abfc904925b5",
+          "bytes": 1164,
+          "path": "roder-tbench-41-docker-compose-opus55-xhigh/payments-pipeline-fix__ku27MaW/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "photonic-waveguide-routing",
+      "trialId": "photonic-waveguide-routing__g3G3S7p",
+      "jobName": "roder-tbench-41-blaxel-recovery-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T11:16:56.740582Z",
+      "finishedAt": "2026-12-08T12:15:51.010981Z",
+      "agentDurationSec": 3329.7,
+      "verifierDurationSec": 72.69,
+      "agentTime": "55m 29s",
+      "verifierTime": "1m 12s",
+      "eventLogBytes": 544430,
+      "eventLogMb": 0.52,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "660084d3c45230a82e33ebb2f1f684d5dc0045eda2896195776ca7528cc8e29f",
+          "bytes": 5804,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/photonic-waveguide-routing__g3G3S7p/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "bytes": 1,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/photonic-waveguide-routing__g3G3S7p/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "f903735d5763cefdc8917311d9fe5d79f2e92077c79395d1c51658ea26f084b3",
+          "bytes": 59,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/photonic-waveguide-routing__g3G3S7p/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "0d111df7b29179648ebe6b556530390b4b22d0626eff032f938940b46469bde4",
+          "bytes": 1434,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/photonic-waveguide-routing__g3G3S7p/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "pretrain-shard-corruption",
+      "trialId": "pretrain-shard-corruption__d28sJXi",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T08:38:20.761033Z",
+      "finishedAt": "2026-12-08T09:03:34.741237Z",
+      "agentDurationSec": 1350.82,
+      "verifierDurationSec": 72.25,
+      "agentTime": "22m 30s",
+      "verifierTime": "1m 12s",
+      "eventLogBytes": 462775,
+      "eventLogMb": 0.44,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "8970b7014e4e60ba290e20c9ee713141d3c3146f276a497e65636f28839baf8d",
+          "bytes": 5800,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/pretrain-shard-corruption__d28sJXi/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/pretrain-shard-corruption__d28sJXi/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "ac33064eba4cc67f415632ad5fba87b8de811201dfeaeb6537c34b02e16d8fc8",
+          "bytes": 12,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/pretrain-shard-corruption__d28sJXi/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "7a56ce64e2c31f8115c9376182468a24153b749f1eb11d2f963556d58384d304",
+          "bytes": 1261,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/pretrain-shard-corruption__d28sJXi/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "production-planning",
+      "trialId": "production-planning__LvA3Ew5",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T02:35:06.127870Z",
+      "finishedAt": "2026-12-09T03:24:19.938408Z",
+      "agentDurationSec": 2915.32,
+      "verifierDurationSec": 13.55,
+      "agentTime": "48m 35s",
+      "verifierTime": "0m 13s",
+      "eventLogBytes": 603393,
+      "eventLogMb": 0.58,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 0.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Partial verifier pass (Fable 5.2)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "0e6a24a692013dd389679c56258ae444137fcc5f5015df7b8681277b0c871fb6",
+          "bytes": 6258,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/production-planning__LvA3Ew5/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/production-planning__LvA3Ew5/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "d4f7235657c79f9dd908cce65ea7f91fa21388701057f274d35bc26cccaf95c8",
+          "bytes": 12,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/production-planning__LvA3Ew5/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "a61e6820dfbc3bde518a3d77dcf7462e96c701f709aaf20b80842287077192ed",
+          "bytes": 992,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/production-planning__LvA3Ew5/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "82404aebff85767cf1d0dd797dc863ede5b9e45ed8c7f7d1d31f98d158843630",
+          "bytes": 154265,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/production-planning__LvA3Ew5/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "protein-autointerp-disulfide",
+      "trialId": "protein-autointerp-disulfide__tVatkvb",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T02:29:20.504636Z",
+      "finishedAt": "2026-12-09T02:31:29.589381Z",
+      "agentDurationSec": 91.0,
+      "verifierDurationSec": 12.48,
+      "agentTime": "1m 30s",
+      "verifierTime": "0m 12s",
+      "eventLogBytes": 46776,
+      "eventLogMb": 0.04,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 0.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Partial verifier pass (scientific_and_mathematical -> Fable 5.2)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "74e20a125a3eff9ca14cf86604d4ba52feb170819611534573d5f12d72705fa6",
+          "bytes": 6309,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/protein-autointerp-disulfide__tVatkvb/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/protein-autointerp-disulfide__tVatkvb/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/protein-autointerp-disulfide__tVatkvb/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "4dbafda2fd90d60a47c5f0113e801467aa43cc51052dcaa56d725b4c98437886",
+          "bytes": 987,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/protein-autointerp-disulfide__tVatkvb/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "892eabce36696aba1c80be5360df5b3bcc44318e99784d40c67a2c7c750495d4",
+          "bytes": 12470,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/protein-autointerp-disulfide__tVatkvb/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "react-lead-form",
+      "trialId": "react-lead-form__8vTZTPT",
+      "jobName": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T22:56:59.204535Z",
+      "finishedAt": "2026-12-08T23:17:59.732581Z",
+      "agentDurationSec": 1082.73,
+      "verifierDurationSec": 100.96,
+      "agentTime": "18m 02s",
+      "verifierTime": "1m 40s",
+      "eventLogBytes": 386118,
+      "eventLogMb": 0.37,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed (167/167 checks, Auto mode)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "edaca058254bc2bf35d340fa3717d7b1c556b5a8ee62de78222fcb8539fd9c13",
+          "bytes": 5994,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/react-lead-form__8vTZTPT/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/react-lead-form__8vTZTPT/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "cd2538763627e59610b68bfd2ab0fdc77e5db053a9f6462ddc29b4b7bf103a0b",
+          "bytes": 4496,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/react-lead-form__8vTZTPT/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "1bee0b5e641f23862b0c537e805dda37b05088c5734b1c1bf9048cf74cc11cd8",
+          "bytes": 1503,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/react-lead-form__8vTZTPT/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "63f8a40ed2b0d87769952aaf2f49bd1af9e090226e8a5990a9aecbf6e743ca3d",
+          "bytes": 91045,
+          "path": "roder-tbench-41-blaxel-failed18-auto-astra62-xhigh/react-lead-form__8vTZTPT/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "retro-console-soc",
+      "trialId": "retro-console-soc__QTjR6re",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T07:50:02.258634Z",
+      "finishedAt": "2026-12-08T08:36:36.367368Z",
+      "agentDurationSec": 2601.61,
+      "verifierDurationSec": 108.35,
+      "agentTime": "43m 21s",
+      "verifierTime": "1m 48s",
+      "eventLogBytes": null,
+      "eventLogMb": 0.77,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "8 passed in 53.56s",
+      "verifierChecks": "8/8 passed",
+      "verifierPassedTests": 8,
+      "verifierFailedTests": 0,
+      "note": "Passed (graded valid after exit)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "d41f6fce252c59a6dc26601ca4aea7e8cde2bb3a475574ea45cb95d87f488b26",
+          "bytes": 6918,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/retro-console-soc__QTjR6re/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/retro-console-soc__QTjR6re/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "4af3e614c0f1d3ecd5da01847d2836554926e32afe8e18f5f783c55619ecb6c2",
+          "bytes": 1263,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/retro-console-soc__QTjR6re/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/retro-console-soc__QTjR6re/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "risk-scorer-replay",
+      "trialId": "risk-scorer-replay__stT8zwN",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T09:35:54.509232Z",
+      "finishedAt": "2026-12-08T09:50:11.783993Z",
+      "agentDurationSec": 713.4,
+      "verifierDurationSec": 59.55,
+      "agentTime": "11m 53s",
+      "verifierTime": "0m 59s",
+      "eventLogBytes": 530845,
+      "eventLogMb": 0.51,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "c76f048e0c7510a5f13ece3cb853cbf5f2e3ea0acdc3c35abb1fc6c737d17dc4",
+          "bytes": 5751,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/risk-scorer-replay__stT8zwN/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/risk-scorer-replay__stT8zwN/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "c8b6d383ecd35c312e4aebdcccd189916194ba79e8695ae85f3b9eae6afe4c95",
+          "bytes": 56,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/risk-scorer-replay__stT8zwN/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "65af9268bcba2d5a6945f7d4a5a6e6b6539420b683c98839c875293db04e45bd",
+          "bytes": 1304,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/risk-scorer-replay__stT8zwN/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "roy-polymorph-cn",
+      "trialId": "roy-polymorph-cn__fmss9Nb",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T06:59:31.796798Z",
+      "finishedAt": "2026-12-08T07:03:05.904533Z",
+      "agentDurationSec": 72.14,
+      "verifierDurationSec": 54.62,
+      "agentTime": "1m 12s",
+      "verifierTime": "0m 54s",
+      "eventLogBytes": 73420,
+      "eventLogMb": 0.07,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "2516796b7b7bb948f754993fad6c63fcf8d1f73cff4a9400be9472cb60814e8f",
+          "bytes": 5737,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/roy-polymorph-cn__fmss9Nb/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/roy-polymorph-cn__fmss9Nb/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/roy-polymorph-cn__fmss9Nb/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "dcb1a63dad66a9eb23d18364fc6bbe3ba74b665b5e7ac62652fbb23b06b03dd8",
+          "bytes": 1176,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/roy-polymorph-cn__fmss9Nb/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "rs-archive-clone",
+      "trialId": "rs-archive-clone__tU3y7VA",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T09:34:00.968940Z",
+      "finishedAt": "2026-12-08T11:04:10.445255Z",
+      "agentDurationSec": 5256.42,
+      "verifierDurationSec": 68.06,
+      "agentTime": "1h 27m 36s",
+      "verifierTime": "1m 08s",
+      "eventLogBytes": 1721947,
+      "eventLogMb": 1.64,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "7e4c11d058e47526ce77f7c103e28b280cf5976611255c225c1cd3dc01109f68",
+          "bytes": 5737,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/rs-archive-clone__tU3y7VA/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/rs-archive-clone__tU3y7VA/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "97011d015480fdbac76e8dd03d04eef408d77aac696b66181775a798a425b132",
+          "bytes": 58,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/rs-archive-clone__tU3y7VA/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "57eff39699112370bde1a85521350b3247ac01e1abc2cfe7d83dd79e9029fcd7",
+          "bytes": 1013,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/rs-archive-clone__tU3y7VA/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "satb-audio-transcription",
+      "trialId": "satb-audio-transcription__sjytSo6",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T07:31:03.652339Z",
+      "finishedAt": "2026-12-08T07:49:35.697059Z",
+      "agentDurationSec": 977.54,
+      "verifierDurationSec": 51.59,
+      "agentTime": "16m 17s",
+      "verifierTime": "0m 51s",
+      "eventLogBytes": 444998,
+      "eventLogMb": 0.42,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "3dae59d4de4f031bf19517d700da1990cc7cd2a875817d875649550334829b11",
+          "bytes": 5793,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/satb-audio-transcription__sjytSo6/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "bytes": 1,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/satb-audio-transcription__sjytSo6/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/satb-audio-transcription__sjytSo6/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "787bdf86e89336434ddeb4e1f710c6c7c07169f425772a68b8aa82cae4c46004",
+          "bytes": 1290,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/satb-audio-transcription__sjytSo6/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "session-window-debug",
+      "trialId": "session-window-debug__TmxNR4r",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T01:58:22.322634Z",
+      "finishedAt": "2026-12-09T02:48:27.394305Z",
+      "agentDurationSec": 2916.05,
+      "verifierDurationSec": 11.43,
+      "agentTime": "48m 36s",
+      "verifierTime": "0m 11s",
+      "eventLogBytes": 489805,
+      "eventLogMb": 0.47,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "1 failed, 8 passed in 0.88s",
+      "verifierChecks": "8/9 passed (1 failed)",
+      "verifierPassedTests": 8,
+      "verifierFailedTests": 1,
+      "note": "Verifier tests: 8/9 passed (1 failed)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "011a9c1ba22ff8bb1577e3e5adf5b8405886ef9315483dee2b44f49d8a8e1637",
+          "bytes": 6265,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/session-window-debug__TmxNR4r/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/session-window-debug__TmxNR4r/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "1f981c3dffca59e79b565dc3477f0648ff2ffb0ab8fa5cddb595edd5d6484519",
+          "bytes": 1743,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/session-window-debug__TmxNR4r/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "5af3bbb8dd5147843a88355a600a366f444ed11d55a7ff37ded32e66d50972e0",
+          "bytes": 1386,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/session-window-debug__TmxNR4r/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "30121e30f8e65e8c1ac3c3768b401602b33395f29b24e864710e02152fafe42d",
+          "bytes": 42570,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/session-window-debug__TmxNR4r/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "sglang-qwen-burst",
+      "trialId": "sglang-qwen-burst__7tHxpZ4",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T01:58:22.300822Z",
+      "finishedAt": "2026-12-09T03:16:32.236954Z",
+      "agentDurationSec": 4572.16,
+      "verifierDurationSec": 39.37,
+      "agentTime": "1h 16m 12s",
+      "verifierTime": "0m 39s",
+      "eventLogBytes": 1362036,
+      "eventLogMb": 1.3,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "13 passed in 19.03s",
+      "verifierChecks": "13/13 passed",
+      "verifierPassedTests": 13,
+      "verifierFailedTests": 0,
+      "note": "Passed (13/13 checks, Fable 5.2 Auto)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "cfec4cc83697e06cdb3a598f6724fd03279f9a14996bc3c1e443e1e67d72038d",
+          "bytes": 6248,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/sglang-qwen-burst__7tHxpZ4/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/sglang-qwen-burst__7tHxpZ4/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "37ca7a95f6b4f041f8d1e6199d2236f2d303139d6d626e30605b38271d0e2644",
+          "bytes": 1644,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/sglang-qwen-burst__7tHxpZ4/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "6ad5bfdd13d75cf026cac2e735ac1342cb6905d8674f19527c6c8a81098f6cd5",
+          "bytes": 1291,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/sglang-qwen-burst__7tHxpZ4/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "785148b82870e7f59c9c68d43b687a32dd82c7aa6f6ce51475d74b5dfb8424d6",
+          "bytes": 800488,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/sglang-qwen-burst__7tHxpZ4/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "shadow-relay",
+      "trialId": "shadow-relay__SWwoi2N",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T06:47:34.071002Z",
+      "finishedAt": "2026-12-08T06:52:59.999656Z",
+      "agentDurationSec": 192.53,
+      "verifierDurationSec": 51.85,
+      "agentTime": "3m 12s",
+      "verifierTime": "0m 51s",
+      "eventLogBytes": 178143,
+      "eventLogMb": 0.17,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "f23dd63b147b4f9e1692758b947d3f5234311954c595516e753dda177992b829",
+          "bytes": 5709,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/shadow-relay__SWwoi2N/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf",
+          "bytes": 4,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/shadow-relay__SWwoi2N/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "ac33064eba4cc67f415632ad5fba87b8de811201dfeaeb6537c34b02e16d8fc8",
+          "bytes": 12,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/shadow-relay__SWwoi2N/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "7a11603afb783227867fb7ee6ed8b7525289f6656f1b38a41c781548f99f7980",
+          "bytes": 1009,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/shadow-relay__SWwoi2N/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "sound-change-cascade",
+      "trialId": "sound-change-cascade__2n3i4GV",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T06:56:06.893349Z",
+      "finishedAt": "2026-12-08T07:23:50.507713Z",
+      "agentDurationSec": 1525.84,
+      "verifierDurationSec": 52.23,
+      "agentTime": "25m 25s",
+      "verifierTime": "0m 52s",
+      "eventLogBytes": 333948,
+      "eventLogMb": 0.32,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "97ead0df6dceb5507d196bf84342072062136512d09f32c4773e69fd9c411fe0",
+          "bytes": 5765,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/sound-change-cascade__2n3i4GV/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "bytes": 1,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/sound-change-cascade__2n3i4GV/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/sound-change-cascade__2n3i4GV/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "092bef0538f7df656eedd52dfe35cc1f594c82c932825ee96fb0be241431fff4",
+          "bytes": 1010,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/sound-change-cascade__2n3i4GV/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "takens-embedding-lean",
+      "trialId": "takens-embedding-lean__u5in5v5",
+      "jobName": "roder-tbench-41-docker-rec-takens-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Local Docker",
+      "startedAt": "2026-12-08T20:10:31.608368Z",
+      "finishedAt": "2026-12-08T21:01:56.592729Z",
+      "agentDurationSec": 2738.74,
+      "verifierDurationSec": 216.69,
+      "agentTime": "45m 38s",
+      "verifierTime": "3m 36s",
+      "eventLogBytes": 791144,
+      "eventLogMb": 0.75,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "9 passed in 124.45s (0:02:04)",
+      "verifierChecks": "9/9 passed",
+      "verifierPassedTests": 9,
+      "verifierFailedTests": 0,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "d97b6a4d1d20ad3c26813d0a25fc5c97e169526088f64523d6279b6b03066315",
+          "bytes": 5394,
+          "path": "roder-tbench-41-docker-rec-takens-opus55-xhigh/takens-embedding-lean__u5in5v5/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-docker-rec-takens-opus55-xhigh/takens-embedding-lean__u5in5v5/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "d04c105d0029b096108cf9d53c9cecf0fd39f70cb92870a9daa7b3c9253fa36c",
+          "bytes": 1859,
+          "path": "roder-tbench-41-docker-rec-takens-opus55-xhigh/takens-embedding-lean__u5in5v5/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "13febe21ebdd3542a9a466d603f2cbdaed93b4c43df08e7212932c24de373d82",
+          "bytes": 1327,
+          "path": "roder-tbench-41-docker-rec-takens-opus55-xhigh/takens-embedding-lean__u5in5v5/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "telecom-entity-resolution",
+      "trialId": "telecom-entity-resolution__QBdYu7M",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T06:53:00.030156Z",
+      "finishedAt": "2026-12-08T07:40:28.218123Z",
+      "agentDurationSec": 2703.77,
+      "verifierDurationSec": 58.94,
+      "agentTime": "45m 03s",
+      "verifierTime": "0m 58s",
+      "eventLogBytes": 1592758,
+      "eventLogMb": 1.52,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "aea4cb72ccc4a9428a9904c2acab106a78c93443d833fb8fd59da350a2946367",
+          "bytes": 5800,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/telecom-entity-resolution__QBdYu7M/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/telecom-entity-resolution__QBdYu7M/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/telecom-entity-resolution__QBdYu7M/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "d3997939d49add0f801b6143ff916a2ff16b0ded7baad9f1dee271937e1f2341",
+          "bytes": 1013,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/telecom-entity-resolution__QBdYu7M/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "uefi-bootkit",
+      "trialId": "uefi-bootkit__irqVwin",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T08:01:23.835752Z",
+      "finishedAt": "2026-12-08T08:31:33.268779Z",
+      "agentDurationSec": 1612.15,
+      "verifierDurationSec": 105.44,
+      "agentTime": "26m 52s",
+      "verifierTime": "1m 45s",
+      "eventLogBytes": 741009,
+      "eventLogMb": 0.71,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "47ae90eaff6751f2195b041a2cb246a6a38f813bc9cec37d12f6346f0670b680",
+          "bytes": 5709,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/uefi-bootkit__irqVwin/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/uefi-bootkit__irqVwin/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "ac33064eba4cc67f415632ad5fba87b8de811201dfeaeb6537c34b02e16d8fc8",
+          "bytes": 12,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/uefi-bootkit__irqVwin/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "d6e07dd5d4a0304ba3377d7411d744b87dcb26c8222ac295c3a129c0d230003a",
+          "bytes": 1218,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/uefi-bootkit__irqVwin/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "vba-userform-port",
+      "trialId": "vba-userform-port__P5pjg4Y",
+      "jobName": "roder-tbench-41-blaxel-remaining-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T08:36:36.529444Z",
+      "finishedAt": "2026-12-08T09:11:53.944778Z",
+      "agentDurationSec": 1941.84,
+      "verifierDurationSec": 94.74,
+      "agentTime": "32m 21s",
+      "verifierTime": "1m 34s",
+      "eventLogBytes": 975953,
+      "eventLogMb": 0.93,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "1 passed in 28.90s",
+      "verifierChecks": "1/1 passed",
+      "verifierPassedTests": 1,
+      "verifierFailedTests": 0,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "cd5e52152b4c5b847facbc977c92c9ad0e2af36fc163cb1a2aeaa573c62ecfd6",
+          "bytes": 5744,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/vba-userform-port__P5pjg4Y/result.json"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "69653ea7f02db16fc9f1e9a0d6b44f186898b4e0dd8ab1955e5109b22f5b4e03",
+          "bytes": 4849,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/vba-userform-port__P5pjg4Y/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "62171287f2b39fab120aeb61c90fd23c09870e16cdbbad62b672ea928b978ae5",
+          "bytes": 1010,
+          "path": "roder-tbench-41-blaxel-remaining-opus55-xhigh/vba-userform-port__P5pjg4Y/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "vf2-speedup-networkx",
+      "trialId": "vf2-speedup-networkx__9G5Hs4p",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T01:58:22.182177Z",
+      "finishedAt": "2026-12-09T04:55:26.820015Z",
+      "agentDurationSec": 10505.2,
+      "verifierDurationSec": 50.76,
+      "agentTime": "2h 55m 05s",
+      "verifierTime": "0m 50s",
+      "eventLogBytes": 1676814,
+      "eventLogMb": 1.6,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "60 passed in 30.59s",
+      "verifierChecks": "60/60 passed",
+      "verifierPassedTests": 60,
+      "verifierFailedTests": 0,
+      "note": "Passed (60/60 checks, Fable 5.2 Auto)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "001581456f873056e28d406f059b62bbb2b3862698dea2a4d33d171e9aefc3de",
+          "bytes": 6269,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/vf2-speedup-networkx__9G5Hs4p/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/vf2-speedup-networkx__9G5Hs4p/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "b31835912d34225205d31e5d07ab216ce026b8b1f65cecfc09c697d01322507b",
+          "bytes": 1144,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/vf2-speedup-networkx__9G5Hs4p/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "560d845609467fdedf33d8b9e44ae8b6b7a61aa0ee96a43cbb99cb2f5877514f",
+          "bytes": 996,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/vf2-speedup-networkx__9G5Hs4p/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "139e06e63a6e4474d6f7c91069f2c58ba6dcc3690cbddcbc097bda064ebc4c2b",
+          "bytes": 893071,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/vf2-speedup-networkx__9G5Hs4p/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "vllm-deepseek-streaming",
+      "trialId": "vllm-deepseek-streaming__a7dgkNt",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T01:58:22.271098Z",
+      "finishedAt": "2026-12-09T02:57:06.905331Z",
+      "agentDurationSec": 3416.07,
+      "verifierDurationSec": 26.93,
+      "agentTime": "56m 56s",
+      "verifierTime": "0m 26s",
+      "eventLogBytes": 1116758,
+      "eventLogMb": 1.07,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "4 failed, 3 passed in 12.05s",
+      "verifierChecks": "3/7 passed (4 failed)",
+      "verifierPassedTests": 3,
+      "verifierFailedTests": 4,
+      "note": "Verifier tests: 3/7 passed (4 failed)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "a4d8cfcc899d718fbba6db97c9d1ac7e2b26d2429fe0f0ab53293bb1e80715da",
+          "bytes": 6290,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/vllm-deepseek-streaming__a7dgkNt/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/vllm-deepseek-streaming__a7dgkNt/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "ea042078ab634faebe608b18eb0f19f604920c4200b71346202ebc15b8ae5260",
+          "bytes": 7550,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/vllm-deepseek-streaming__a7dgkNt/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "e47dfb1e6724e485ef944c5ecde89138e253e943436d3d14376dfe55144eb25c",
+          "bytes": 995,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/vllm-deepseek-streaming__a7dgkNt/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "c94fd787b982b55abd130135af89d6d19cda62b3f591b258faac745ad9a29fe3",
+          "bytes": 573492,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/vllm-deepseek-streaming__a7dgkNt/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "vpp-loss-divergence",
+      "trialId": "vpp-loss-divergence__nrJsWkC",
+      "jobName": "roder-tbench-41-blaxel-recovery-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-08T11:16:56.607815Z",
+      "finishedAt": "2026-12-08T11:47:44.914085Z",
+      "agentDurationSec": 1578.72,
+      "verifierDurationSec": 138.58,
+      "agentTime": "26m 18s",
+      "verifierTime": "2m 18s",
+      "eventLogBytes": 1149713,
+      "eventLogMb": 1.1,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "5 passed in 1.48s",
+      "verifierChecks": "5/5 passed",
+      "verifierPassedTests": 5,
+      "verifierFailedTests": 0,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "d9532198aecd0e05d3481caf2d9396785dd0c2a11fcb808a670df1f09dc63c3d",
+          "bytes": 5755,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/vpp-loss-divergence__nrJsWkC/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/vpp-loss-divergence__nrJsWkC/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "3e5481803142dd7691abd61e672f125729219ac469e6cfdbdad2fa21fc1d05ab",
+          "bytes": 10408,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/vpp-loss-divergence__nrJsWkC/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "a3f7b66db6c452e4123f06d98aeaff9bf5e159a48761466ef515f5502546a6a9",
+          "bytes": 1425,
+          "path": "roder-tbench-41-blaxel-recovery-opus55-xhigh/vpp-loss-divergence__nrJsWkC/agent/roder-run-summary.json"
+        }
+      }
+    },
+    {
+      "slug": "wal-recovery-ordering",
+      "trialId": "wal-recovery-ordering__ZA4yEyn",
+      "jobName": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh",
+      "passed": false,
+      "reward": 0.0,
+      "environment": "Blaxel",
+      "startedAt": "2026-12-09T02:29:38.187410Z",
+      "finishedAt": "2026-12-09T03:06:54.152752Z",
+      "agentDurationSec": 2192.19,
+      "verifierDurationSec": 17.55,
+      "agentTime": "36m 32s",
+      "verifierTime": "0m 17s",
+      "eventLogBytes": 531494,
+      "eventLogMb": 0.51,
+      "routedModel": "auto",
+      "atifValidated": true,
+      "verifierSummary": "1 failed in 2.83s",
+      "verifierChecks": "0/1 passed (1 failed)",
+      "verifierPassedTests": 0,
+      "verifierFailedTests": 1,
+      "note": "Verifier tests: 1 failed (Fable 5.2)",
+      "artifacts": {
+        "result.json": {
+          "sha256": "78dab6fb07d53d22654e4dffef039d064a029ab1714e5f6783c9583fe6c97243",
+          "bytes": 6270,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/wal-recovery-ordering__ZA4yEyn/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/wal-recovery-ordering__ZA4yEyn/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "002f1b2da5a5f1f52275e69842e24b2c8bcd7ef2f142a20c02741b08f87e2ce4",
+          "bytes": 2138,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/wal-recovery-ordering__ZA4yEyn/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "42a2c41c156c631c96675918ef1d31a673e6cbb0bbef00b7111fdf8b41c66df7",
+          "bytes": 992,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/wal-recovery-ordering__ZA4yEyn/agent/roder-run-summary.json"
+        },
+        "agent/trajectory.json": {
+          "sha256": "bd345fe3c99964bf7c8c3d2c1d3bab625bef0c4890966abc0a3437ff764b5c93",
+          "bytes": 193225,
+          "path": "roder-tbench-41-blaxel-failed15-auto-fable52-xhigh/wal-recovery-ordering__ZA4yEyn/agent/trajectory.json"
+        }
+      }
+    },
+    {
+      "slug": "wdm-design",
+      "trialId": "wdm-design__EVWH9au",
+      "jobName": "roder-tbench-41-blaxel-wdm-opus55-xhigh",
+      "passed": true,
+      "reward": 1.0,
+      "environment": "Blaxel (source-built)",
+      "startedAt": "2026-12-08T11:17:01.952071Z",
+      "finishedAt": "2026-12-08T16:04:25.842486Z",
+      "agentDurationSec": 17046.4,
+      "verifierDurationSec": 58.78,
+      "agentTime": "4h 44m 06s",
+      "verifierTime": "0m 58s",
+      "eventLogBytes": 973096,
+      "eventLogMb": 0.93,
+      "routedModel": "claude-code/claude-opus-5-5",
+      "atifValidated": false,
+      "verifierSummary": "Verifier completed",
+      "verifierChecks": "Verifier reward 1.0",
+      "verifierPassedTests": null,
+      "verifierFailedTests": null,
+      "note": "Passed",
+      "artifacts": {
+        "result.json": {
+          "sha256": "5f9a91631f3a3f4ab4e91bb17d98a333a7aec3e17be49a831be6777a7de84851",
+          "bytes": 5677,
+          "path": "roder-tbench-41-blaxel-wdm-opus55-xhigh/wdm-design__EVWH9au/result.json"
+        },
+        "verifier/reward.txt": {
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "bytes": 2,
+          "path": "roder-tbench-41-blaxel-wdm-opus55-xhigh/wdm-design__EVWH9au/verifier/reward.txt"
+        },
+        "verifier/test-stdout.txt": {
+          "sha256": "d4ef5883bc6b7bfafcba0061e169cd9e96a0442ebf4e181cb4017c4f86fe9c8b",
+          "bytes": 138,
+          "path": "roder-tbench-41-blaxel-wdm-opus55-xhigh/wdm-design__EVWH9au/verifier/test-stdout.txt"
+        },
+        "agent/roder-run-summary.json": {
+          "sha256": "6545f6596eaa14fca97c88e4e3283ce1ae46a943d1e4a89fdb9c9f06c0cb19bc",
+          "bytes": 1555,
+          "path": "roder-tbench-41-blaxel-wdm-opus55-xhigh/wdm-design__EVWH9au/agent/roder-run-summary.json"
+        }
+      }
+    }
+  ]
+}
