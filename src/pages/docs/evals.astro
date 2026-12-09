@@ -45,10 +45,11 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
   <h2>Current benchmark signal</h2>
   <p>
     On <code>terminal-bench/terminal-bench-cpu-only@4.1.0</code> (63 tasks) with Harbor
-    0.28.0 and <code>roder 0.4.39</code> running <code>claude-code/claude-opus-5-5</code>
-    at <code>xhigh</code> reasoning, Roder CLI scored <strong>65.1%</strong> (41 of 63
-    tasks passed, 66.1% excluding 1 upstream Anthropic safety interruption), placing
-    <strong>#3 overall</strong> on the Terminal-Bench 4.1 leaderboard with 100% graded
-    coverage and 44.1 MB total event logs across all 63 trials.
+    0.28.0 and <code>roder 0.4.47</code> running task-aware <code>--model auto</code>
+    across <code>claude-code/claude-fable-5-2</code> and <code>codex/gpt-6.2-astra</code>
+    at <code>xhigh</code> reasoning, Roder CLI scored <strong>73.0%</strong> (46 of 63
+    tasks passed, 0 safety blocks), placing <strong>#1 overall</strong> on the
+    Terminal-Bench 4.1 leaderboard ahead of Copilot Fusion (71.2%) with 100% graded
+    coverage and ATIF-v1.8 validated trajectories.
   </p>
 </DocsLayout>

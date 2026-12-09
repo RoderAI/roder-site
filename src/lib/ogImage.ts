@@ -4,7 +4,11 @@ import { join } from "node:path";
 import { cwd } from "node:process";
 import { applyPatchBenchmark, ms, warmSpeedup } from "../data/applyPatchBenchmark";
 import { ADEMARK_OG_HIGHLIGHTS } from "../data/ademarkBenchmark";
-import { TERMINAL_BENCH_HEADLINE, TERMINAL_BENCH_OG_HIGHLIGHTS } from "../data/terminalBench";
+import {
+  TERMINAL_BENCH_HEADLINE,
+  TERMINAL_BENCH_OG_HIGHLIGHTS,
+  TERMINAL_BENCH_SOURCE,
+} from "../data/terminalBench";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_NAME, SITE_URL, type OgImageMetadata } from "./seo";
 
 type OgElement = {
@@ -230,7 +234,7 @@ export function renderTerminalBenchOgImage(): Response {
           ),
           panel(
             { fontSize: 22, color: "#d6d7e0", fontWeight: 600, marginTop: 4 },
-            `${TERMINAL_BENCH_HEADLINE.passes} of ${TERMINAL_BENCH_HEADLINE.trials} tasks passed · Claude Opus 5.5 (xhigh)`,
+            `${TERMINAL_BENCH_HEADLINE.passes} of ${TERMINAL_BENCH_HEADLINE.trials} tasks passed · Auto (Fable 5.2 + Astra 6.2)`,
           ),
         ),
         panel(
@@ -256,7 +260,7 @@ export function renderTerminalBenchOgImage(): Response {
       ),
       panel(
         { alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #43444e", paddingTop: 18 },
-        panel({ color: "#c6c6cf", fontSize: 18 }, "Harbor 0.28.0  /  roder 0.4.39  /  claude-code/claude-opus-5-5 (xhigh)"),
+        panel({ color: "#c6c6cf", fontSize: 18 }, `Harbor ${TERMINAL_BENCH_SOURCE.harborVersion}  /  roder ${TERMINAL_BENCH_SOURCE.roderVersion}  /  auto (xhigh)`),
         panel({ fontSize: 19, fontWeight: 700 }, "roder.sh/benchmarks"),
       ),
     ),

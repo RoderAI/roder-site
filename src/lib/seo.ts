@@ -102,7 +102,7 @@ export const staticOgPages: OgImageMetadata[] = [
   {
     slug: "benchmarks",
     title: "Roder benchmarks",
-    description: "Desktop IDE speed, memory, and token efficiency on ADEMark v2, Terminal-Bench 4.1 capability (#3 at 65.1%), and local apply_patch execution.",
+    description: "Desktop IDE speed, memory, and token efficiency on ADEMark v2, Terminal-Bench 4.1 capability (#1 at 73.0%), and local apply_patch execution.",
     eyebrow: "Benchmarks",
     accent: "orange",
   },
@@ -116,7 +116,7 @@ export const staticOgPages: OgImageMetadata[] = [
   {
     slug: "benchmarks/terminal-bench",
     title: "Roder on Terminal-Bench 4.1",
-    description: "Roder CLI places #3 on Terminal-Bench 4.1 (63 tasks) at 65.1% (41 of 63 passed) on claude-code/claude-opus-5-5 (xhigh).",
+    description: "Roder CLI places #1 on Terminal-Bench 4.1 (63 tasks) at 73.0% (46 of 63 passed, 0 safety blocks) in Auto mode across Claude Fable 5.2 and GPT-6.2 Astra (xhigh).",
     eyebrow: "Terminal-Bench 4.1",
     accent: "mint",
   },
