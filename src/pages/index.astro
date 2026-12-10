@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import HarnessStack from "../components/HarnessStack.astro";
-import { TERMINAL_BENCH_HEADLINE, TERMINAL_BENCH_PROOFS } from "../data/terminalBench";
+import { TERMINAL_BENCH_BARS, TERMINAL_BENCH_HEADLINE, TERMINAL_BENCH_PROOFS } from "../data/terminalBench";
 import { applyPatchBenchmark, warmSpeedup } from "../data/applyPatchBenchmark";
 import "../styles/product.css";
 import "../styles/home-product.css";
@@ -62,26 +62,32 @@ const choices = [
 ---
 
 <Layout
-  title="Roder · the open coding-agent harness and desktop"
-  description="An open Rust harness for coding agents, with a desktop workspace for models, subagents, browser work, and code review. Use Roder or build on it."
+  title="Roder · the #1 coding harness and desktop"
+  description="The #1 open-source Rust coding-agent harness — ranked #1 on Terminal-Bench 4.1 (73.0%, 46/63) and #1 of 16 ADEs on ADEMark v2, with verifiable SHA-256 trial proofs."
   canonicalPath="/"
 >
   <div class="product-page product-home">
     <section class="product-container product-hero home-intro">
       <div class="home-intro-copy">
-        <p class="product-kicker"><span class="product-status-dot"></span> Open-source harness / native desktop</p>
-        <h1>The open harness<br />for coding agents<span class="product-accent">.</span></h1>
+        <a class="home-rank-pill" href="/benchmarks/terminal-bench/">
+          <span class="product-status-dot"></span>
+          <span>#1 on Terminal-Bench 4.1 ({TERMINAL_BENCH_HEADLINE.percent.toFixed(1)}%, {TERMINAL_BENCH_HEADLINE.passes}/{TERMINAL_BENCH_HEADLINE.trials}) &amp; #1 on ADEMark v2</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <h1>The <span class="product-accent">#1</span> coding<br />harness<span class="product-accent">.</span></h1>
         <p class="product-lead">
-          Run it in a desktop built for real work. Or build your own agent on the
-          same Rust runtime.
+          Ranked #1 overall on Terminal-Bench 4.1 and #1 of 16 desktop ADEs on
+          ADEMark v2. Run it in Roder Desktop, in your terminal, or build your own
+          agent on the same open Rust runtime.
         </p>
         <p class="home-intro-detail">
-          Roder brings model choice, tools, agent coordination, and durable state
-          into one harness. Desktop puts that power beside your files, terminal,
-          browser, and changes.
+          Task-aware Auto routing across frontier models, durable threads, native
+          tools, and subagent coordination — backed by {TERMINAL_BENCH_PROOFS.artifactDigestCount} public
+          SHA-256 Harbor trial digests.
         </p>
         <div class="product-actions">
           <a class="product-button product-button-primary" href="/desktop/">Explore Desktop <span aria-hidden="true">↗</span></a>
+          <a class="product-button" href="/benchmarks/terminal-bench/">See #1 results &amp; proofs <span aria-hidden="true">→</span></a>
           <a class="product-button" href="/harness/">Meet the harness <span aria-hidden="true">→</span></a>
         </div>
         <div class="home-intro-foot">
@@ -89,14 +95,35 @@ const choices = [
           <span><a href="https://github.com/RoderAI/roder" rel="noopener">MIT open source</a>. macOS &amp; Windows desktop builds.</span>
         </div>
       </div>
-      <div class="home-intro-note" aria-label="Roder product structure">
-        <img src="/roder-icon.png" width="64" height="64" alt="" />
-        <span>One foundation.</span>
-        <strong>Your choice of interface.</strong>
-        <a href="/desktop/">Desktop</a>
-        <a href="/cli/">Terminal</a>
-        <a href="/harness/#build">Your product</a>
-      </div>
+      <aside class="home-hero-scoreboard" aria-label="Terminal-Bench 4.1 #1 leaderboard standing">
+        <div class="home-scoreboard-head">
+          <div>
+            <span class="product-index">Terminal-Bench 4.1 · {TERMINAL_BENCH_HEADLINE.trials} tasks</span>
+            <strong>#1 Coding Harness</strong>
+          </div>
+          <div class="home-scoreboard-stat">
+            <strong>{TERMINAL_BENCH_HEADLINE.percent.toFixed(1)}%</strong>
+            <span>{TERMINAL_BENCH_HEADLINE.passes}/{TERMINAL_BENCH_HEADLINE.trials} passed</span>
+          </div>
+        </div>
+        <ul class="home-scoreboard-bars">
+          {TERMINAL_BENCH_BARS.slice(0, 5).map((bar) => (
+            <li class:list={[bar.kind]}>
+              <div class="home-scoreboard-row">
+                <span>{bar.label}</span>
+                <strong>{bar.scorePercent.toFixed(1)}%</strong>
+              </div>
+              <div class="home-scoreboard-track" aria-hidden="true">
+                <span style={`width:${bar.scorePercent}%`}></span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="home-scoreboard-foot">
+          <a href="/benchmarks/terminal-bench/">All 63 tasks &amp; methodology →</a>
+          <a href={TERMINAL_BENCH_PROOFS.manifestUrl}>SHA-256 proofs (.json) ↗</a>
+        </div>
+      </aside>
     </section>
 
     <section class="product-container home-proof-band" aria-labelledby="home-proof-heading">
@@ -110,12 +137,13 @@ const choices = [
       <div class="home-proof-grid">
         <article class="home-proof-card featured">
           <span class="product-index">Terminal-Bench 4.1 · Agent capability</span>
-          <strong>#{TERMINAL_BENCH_HEADLINE.rank} overall · {TERMINAL_BENCH_HEADLINE.percent}%</strong>
+          <strong>#{TERMINAL_BENCH_HEADLINE.rank} overall · {TERMINAL_BENCH_HEADLINE.percent.toFixed(1)}%</strong>
           <p>
             {TERMINAL_BENCH_HEADLINE.passes} of {TERMINAL_BENCH_HEADLINE.trials} tasks passed (0 safety blocks) in Auto mode across Claude Fable 5.2 and GPT-6.2 Astra — backed by {TERMINAL_BENCH_PROOFS.artifactDigestCount} SHA-256 Harbor trial digests.
           </p>
           <div class="home-proof-links">
             <a class="product-text-link" href="/benchmarks/terminal-bench/">Results &amp; methodology <span aria-hidden="true">→</span></a>
+            <a class="product-text-link" href="/blog/terminal-bench-4-1-benchmark/">Engineering write-up <span aria-hidden="true">→</span></a>
             <a class="product-text-link" href={TERMINAL_BENCH_PROOFS.manifestUrl}>63-trial proof JSON <span aria-hidden="true">↗</span></a>
           </div>
         </article>

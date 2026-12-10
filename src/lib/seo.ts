@@ -59,9 +59,10 @@ export const staticOgPages: OgImageMetadata[] = [
   },
   {
     slug: "index",
-    title: "The open coding-agent harness and desktop",
-    description: "Choose your models, coordinate agents, and keep tools and project work in one workspace. Use Roder or build on it.",
-    eyebrow: "Roder",
+    title: "The #1 coding harness and desktop",
+    description:
+      "Ranked #1 on Terminal-Bench 4.1 (73.0%, 46/63) and #1 of 16 ADEs on ADEMark v2. Open-source Rust runtime, CLI, and native desktop workspace.",
+    eyebrow: "Roder · #1 on Terminal-Bench 4.1",
     accent: "orange",
   },
   {
