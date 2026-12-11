@@ -1,5 +1,4 @@
 ---
-const productImageBase = "https://dl.roder.sh/desktop/product";
 const panels = [
   { title: "Files & Review", body: "Open project files and inspect changed code beside the thread." },
   { title: "Terminal", body: "Run project commands and inspect their output in a native terminal." },
@@ -9,10 +8,9 @@ const panels = [
 ---
 
 <section class="desktop-product-workflows" aria-labelledby="desktop-workflows-heading">
-  <div class="desktop-container">
+  <div class="product-container">
     <header class="desktop-product-workflows-head">
-      <p class="desktop-product-eyebrow">From intent to evidence</p>
-      <h2 id="desktop-workflows-heading">The work belongs<br />beside the conversation.</h2>
+      <h2 id="desktop-workflows-heading">The work belongs beside the conversation.</h2>
       <p>
         A task spans more than a prompt. Keep the project, delegated work, and
         the result connected as you move from one step to the next.
@@ -21,13 +19,13 @@ const panels = [
 
     <article class="desktop-product-project">
       <div class="desktop-product-story-copy">
-        <p class="desktop-product-step">01 / Ground the work</p>
-        <h3>Start with a project.<br />Keep its history.</h3>
+        <p class="product-index desktop-product-step">01 / Ground the work</p>
+        <h3>Start with a project. Keep its history.</h3>
         <p>
           Open a folder and give each task a thread. Return to earlier decisions
           and tool history instead of rebuilding the conversation from scratch.
         </p>
-        <a class="desktop-product-link" href="/docs/desktop/">Projects, threads &amp; local issues <span aria-hidden="true">&rarr;</span></a>
+        <a class="product-text-link" href="/docs/desktop/">Projects, threads &amp; local issues <span aria-hidden="true">&rarr;</span></a>
       </div>
       <dl class="desktop-product-project-facts">
         <div>
@@ -45,45 +43,37 @@ const panels = [
       </dl>
     </article>
 
-    <article class="desktop-product-delegation">
-      <figure class="desktop-screenshot-card">
-        <img
-          src={`${productImageBase}/desktop-subagents-panel.png`}
-          alt="Roder Desktop transcript with subagent lifecycle updates and a panel of completed child agents"
-          width="1440"
-          height="940"
-          loading="lazy"
-        />
-        <figcaption>Actual Desktop capture: delegated work has status and a thread you can inspect.</figcaption>
-      </figure>
+    <article class="desktop-product-project desktop-product-delegation">
       <div class="desktop-product-story-copy">
-        <p class="desktop-product-step">02 / Delegate visibly</p>
-        <h3>Split the task.<br />Follow the agents.</h3>
+        <p class="product-index desktop-product-step">02 / Delegate visibly</p>
+        <h3>Split the task. Follow the agents.</h3>
         <p>
           Use subagents for independent parts of the job. Lifecycle updates in the
           transcript and the activity overview keep child threads visible as
           they run and finish.
         </p>
+      </div>
+      <div class="desktop-product-story-copy">
         <p>
           Delegation uses the tools and policy available to the thread.
           Review the returned work before accepting it.
         </p>
-        <a class="desktop-product-link" href="/docs/agent-control/">How agent control works <span aria-hidden="true">&rarr;</span></a>
+        <a class="product-text-link" href="/docs/agent-control/">How agent control works <span aria-hidden="true">&rarr;</span></a>
       </div>
     </article>
   </div>
 </section>
 
 <section class="desktop-product-evidence" aria-labelledby="desktop-evidence-heading">
-  <div class="desktop-container desktop-product-evidence-grid">
+  <div class="product-container desktop-product-evidence-grid">
     <div class="desktop-product-story-copy">
-      <p class="desktop-product-step">03 / Inspect the result</p>
-      <h2 id="desktop-evidence-heading">See the change.<br />Check the result.</h2>
+      <p class="product-index desktop-product-step">03 / Inspect the result</p>
+      <h2 id="desktop-evidence-heading">See the change. Check the result.</h2>
       <p>
         Keep a diff, a running command, or a browser preview beside the agent.
         Check what happened in the workspace before moving on.
       </p>
-      <a class="desktop-product-link" href="/docs/desktop/">Explore the workspace panels <span aria-hidden="true">&rarr;</span></a>
+      <a class="product-text-link" href="/docs/desktop/">Explore the workspace panels <span aria-hidden="true">&rarr;</span></a>
     </div>
     <dl class="desktop-product-panel-list">
       {panels.map((panel) => (
@@ -97,10 +87,10 @@ const panels = [
 </section>
 
 <section class="desktop-product-continuity" aria-labelledby="desktop-continuity-heading">
-  <div class="desktop-container desktop-product-continuity-grid">
+  <div class="product-container desktop-product-continuity-grid">
     <article class="desktop-product-mission">
-      <p class="desktop-product-step">04 / Keep a mission going</p>
-      <h2 id="desktop-continuity-heading">Give repeat work<br />a home.</h2>
+      <p class="product-index desktop-product-step">04 / Keep a mission going</p>
+      <h2 id="desktop-continuity-heading">Give repeat work a home.</h2>
       <p>
         A Roder coordinates ongoing project work. It plans on the issue
         board, hands changes to workers in their own Git worktrees, and asks
@@ -114,11 +104,10 @@ const panels = [
         New Roders start paused. Enable proactive work explicitly, set run and
         time limits, and keep Desktop running for check-ins to execute.
       </p>
-      <a class="desktop-product-link" href="/docs/persistent-agents/">Roders &amp; their controls <span aria-hidden="true">&rarr;</span></a>
+      <a class="product-text-link" href="/docs/persistent-agents/">Roders &amp; their controls <span aria-hidden="true">&rarr;</span></a>
     </article>
     <article class="desktop-product-execution">
-      <p class="desktop-product-eyebrow">Choose where code executes</p>
-      <h3>Local by default.<br />Remote when configured.</h3>
+      <h3>Local by default. Remote when configured.</h3>
       <p>
         On supported platforms, Cloud Machines profiles bind a new thread's
         native coding tools to a configured runner workspace.
@@ -132,7 +121,7 @@ const panels = [
         Cloud Machines are unavailable on Windows in the current documented release.
         Runner credentials, infrastructure, and charges are separate.
       </p>
-      <a class="desktop-product-link" href="/docs/cloud-machines/">Setup &amp; platform limits <span aria-hidden="true">&rarr;</span></a>
+      <a class="product-text-link" href="/docs/cloud-machines/">Setup &amp; platform limits <span aria-hidden="true">&rarr;</span></a>
     </article>
   </div>
 </section>

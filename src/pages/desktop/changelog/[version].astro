@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 import Layout from "../../../layouts/Layout.astro";
 import { desktopChangelogUrl, formatReleaseDate, sortChangelog, versionLabel } from "../../../lib/changelog";
 import { desktopChangelogOgImage } from "../../../lib/seo";
+import "../../../styles/changelog.css";
 
 export async function getStaticPaths() {
   const entries = sortChangelog(await getCollection("desktopChangelog"));

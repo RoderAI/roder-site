@@ -1,0 +1,64 @@
+---
+/**
+ * Platform-aware primary download link.
+ * Props: surface (PostHog "surface" value, required), class (extra classes).
+ * Renders <a class="product-button product-button-primary download-button ..."> so it takes the
+ * shared button system. Server-renders "Download for Mac (Apple silicon)"; the script swaps to Windows, or to
+ * "Get Roder Desktop" -> /desktop/ on other platforms. Fires desktop_download_started on click.
+ */
+import { DESKTOP_MACOS_DMG_URL, DESKTOP_WINDOWS_EXE_URL } from "../../lib/desktop-downloads";
+
+export interface Props {
+  surface: string;
+  class?: string;
+}
+const { surface, class: className } = Astro.props;
+---
+
+<a
+  class:list={["product-button", "product-button-primary", "download-button", className]}
+  href={DESKTOP_MACOS_DMG_URL}
+  rel="noopener noreferrer"
+  data-download-button
+  data-download-surface={surface}
+  data-download-platform="mac"
+  data-mac-href={DESKTOP_MACOS_DMG_URL}
+  data-windows-href={DESKTOP_WINDOWS_EXE_URL}
+>Download for Mac (Apple silicon)</a>
+
+<script is:inline>
+  (() => {
+    const ua = navigator.userAgent.toLowerCase();
+    const platform =
+      ua.includes("windows") || ua.includes("win32") || ua.includes("win64")
+        ? "windows"
+        : ua.includes("mac os") || ua.includes("macintosh") || ua.includes("mac_powerpc")
+          ? "mac"
+          : "other";
+    // Mobile browsers (iOS reports "Mac OS") cannot install the desktop app.
+    const mobile = /iphone|ipad|ipod|android/.test(ua);
+    const effective = mobile ? "other" : platform;
+    document.querySelectorAll("[data-download-button]").forEach((a) => {
+      if (effective === "windows") {
+        a.href = a.dataset.windowsHref;
+        a.textContent = "Download for Windows (x64)";
+        a.dataset.downloadPlatform = "windows";
+      } else if (effective === "other") {
+        a.href = "/desktop/";
+        a.textContent = "Get Roder Desktop";
+        a.dataset.downloadPlatform = "other";
+        a.removeAttribute("rel");
+      }
+    });
+    if (window.__downloadButtonBound) return;
+    window.__downloadButtonBound = true;
+    document.addEventListener("click", (event) => {
+      const a = event.target instanceof Element ? event.target.closest("a[data-download-button]") : null;
+      if (!a || a.dataset.downloadPlatform === "other") return;
+      const attrs = { download_platform: a.dataset.downloadPlatform || "mac", surface: a.dataset.downloadSurface || "unknown" };
+      const ph = window.posthog;
+      ph?.capture?.("desktop_download_started", attrs);
+      ph?.captureLog?.({ body: "desktop download initiated", level: "info", attributes: attrs });
+    });
+  })();
+</script>

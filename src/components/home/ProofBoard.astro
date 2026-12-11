@@ -1,0 +1,50 @@
+---
+import { TERMINAL_BENCH_SOURCE as TB_SOURCE, TERMINAL_BENCH_BARS, TERMINAL_BENCH_HEADLINE, TERMINAL_BENCH_PROOFS } from "../../data/terminalBench";
+import { applyPatchBenchmark, warmSpeedup } from "../../data/applyPatchBenchmark";
+
+const bars = TERMINAL_BENCH_BARS.slice(0, 5);
+const { percent, passes, trials, leaderboardTop } = TERMINAL_BENCH_HEADLINE;
+---
+
+<section class="product-container home-proof" aria-labelledby="home-proof-heading">
+  <div class="home-proof-intro">
+    <h2 id="home-proof-heading">Ranked #{TERMINAL_BENCH_HEADLINE.rank} on Terminal-Bench 4.1</h2>
+    <p>
+      Roder passed {passes} of {trials} tasks ({percent.toFixed(1)}%) in Auto mode ({TB_SOURCE.modelDisplay.replace(/^Auto \(|\)$/g, "")}), ahead of{" "}
+      {leaderboardTop.name} at {leaderboardTop.scorePercent.toFixed(1)}%. Every trial has a public
+      SHA-256 digest you can check.
+    </p>
+    <p class="home-proof-links">
+      <a class="product-text-link" href="/benchmarks/terminal-bench/">Results and methodology <span aria-hidden="true">→</span></a>
+      <a class="product-text-link" href={TERMINAL_BENCH_PROOFS.manifestUrl}>SHA-256 proofs (JSON) <span aria-hidden="true">→</span></a>
+    </p>
+  </div>
+
+  <div class="home-proof-board">
+    <ul class="home-bars" aria-label="Terminal-Bench 4.1 top five scores">
+      {bars.map((bar) => (
+        <li class:list={[bar.kind]}>
+          <div class="home-bar-row">
+            <span>{bar.label}</span>
+            <strong>{bar.scorePercent.toFixed(1)}%</strong>
+          </div>
+          <div class="home-bar-track" aria-hidden="true">
+            <span style={`width:${bar.scorePercent}%`}></span>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="home-proof-side">
+      <div>
+        <h3>#1 of 16 desktop ADEs</h3>
+        <p>On ADEMark v2, raw and host-normalized, with Claude Opus 5.5.</p>
+        <a class="product-text-link" href="/benchmarks/ademark-v2/">ADEMark v2 results <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h3>Up to {warmSpeedup}× faster apply_patch</h3>
+        <p>Beats Codex CLI on {applyPatchBenchmark.workloads.length} of {applyPatchBenchmark.workloads.length} real-file workloads; output verified across {applyPatchBenchmark.verifiedRuns.toLocaleString("en-US")} runs.</p>
+        <a class="product-text-link" href="/benchmarks/apply-patch/">apply_patch results <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>

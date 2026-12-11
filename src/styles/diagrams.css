@@ -3,14 +3,12 @@
   --diagram-surface: rgba(255, 250, 242, 0.86);
   --diagram-active: #0f9aa2;
   --diagram-rust: #b94e17;
-  width: min(1220px, calc(100vw - 2rem));
+  /* Left-aligned with the page container; extends right past the text column. */
+  width: min(var(--page-max), calc(100vw - 2 * var(--page-gutter)));
   margin: 1.8rem 0 2.1rem;
-  margin-left: 50%;
   border: 1px solid var(--diagram-border);
   border-radius: 8px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 246, 234, 0.72));
-  box-shadow: 0 22px 80px rgba(32, 41, 50, 0.08);
-  transform: translateX(-50%);
+  background: #fff;
   overflow: hidden;
 }
 

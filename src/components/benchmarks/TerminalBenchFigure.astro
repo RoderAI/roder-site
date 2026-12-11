@@ -13,7 +13,6 @@ import {
   <figure class="benchmark-figure">
     <div class="benchmark-intro">
       <div>
-        <p class="benchmark-kicker">Benchmark / Terminal-Bench 4.1 · 63 tasks</p>
         <h2 id="tbench-figure-title">Roder CLI on Terminal-Bench 4.1</h2>
         <p>Percentage of 63 Terminal-Bench 4.1 tasks passed (reward 1.0). Higher is better.</p>
       </div>
@@ -176,27 +175,20 @@ import {
     color: #f9f8f5;
     background: #18191d;
     border: 1px solid #333439;
-    border-radius: 1.25rem;
-    box-shadow: 0 20px 55px #18191d1a;
-  }
+    border-radius: 12px;
+      }
   .benchmark-intro { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
   .benchmark-intro h2 {
     border: 0;
     padding: 0;
-    margin: .35rem 0;
+    margin: 0 0 .35rem;
+    max-width: none;
     font-family: var(--sans);
     font-size: clamp(1.38rem, 3.6vw, 2.05rem);
     letter-spacing: -.04em;
     color: #f9f8f5;
   }
   .benchmark-intro p, figcaption { color: #c0c1c7; margin: 0; font-size: .88rem; }
-  .benchmark-intro .benchmark-kicker {
-    font-family: var(--mono);
-    color: #ff9b6c;
-    text-transform: uppercase;
-    letter-spacing: .07em;
-    font-size: .73rem;
-  }
   .benchmark-speed { display: grid; text-align: right; flex-shrink: 0; }
   .benchmark-speed strong {
     font-family: var(--mono);
@@ -229,15 +221,23 @@ import {
   .tbench-label { display: flex; flex-direction: column; gap: .12rem; }
   .tbench-label strong { font-size: .88rem; font-weight: 650; color: #f5f5f7; }
   .tbench-label span { font-size: .74rem; color: #9fa3b0; font-family: var(--mono); }
-  .tbench-track {
-    padding: .28rem 0;
+  .tbench-chart, .tbench-axis { --scale: .78; }
+  .tbench-track { position: relative; padding: .28rem 0; }
+  /* Gridlines span exactly the 0-100% scale (same width as the axis labels). */
+  .tbench-track::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--scale) * 100%);
     background-image: linear-gradient(to right, #ffffff18 1px, transparent 1px);
     background-size: 25% 100%;
     border-right: 1px solid #ffffff18;
+    pointer-events: none;
   }
+  .tbench-bar { position: relative; }
   .tbench-bar { display: flex; align-items: center; gap: .55rem; min-width: 0; }
   .tbench-fill {
-    flex: 0 0 calc(var(--bar-width) * 0.78);
+    flex: 0 0 calc(var(--bar-width) * var(--scale));
     height: .95rem;
     border-radius: 0 4px 4px 0;
   }
@@ -257,7 +257,7 @@ import {
     padding-top: .45rem;
     color: #9fa3b0;
     font: 500 .68rem/1.4 var(--mono);
-    width: 78%;
+    width: calc(var(--scale) * 100%);
   }
   figcaption { margin-top: 1.15rem; font-size: .76rem; line-height: 1.5; }
   figcaption code { color: #e4e4e7; font-family: var(--mono); font-size: .74rem; }
@@ -384,6 +384,6 @@ import {
     .benchmark-speed { text-align: left; }
     .tbench-chart li { grid-template-columns: 1fr; gap: .25rem; }
     .tbench-axis { display: none; }
-    .tbench-fill { flex: 0 0 calc(var(--bar-width) * 0.65); }
+    .tbench-chart { --scale: .65; }
   }
 </style>

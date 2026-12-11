@@ -130,7 +130,7 @@ const sections = [
   canonicalPath={canonicalPath}
   image={docsOgImageForPath(canonicalPath)}
 >
-  <div class="container">
+  <div class="docs-container">
     <div class="docs-shell">
       <aside class="sidebar">
         <details class="docs-navigation" open>
@@ -156,7 +156,7 @@ const sections = [
         </details>
       </aside>
       <article class="doc-content">
-        {eyebrow && <div class="eyebrow">{eyebrow}</div>}
+        {eyebrow && <p class="doc-category">{eyebrow}</p>}
         <h1>{title}</h1>
         <slot />
         {(prev || next) && (
@@ -179,6 +179,49 @@ const sections = [
     </div>
   </div>
 </Layout>
+
+<style is:global>
+  .docs-container {
+    width: min(var(--page-max), calc(100% - 2 * var(--page-gutter)));
+    margin-inline: auto;
+  }
+
+  /* Wayfinding: sidebar group names and the category above each page title. */
+  .sidebar h4 {
+    margin: 1.5em 0 0.4em;
+    padding-inline: 0.55rem;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--graphite);
+  }
+  .sidebar a { font-size: 0.9rem; }
+  .sidebar a:focus-visible,
+  .next-prev a:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .sidebar a.active { background: #fff; box-shadow: inset 2px 0 0 var(--accent-strong); font-weight: 600; }
+
+  .doc-content .doc-category {
+    margin: 0 0 0.6rem;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--accent-strong);
+  }
+
+  /* Headings use the shared sans scale; paragraphs keep a readable measure. */
+  .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+    font-family: var(--sans);
+    text-wrap: balance;
+  }
+  .doc-content h1 { font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.05em; margin: 0 0 1rem; }
+  .doc-content h2 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.035em; margin-top: 2.2em; }
+  .doc-content h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.025em; }
+  .doc-content > p, .doc-content > ul > li, .doc-content > ol > li { max-width: 68ch; }
+  .doc-content > h1:first-of-type { margin-top: 0; }
+</style>
 
 <script>
   const navigation = document.querySelector(".docs-navigation");

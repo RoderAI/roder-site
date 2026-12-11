@@ -1,28 +1,22 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import InstallCommand from "../components/ui/InstallCommand.astro";
+import "../styles/product.css";
 import "../styles/roder-cli.css";
-import "../styles/cli-product.css";
 
-const installCommands = [
+const primaryInstall = "npm install -g @roderai/roder";
+const otherInstalls = [
   {
-    title: "Quick install",
-    note: "Linux and Apple Silicon macOS",
-    command: "curl -fsSL https://github.com/RoderAI/roder/releases/download/latest/install.sh | bash",
-  },
-  {
-    title: "Install with Homebrew",
-    note: "Roder Homebrew tap",
+    title: "Homebrew",
     command: "brew install RoderAI/tap/roder",
   },
   {
-    title: "Install with npm",
-    note: "Native CLI distributed through npm",
-    command: "npm install -g @roderai/roder",
+    title: "Install script (Linux, Apple Silicon macOS)",
+    command: "curl -fsSL https://github.com/RoderAI/roder/releases/download/latest/install.sh | bash",
   },
   {
-    title: "Build from source",
-    note: "For local development",
-    command: "git clone https://github.com/RoderAI/roder.git\ncd roder\nmake install",
+    title: "From source",
+    command: "git clone https://github.com/RoderAI/roder.git && cd roder && make install",
   },
 ];
 
@@ -101,28 +95,44 @@ const workflowSteps = [
   },
 ];
 
-const screenshots = [
-  {
-    image: "/product/roder-cli/ghostty-roder-demo.png",
-    title: "Real build demo",
-    body: "Captured from Ghostty after a Roder run in `~/tmp/roder-cli-product-demo` created `index.html` and `styles.css`.",
-  },
-  {
+// Each shot is cropped in CSS to the terminal window (no black margin, no empty lower area).
+const shots = {
+  resume: {
     image: "/product/roder-cli/ghostty-resume.png",
-    title: "Resume saved work",
-    body: "The same thread reopens with the saved transcript, model, workspace, and input box ready for the next instruction.",
+    alt: "Roder terminal UI resuming a saved thread: the earlier transcript, the model and thread in the header, and the input box ready for the next instruction",
+    src: [2324, 1584],
+    crop: [113, 77, 2098, 1358],
   },
-  {
+  demo: {
+    image: "/product/roder-cli/ghostty-roder-demo.png",
+    alt: "Ghostty terminal after roder exec built a small static site, listing index.html and styles.css and printing the resume command",
+    src: [2324, 1584],
+    crop: [113, 77, 2098, 760],
+    title: "Real build demo",
+    body: "Captured from Ghostty after a Roder run in <code>~/tmp/roder-cli-product-demo</code> created <code>index.html</code> and <code>styles.css</code>.",
+  },
+  providers: {
     image: "/product/roder-cli/ghostty-providers.png",
+    alt: "Terminal output of roder auth status, roder media providers and roder exec --help",
+    src: [2236, 1496],
+    crop: [68, 52, 1420, 1100],
     title: "Provider and exec surfaces",
-    body: "Auth status, media providers, and `roder exec --help` are plain CLI surfaces for scripting and setup checks.",
+    body: "Auth status, media providers, and <code>roder exec --help</code> are plain CLI surfaces for scripting and setup checks.",
   },
-  {
+  appServer: {
     image: "/product/roder-cli/ghostty-app-server.png",
+    alt: "Terminal output of roder app-server and roder acp starting the JSON-RPC control plane",
+    src: [2236, 1496],
+    crop: [68, 52, 1420, 470],
     title: "Control plane",
-    body: "`roder app-server --listen stdio://` exposes the same runtime to trusted local clients and protocol adapters.",
+    body: "<code>roder app-server --listen stdio://</code> exposes the same runtime to trusted local clients and protocol adapters.",
   },
-];
+};
+const frameStyle = (shot: { crop: number[] }) => `aspect-ratio:${shot.crop[2]}/${shot.crop[3]}`;
+const imgStyle = (shot: { src: number[]; crop: number[] }) => {
+  const [x, y, w, h] = shot.crop;
+  return `width:${(shot.src[0] / w) * 100}%;left:${(-x / w) * 100}%;top:${(-y / h) * 100}%`;
+};
 
 const providers = [
   "OpenAI",
@@ -146,47 +156,50 @@ const providers = [
   description="Code, test and review from your terminal with Roder's open-source Rust harness: saved threads, model choice, delegated agents, worktrees and explicit tool policy."
   canonicalPath="/cli/"
 >
-  <div class="cli-page">
-    <section class="cli-hero">
-      <div class="cli-container cli-hero-grid">
+  <div class="product-page cli-page">
+    <section class="product-hero cli-hero" id="install">
+      <div class="product-container">
         <div class="cli-hero-copy">
-          <span class="cli-kicker">Roder CLI / Open-source agent harness</span>
           <h1>Build in your repo. Stay in your terminal.</h1>
-          <p>
+          <p class="product-lead">
             The terminal client for Roder's open-source Rust harness. Ask it to
             investigate, change code, run tests and review the diff, with a saved
             thread you can resume or fork.
           </p>
-          <div class="cli-actions" aria-label="Primary actions">
-            <a class="cli-button cli-button-primary" href="#install">Install the CLI</a>
-            <a class="cli-button cli-button-secondary" href="#workflow">See the workflow</a>
+          <div class="cli-hero-install">
+            <InstallCommand command={primaryInstall} label="Install the Roder CLI with npm" />
+            <p class="cli-hero-install-note">
+              Then run <code>roder auth login codex</code> and <code>roder</code> in your repo.
+              <a href="#first-run">First-run steps</a>
+            </p>
           </div>
-          <ul class="cli-hero-points" aria-label="Roder CLI highlights">
-            <li>Model choice with shared tools and thread state</li>
-            <li>Read-only review and owned agent worktrees</li>
-            <li>Interactive TUI, headless runs and ACP</li>
-          </ul>
+          <dl class="cli-other-installs">
+            {otherInstalls.map((item) => (
+              <div>
+                <dt>{item.title}</dt>
+                <dd><code>{item.command}</code></dd>
+              </div>
+            ))}
+          </dl>
           <p class="cli-product-links">
-            Prefer a visual workspace? <a href="/desktop/">Explore Desktop</a>.
-            Building a client? <a href="/harness/">Explore the harness</a>.
+            <a href="#workflow">See the workflow</a>
+            <a href="/desktop/">Explore Desktop</a>
+            <a href="/harness/">Build on the harness</a>
           </p>
         </div>
         <figure class="cli-hero-shot">
-          <img
-            src="/product/roder-cli/ghostty-roder-demo.png"
-            alt="Ghostty terminal showing Roder building a small Patchboard static site in a temporary repo"
-            width="1920"
-            height="1280"
-          />
-          <figcaption>
-            Real demo captured in Ghostty from `~/tmp/roder-cli-product-demo`.
-          </figcaption>
+          <div class="cli-shot-scroll" tabindex="0" role="group" aria-label="Terminal screenshot (scrolls sideways on small screens)">
+            <div class="cli-shot-frame" style={frameStyle(shots.resume)}>
+              <img src={shots.resume.image} alt={shots.resume.alt} style={imgStyle(shots.resume)} width={shots.resume.src[0]} height={shots.resume.src[1]} />
+            </div>
+          </div>
+          <figcaption>Real capture from Ghostty: <code>roder resume</code> reopens a saved thread with its transcript and model.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="cli-section" id="workflow">
-      <div class="cli-container">
+    <section class="product-section cli-section" id="workflow">
+      <div class="product-container">
         <div class="cli-section-head">
           <h2>From a question to a checked change.</h2>
           <p>
@@ -207,8 +220,8 @@ const providers = [
       </div>
     </section>
 
-    <section class="cli-section" id="features">
-      <div class="cli-container">
+    <section class="product-section cli-section" id="features">
+      <div class="product-container">
         <div class="cli-section-head">
           <h2>A workflow that survives the next turn.</h2>
           <p>
@@ -222,15 +235,15 @@ const providers = [
             <article class="feature-card">
               <h3>{feature.title}</h3>
               <p>{feature.body}</p>
-              <a class="cli-text-link" href={feature.href}>{feature.link}</a>
+              <a class="product-text-link" href={feature.href}>{feature.link}</a>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="cli-section screenshots-section" aria-labelledby="cli-screenshots-heading">
-      <div class="cli-container">
+    <section class="product-section cli-section screenshots-section" aria-labelledby="cli-screenshots-heading">
+      <div class="product-container">
         <div class="cli-section-head">
           <h2 id="cli-screenshots-heading">The terminal, as it runs.</h2>
           <p>
@@ -239,22 +252,31 @@ const providers = [
             not a simulated conversation.
           </p>
         </div>
+        <figure class="screenshot-card">
+          <div class="cli-shot-frame" style={frameStyle(shots.demo)}>
+            <img src={shots.demo.image} alt={shots.demo.alt} style={imgStyle(shots.demo)} loading="lazy" />
+          </div>
+          <figcaption><strong>{shots.demo.title}</strong> <span set:html={shots.demo.body} /></figcaption>
+        </figure>
         <div class="screenshot-grid">
-          {screenshots.map((shot) => (
-            <figure class="screenshot-card">
-              <img src={shot.image} alt={`${shot.title} screenshot`} loading="lazy" />
-              <figcaption>
-                <strong>{shot.title}</strong>
-                <span>{shot.body}</span>
-              </figcaption>
-            </figure>
-          ))}
+          <figure class="screenshot-card">
+            <div class="cli-shot-frame" style={frameStyle(shots.providers)}>
+              <img src={shots.providers.image} alt={shots.providers.alt} style={imgStyle(shots.providers)} loading="lazy" />
+            </div>
+            <figcaption><strong>{shots.providers.title}</strong> <span set:html={shots.providers.body} /></figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <div class="cli-shot-frame" style={frameStyle(shots.appServer)}>
+              <img src={shots.appServer.image} alt={shots.appServer.alt} style={imgStyle(shots.appServer)} loading="lazy" />
+            </div>
+            <figcaption><strong>{shots.appServer.title}</strong> <span set:html={shots.appServer.body} /></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="cli-section provider-section">
-      <div class="cli-container provider-layout">
+    <section class="product-section cli-section provider-section">
+      <div class="product-container provider-layout">
         <div>
           <h2>Choose the provider. Keep the workflow.</h2>
           <p>
@@ -266,7 +288,7 @@ const providers = [
           <div class="provider-list" aria-label="Supported provider examples">
             {providers.map((provider) => <span>{provider}</span>)}
           </div>
-          <a class="cli-text-link" href="/docs/providers/">Compare provider setup and capabilities</a>
+          <a class="product-text-link" href="/docs/providers/">Compare provider setup and capabilities</a>
         </div>
         <div class="config-panel">
           <h3>Custom provider example</h3>
@@ -280,8 +302,8 @@ base_url = "https://api.synthetic.new/openai/v1"`}</code></pre>
       </div>
     </section>
 
-    <section class="cli-section">
-      <div class="cli-container">
+    <section class="product-section cli-section">
+      <div class="product-container">
         <div class="cli-section-head">
           <h2>Work beyond the source file.</h2>
           <p>
@@ -294,15 +316,15 @@ base_url = "https://api.synthetic.new/openai/v1"`}</code></pre>
             <article class="feature-card">
               <h3>{feature.title}</h3>
               <p>{feature.body}</p>
-              <a class="cli-text-link" href={feature.href}>{feature.link}</a>
+              <a class="product-text-link" href={feature.href}>{feature.link}</a>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="cli-section workflow-section">
-      <div class="cli-container workflow-grid">
+    <section class="product-section cli-section workflow-section">
+      <div class="product-container workflow-grid">
         <div class="workflow-copy">
           <h2>Use the harness without the terminal UI.</h2>
           <p>
@@ -333,51 +355,35 @@ roder media providers`}</code></pre>
       </div>
     </section>
 
-    <section class="cli-install" id="install">
-      <div class="cli-container">
+    <section class="product-section cli-install" id="first-run">
+      <div class="product-container">
         <div class="cli-section-head">
-          <h2>Start with the CLI.</h2>
+          <h2>Connect a provider and open your repo.</h2>
           <p>
-            Choose npm, Homebrew, the release installer or a source build.
-            The quick-install script verifies the release archive's SHA-256
-            checksum and writes <code>roder</code> to <code>~/.local/bin</code>
-            unless you override the destination.
+            The install script verifies the release archive's SHA-256 checksum
+            and writes <code>roder</code> to <code>~/.local/bin</code> unless you
+            override the destination.
           </p>
         </div>
         <div class="install-layout">
-          <div class="install-commands">
-            {installCommands.map((item) => (
-              <article class="install-command">
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.note}</p>
-                </div>
-                <pre><code>{item.command}</code></pre>
-              </article>
-            ))}
-          </div>
-          <aside class="install-card" aria-label="First run with Codex">
-            <h3>First run with Codex</h3>
-            <ol>
-              <li><code>export PATH="$HOME/.local/bin:$PATH"</code></li>
-              <li><code>roder auth login codex</code></li>
-              <li><code>roder auth status</code></li>
-              <li><code>cd /path/to/your/repo</code></li>
-              <li><code>roder</code></li>
-            </ol>
-            <p>
-              Using another provider? <a href="/docs/providers/">Choose its authentication setup</a>.
-              See <a href="/docs/install/">installation details</a> for supported platforms.
-              Use <code>--config-dir /tmp/lab-roder</code> for a separate config
-              and thread store.
-            </p>
-          </aside>
+          <ol class="first-run-steps">
+            <li><InstallCommand command={'export PATH="$HOME/.local/bin:$PATH"'} label="Add the install directory to PATH" /></li>
+            <li><InstallCommand command="roder auth login codex" label="Sign in with Codex" /></li>
+            <li><InstallCommand command="roder auth status" label="Check authentication" /></li>
+            <li><InstallCommand command="cd /path/to/your/repo && roder" label="Start Roder in your repo" /></li>
+          </ol>
+          <p class="install-card-note">
+            Using another provider? <a href="/docs/providers/">Choose its authentication setup</a>.
+            See <a href="/docs/install/">installation details</a> for supported platforms.
+            Use <code>--config-dir /tmp/lab-roder</code> for a separate config
+            and thread store.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="cli-section cli-surface-section">
-      <div class="cli-container">
+    <section class="product-section cli-section cli-surface-section">
+      <div class="product-container">
         <div class="cli-section-head">
           <h2>One harness. Choose how you work.</h2>
           <p>
@@ -390,24 +396,24 @@ roder media providers`}</code></pre>
           <article class="feature-card">
             <h3>CLI</h3>
             <p>Stay close to your editor, shell and repo. Work interactively or run a task from a script.</p>
-            <a class="cli-text-link" href="/docs/tui/">Learn the terminal controls</a>
+            <a class="product-text-link" href="/docs/tui/">Learn the terminal controls</a>
           </article>
           <article class="feature-card">
             <h3>Desktop</h3>
             <p>Manage projects and threads in a visual workspace with file, diff, terminal and browser panels.</p>
-            <a class="cli-text-link" href="/desktop/">Explore Roder Desktop</a>
+            <a class="product-text-link" href="/desktop/">Explore Roder Desktop</a>
           </article>
           <article class="feature-card">
             <h3>Harness</h3>
             <p>Build on the Rust runtime, extensions and client protocols that power Roder's product surfaces.</p>
-            <a class="cli-text-link" href="/harness/">Explore the open harness</a>
+            <a class="product-text-link" href="/harness/">Explore the open harness</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="cli-final">
-      <div class="cli-container cli-final-inner">
+    <section class="product-section cli-final">
+      <div class="product-container cli-final-inner">
         <div>
           <h2>Give your next change a thread.</h2>
           <p>
@@ -415,7 +421,7 @@ roder media providers`}</code></pre>
             Start with a question, a bug or a patch you want reviewed.
           </p>
         </div>
-        <a class="cli-button cli-button-primary" href="#install">Install the CLI</a>
+        <a class="product-button product-button-primary" href="#install">Install the CLI</a>
       </div>
     </section>
   </div>

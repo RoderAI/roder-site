@@ -1,0 +1,71 @@
+/* Changelog pages (CLI + Desktop). Loaded after global.css; same container edges as the rest of the site. */
+.changelog-hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0 2.25rem; border-bottom: 1px solid var(--border); }
+.changelog-hero .changelog-hero__inner,
+.changelog-page.container,
+.changelog-article.container {
+  width: min(var(--page-max), calc(100% - 2 * var(--page-gutter)));
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.changelog-hero__inner { align-items: end; }
+
+.changelog-hero h1,
+.changelog-article__header h1 {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  margin: 0 0 1.25rem;
+  text-wrap: balance;
+}
+.changelog-article__header h1 { max-width: 34ch; font-size: clamp(2rem, 3.8vw, 2.9rem); line-height: 1.1; margin: 0; }
+.changelog-hero p { max-width: 65ch; font-size: 1.08rem; line-height: 1.65; margin: 1.25rem 0 0; }
+.changelog-article__header p { max-width: 65ch; }
+
+/* Switch sits under the title, as a quiet segmented control. */
+.changelog-switch { margin: 0; font-family: var(--sans); font-size: .9rem; font-weight: 600; border-radius: 8px; }
+.changelog-switch a { padding: .35rem .95rem; border-radius: 6px; }
+.changelog-switch a[aria-current="page"] { background: var(--graphite); color: #fff; }
+.changelog-switch a:focus-visible,
+.changelog-feature a:focus-visible,
+.changelog-entry a:focus-visible,
+.changelog-pagination a:focus-visible,
+.changelog-release-card a:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+.changelog-release-card { border-radius: 10px; background: #fff; }
+.changelog-release-card strong { font-size: 1.9rem; }
+.changelog-release-card a { font-weight: 600; }
+
+.changelog-feature, .changelog-entry { border-radius: 10px; background: #fff; }
+.changelog-feature h2, .changelog-entry h2,
+.changelog-article__body h2 {
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+  border: 0;
+  padding: 0;
+  text-wrap: balance;
+}
+.changelog-feature h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.changelog-entry h2 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
+.changelog-feature p, .changelog-entry p { max-width: 65ch; }
+.changelog-feature h2 a:hover, .changelog-entry h2 a:hover { text-decoration: underline; text-underline-offset: .12em; }
+
+.release-meta { text-transform: none; font-size: .8rem; color: var(--fg-muted); }
+.release-actions { font-family: var(--sans); font-size: .92rem; font-weight: 600; }
+
+.changelog-article__body { max-width: 65ch; }
+.changelog-article__body h2 { font-size: 1.5rem; margin: 2.2rem 0 .6rem; }
+.changelog-article__body h3 { font-family: var(--sans); letter-spacing: -.025em; }
+.changelog-article__footer a { font-weight: 600; }
+.changelog-pagination a { border-radius: 10px; background: #fff; color: var(--fg); font-weight: 600; }
+.changelog-pagination a:hover { border-color: var(--teal); text-decoration: none; }
+.changelog-pagination span { text-transform: none; font-size: .8rem; font-weight: 500; }
+.breadcrumb-link { font-family: var(--sans); font-size: .92rem; font-weight: 600; }
+
+@media (max-width: 560px) {
+  .changelog-article__header h1 { font-size: 2.1rem; }
+}

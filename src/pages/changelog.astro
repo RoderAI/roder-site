@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import ChangelogSwitch from "../components/ChangelogSwitch.astro";
 import Layout from "../layouts/Layout.astro";
 import { changelogUrl, formatReleaseDate, sortChangelog, versionLabel } from "../lib/changelog";
+import "../styles/changelog.css";
 
 const entries = sortChangelog(await getCollection("changelog"));
 const [latest, ...olderEntries] = entries;
@@ -15,9 +16,8 @@ const [latest, ...olderEntries] = entries;
   <section class="changelog-hero">
     <div class="container changelog-hero__inner">
       <div>
-        <ChangelogSwitch current="cli" />
-        <div class="eyebrow">Roder CLI releases</div>
         <h1>Changelog</h1>
+        <ChangelogSwitch current="cli" />
         <p>
           User-facing notes for the <code>roder</code> command-line interface. These entries
           are based on the <a href="https://github.com/RoderAI/roder/releases" rel="noopener">GitHub releases</a>

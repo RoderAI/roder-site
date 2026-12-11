@@ -26,7 +26,6 @@ const lf100k = applyPatchBenchmark.workloads[1];
     <BenchmarksNav current="overview" />
 
     <header class="bench-heading">
-      <p class="bench-kicker">Roder / Benchmarks</p>
       <h1 id="benchmarks-title">Benchmarks</h1>
       <p class="bench-dek">
         Current measurements across three layers of Roder: desktop responsiveness, memory, and token efficiency on ADEMark v2; autonomous coding capability on Terminal-Bench 4.1; and real-file disk execution on <code>apply_patch</code>.
@@ -36,8 +35,8 @@ const lf100k = applyPatchBenchmark.workloads[1];
     <div class="bench-cards">
       <a class="bench-suite-card featured" href="/benchmarks/ademark-v2/">
         <div>
-          <p class="bench-suite-eyebrow">Desktop ADE · ADEMark v2 · {RODER_ADEMARK_VERSION} (roder {RODER_CLI_ADEMARK_VERSION})</p>
           <h2>Roder Desktop vs. 15 ADEs on ADEMark v2</h2>
+          <p class="bench-suite-meta">Desktop · Roder Desktop {RODER_ADEMARK_VERSION} (roder {RODER_CLI_ADEMARK_VERSION})</p>
           <p>
             Scored by ADEMark's medal rule on Claude Opus 5.5 (<code>effort: high</code>) across 12 Speed, Weight, and Token tests. Roder Desktop places #1 overall raw ({roderRaw.t1} firsts, {roderRaw.t2} top-third, 0 middle or bottom third) and #1 after Bare-CLI host normalization ({RODER_NORMALIZED.t1} firsts, {RODER_NORMALIZED.t2} top-third, 0 middle or bottom third), with 6/6 repo-rule compliance and passing C3/C4 reliability checks.
           </p>
@@ -65,8 +64,8 @@ const lf100k = applyPatchBenchmark.workloads[1];
 
       <a class="bench-suite-card featured" href="/benchmarks/terminal-bench/">
         <div>
-          <p class="bench-suite-eyebrow">Agent capability · Harbor {TERMINAL_BENCH_SOURCE.harborVersion} · {TERMINAL_BENCH_SOURCE.suiteName} · 63-trial SHA-256 proofs</p>
           <h2>Roder CLI places #{TERMINAL_BENCH_HEADLINE.rank} on Terminal-Bench 4.1</h2>
+          <p class="bench-suite-meta">Agent capability · Harbor {TERMINAL_BENCH_SOURCE.harborVersion} · 63 tasks</p>
           <p>
             Full 63-task Harbor evaluation of Roder CLI (<code>roder {TERMINAL_BENCH_SOURCE.roderVersion}</code>) in <code>{TERMINAL_BENCH_SOURCE.model}</code> (<code>{TERMINAL_BENCH_SOURCE.reasoning}</code>), scoring {TERMINAL_BENCH_HEADLINE.percent.toFixed(1)}% ({TERMINAL_BENCH_HEADLINE.passes}/{TERMINAL_BENCH_HEADLINE.trials} passed, 0 safety blocks) — ahead of Copilot Fusion (71.2%) on the Terminal-Bench 4.1 leaderboard, backed by 274 SHA-256 artifact digests and reproducible Harbor configs.
           </p>
@@ -94,8 +93,8 @@ const lf100k = applyPatchBenchmark.workloads[1];
 
       <a class="bench-suite-card" href="/benchmarks/apply-patch/">
         <div>
-          <p class="bench-suite-eyebrow">Filesystem tools · Rust 1.99.1 · NVMe Btrfs</p>
           <h2>apply_patch executor vs. Codex CLI</h2>
+          <p class="bench-suite-meta">Filesystem tools · Rust 1.99.1 · NVMe Btrfs</p>
           <p>
             Subprocess-timed disk workloads comparing Roder's Rust <code>apply_patch</code> executor against the first-party Codex CLI binary across five real-file workloads, warm and after cache eviction, verified byte-for-byte across 1,080 runs.
           </p>

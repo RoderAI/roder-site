@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import HarnessStack from "../components/HarnessStack.astro";
+import InstallCommand from "../components/ui/InstallCommand.astro";
 import "../styles/product.css";
 import "../styles/harness.css";
 
@@ -46,24 +47,21 @@ const extensionPoints = [
 const integrationPaths = [
   {
     title: "Build a client",
-    body: "Use the app server to start turns, stream events, answer approvals, and read thread history. The TypeScript SDK offers a client integration path.",
+    body: "Use the app server to start turns, stream events, answer approvals, and read thread history.",
     href: "/docs/app-server/",
     link: "App-server protocol",
-    tag: "JSON-RPC / SDK",
   },
   {
     title: "Add capabilities",
-    body: "Implement extension contracts in Rust, attach MCP tools, or connect a process extension over stdio. Keep your integration at the boundary it needs.",
+    body: "Implement extension contracts in Rust, attach MCP tools, or connect a process extension over stdio.",
     href: "/docs/extensibility/",
     link: "Extension model",
-    tag: "Rust / MCP / processes",
   },
   {
     title: "Run and evaluate",
-    body: "Start from the CLI for headless work, connect an ACP-compatible editor, or use the evaluation harness and its run artifacts to inspect behavior.",
+    body: "Start from the CLI for headless work, connect an ACP-compatible editor, or use the evaluation harness.",
     href: "/docs/evals/",
     link: "Evaluation setup",
-    tag: "CLI / ACP / evals",
   },
 ];
 ---
@@ -76,9 +74,8 @@ const integrationPaths = [
 >
   <div class="product-page harness-page">
     <section class="product-container product-hero harness-hero">
-      <div>
-        <p class="product-kicker">The Roder harness</p>
-        <h1>Build the agent.<br />Reuse the harness<span class="product-accent">.</span></h1>
+      <div class="harness-hero-copy">
+        <h1>Build the agent. Reuse the harness.</h1>
         <p class="product-lead">
           An open Rust runtime for the work between a model request and a
           completed agent task.
@@ -89,8 +86,8 @@ const integrationPaths = [
           capabilities.
         </p>
         <div class="product-actions">
-          <a class="product-button product-button-primary" href="/docs/install/">Run the harness <span aria-hidden="true">→</span></a>
-          <a class="product-button" href="#build">Build on Roder <span aria-hidden="true">↓</span></a>
+          <a class="product-button product-button-primary" href="/docs/install/">Run the harness</a>
+          <a class="product-text-link" href="#build">Build on Roder</a>
         </div>
         <p class="product-fineprint"><a href="https://github.com/RoderAI/roder" rel="noopener">MIT-licensed open source on GitHub</a>. A runtime, not a hosted inference subscription.</p>
       </div>
@@ -99,9 +96,9 @@ const integrationPaths = [
       </div>
     </section>
 
-    <section class="harness-definition">
-      <div class="product-container">
-        <p class="product-kicker">What is a harness?</p>
+    <section class="product-container harness-definition" aria-labelledby="harness-definition-heading">
+      <div>
+        <h2 id="harness-definition-heading">What is a harness?</h2>
         <p>
           The model decides what to try next. The harness supplies context, routes
           tool calls, applies policy, records results, and keeps the task moving
@@ -113,8 +110,7 @@ const integrationPaths = [
 
     <section class="product-container product-section" aria-labelledby="runtime-work">
       <div class="product-section-heading">
-        <p class="product-kicker">Runtime responsibilities</p>
-        <h2 id="runtime-work">The parts you would otherwise<br />have to wire together.</h2>
+        <h2 id="runtime-work">The parts you would otherwise have to wire together.</h2>
         <p>
           Start with a coding-agent runtime, then choose which providers, tools,
           and storage your distribution includes.
@@ -140,8 +136,7 @@ const integrationPaths = [
     <section class="harness-extension-band">
       <div class="product-container product-section harness-extension-grid">
         <div class="product-section-heading">
-          <p class="product-kicker">Extension-first</p>
-          <h2>Choose what surrounds<br />the core.</h2>
+          <h2>Choose what surrounds the core.</h2>
           <p>
             The core owns lifecycle and event semantics. Extensions provide the
             integrations. You can change those integrations without making the
@@ -163,19 +158,17 @@ const integrationPaths = [
 
     <section class="product-container product-section" id="build" aria-labelledby="build-heading">
       <div class="product-section-heading">
-        <p class="product-kicker">Integration paths</p>
-        <h2 id="build-heading">Bring the part that makes<br />your agent yours.</h2>
+        <h2 id="build-heading">Bring the part that makes your agent yours.</h2>
       </div>
-      <div class="harness-build-grid">
+      <ul class="harness-build-list">
         {integrationPaths.map((path) => (
-          <article>
-            <span class="product-index">{path.tag}</span>
+          <li>
             <h3>{path.title}</h3>
             <p>{path.body}</p>
             <a class="product-text-link" href={path.href}>{path.link} <span aria-hidden="true">→</span></a>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
       <div class="harness-quickstart">
         <div>
           <h3>Start with the distribution.</h3>
@@ -185,8 +178,10 @@ const integrationPaths = [
           </p>
           <a class="product-text-link" href="/docs/install/">Installation and authentication <span aria-hidden="true">→</span></a>
         </div>
-        <pre aria-label="Install Roder and start the app server"><code>{`npm install -g @roderai/roder
-roder app-server`}</code></pre>
+        <div class="harness-quickstart-commands">
+          <InstallCommand command="npm install -g @roderai/roder" label="Install the Roder CLI" />
+          <InstallCommand command="roder app-server" label="Start the app server" />
+        </div>
       </div>
       <p class="product-fineprint">
         The app server speaks JSON-RPC over stdio; it is not an HTTP chat endpoint.
@@ -199,8 +194,7 @@ roder app-server`}</code></pre>
     <section class="harness-client-band">
       <div class="product-container product-section harness-client-grid">
         <div>
-          <p class="product-kicker">Use the harness today</p>
-          <h2>You do not need to build<br />a client to use Roder.</h2>
+          <h2>You do not need to build a client to use Roder.</h2>
           <p>
             Desktop adds project threads, workspace panels, local issues, and
             Roders around the harness. The CLI keeps coding work in
@@ -208,8 +202,8 @@ roder app-server`}</code></pre>
             integrating it into your own product.
           </p>
           <div class="product-actions">
-            <a class="product-button product-button-primary" href="/desktop/">Explore Desktop <span aria-hidden="true">↗</span></a>
-            <a class="product-button" href="/cli/">See the CLI <span aria-hidden="true">→</span></a>
+            <a class="product-button product-button-primary" href="/desktop/">Explore Desktop</a>
+            <a class="product-button" href="/cli/">See the CLI</a>
           </div>
         </div>
         <aside>

@@ -4,6 +4,7 @@ import ArchitectureExplorer from "../components/ArchitectureExplorer.astro";
 import ExtensionKernelDiagram from "../components/ExtensionKernelDiagram.astro";
 import TurnFlowDiagram from "../components/TurnFlowDiagram.astro";
 import "../styles/diagrams.css";
+import "../styles/mission.css";
 
 const principles = [
   "Keep the core small and strict. The runtime owns lifecycle ordering, cancellation, capability enforcement, and event semantics.",
@@ -42,43 +43,44 @@ const roadmap = [
   title="Roder Mission"
   description="Roder's mission: reusable Rust infrastructure for teams building, evaluating, and embedding coding agents."
 >
-  <section class="container paper-page">
-    <header class="paper-hero">
-      <div>
-        <div class="eyebrow-line">Roder mission / June 2026</div>
-        <h1>Roder</h1>
-        <p class="paper-subtitle">Reusable runtime infrastructure for coding agents</p>
-        <p class="paper-kicker">
+  <section class="mission-page">
+    <header class="mission-hero">
+      <div class="mission-hero-copy">
+        <h1>Reusable runtime infrastructure for coding agents</h1>
+        <p class="mission-lead">
           Roder exists so teams can build serious coding agents without rebuilding the
           runtime layer: tools, policy, providers, state, events, replay, and clients.
         </p>
+        <p class="mission-date">Mission statement, June 2026</p>
       </div>
-      <img src="/roder-icon.png" alt="Roder icon" />
+      <img src="/roder-icon.png" alt="Roder icon" width="96" height="96" />
     </header>
 
-    <article class="paper-content">
-      <p class="paper-lede">
+    <article class="mission-content">
+      <p class="mission-intro">
         Roder is not another sealed coding assistant. It is the runtime beneath coding
         assistants, eval runners, RL environments, internal automation, and domain-specific
         agent products. The mission is to turn the common hard parts of agent execution into
         shared, inspectable, extensible Rust infrastructure.
       </p>
 
-      <nav class="paper-toc" aria-label="Mission sections">
-        <a href="#abstract">Short version</a>
-        <a href="#why">Why Roder exists</a>
-        <a href="#mission">Mission</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#extensions">Extensions</a>
-        <a href="#inference">Inference</a>
-        <a href="#context">Context</a>
-        <a href="#tools">Tools and safety</a>
-        <a href="#sessions">Sessions</a>
-        <a href="#control-plane">Control plane</a>
-        <a href="#research">Research and RL</a>
-        <a href="#governance">Governance</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#closing">Closing</a>
+      <nav class="mission-toc" aria-label="Mission sections">
+        <ol>
+          <li><a href="#abstract">Short version</a></li>
+          <li><a href="#why">Why Roder exists</a></li>
+          <li><a href="#mission">Mission</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#extensions">Extensions</a></li>
+          <li><a href="#inference">Inference</a></li>
+          <li><a href="#context">Context</a></li>
+          <li><a href="#tools">Tools and safety</a></li>
+          <li><a href="#sessions">Sessions</a></li>
+          <li><a href="#control-plane">Control plane</a></li>
+          <li><a href="#research">Research and RL</a></li>
+          <li><a href="#governance">Governance</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#closing">Closing</a></li>
+        </ol>
       </nav>
 
       <h2 id="abstract">1. Short version</h2>

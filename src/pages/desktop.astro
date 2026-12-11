@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import DesktopWorkflows from "../components/DesktopWorkflows.astro";
+import "../styles/product.css";
 import "../styles/roder-desktop.css";
 import "../styles/desktop-product.css";
 import {
@@ -90,20 +91,19 @@ const providers = [
   description="Run the Roder harness in a local desktop workspace. Choose providers, follow delegated work, inspect code and browser evidence, and give ongoing project work a Roder."
   canonicalPath="/desktop/"
 >
-  <div class="desktop-page desktop-product">
-    <section class="desktop-hero">
-      <div class="desktop-container desktop-hero-grid">
+  <div class="product-page desktop-page desktop-product">
+    <section class="product-hero desktop-hero">
+      <div class="product-container">
         <div class="desktop-hero-copy">
-          <p class="desktop-product-eyebrow">Roder Desktop / your local agent workspace</p>
-          <h1>A workspace<br />for <span>coding agents.</span></h1>
-          <p>
+          <h1>A workspace for coding agents.</h1>
+          <p class="product-lead">
             Give coding agents a project, then stay close to what they do.
             Follow delegated work, inspect changed files, and check the result
             in a terminal or browser beside the conversation.
           </p>
-          <div class="desktop-actions" aria-label="Primary actions">
+          <div class="product-actions desktop-hero-actions">
             <a
-              class="desktop-button desktop-button-primary"
+              class="product-button product-button-primary"
               id="desktop-primary-download"
               data-download
               data-download-surface="hero"
@@ -116,15 +116,8 @@ const providers = [
             >
               {defaultPrimary.label}
             </a>
-            <a class="desktop-button desktop-button-secondary" href="#install">
-              Platforms &amp; install
-            </a>
-            <a
-              class="desktop-button desktop-button-secondary"
-              href="/docs/desktop/"
-            >
-              Explore the guide
-            </a>
+            <a class="product-text-link" id="desktop-alt-platform" href="#download">Also for Windows</a>
+            <a class="product-text-link" href="/docs/desktop/">Read the guide</a>
           </div>
           <p
             class="desktop-download-meta"
@@ -133,31 +126,25 @@ const providers = [
           >
             Latest {versionLabel} · macOS DMG or Windows installer · one click
           </p>
-          <ul class="desktop-hero-points" aria-label="Roder Desktop highlights">
-            <li>Choose your inference provider and model</li>
-            <li>Keep project threads and history on your machine</li>
-            <li>Built on the same Rust harness as the CLI</li>
-          </ul>
         </div>
         <figure class="desktop-hero-shot">
           <img
-            src={`${productImageBase}/desktop-new-agent.png`}
-            alt="Roder Desktop start screen with project-grouped threads, Start a new agent pane, and a high-reasoning model selection"
+            src={`${productImageBase}/desktop-subagents-panel.png`}
+            alt="Roder Desktop showing project-grouped threads, a transcript of finished subagent results, and the composer with model and reasoning controls"
             width="2880"
             height="1880"
           />
           <figcaption>
-            A real Roder Desktop workspace: projects, saved threads, and the agent composer.
+            A real Roder Desktop workspace: projects, saved threads, delegated agent results, and the composer.
           </figcaption>
         </figure>
       </div>
     </section>
 
     <section class="desktop-product-foundation" aria-labelledby="desktop-foundation-heading">
-      <div class="desktop-container desktop-product-foundation-grid">
+      <div class="product-container desktop-product-foundation-grid">
         <div>
-          <p class="desktop-product-eyebrow">One harness. A desktop built around it.</p>
-          <h2 id="desktop-foundation-heading">A workspace for the whole agent loop.</h2>
+          <h2 id="desktop-foundation-heading">One harness, with a desktop built around it.</h2>
         </div>
         <div>
           <p>
@@ -170,19 +157,18 @@ const providers = [
             Use Desktop when you want the conversation and the work side by side.
             Both build on Roder; Desktop ships its own versioned harness.
           </p>
-          <a class="desktop-product-link" href="/harness/">Meet the harness behind Desktop <span aria-hidden="true">&rarr;</span></a>
+          <a class="product-text-link" href="/harness/">Meet the harness behind Desktop <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
 
     <DesktopWorkflows />
 
-    <section class="desktop-section desktop-product-providers" aria-labelledby="desktop-providers-heading">
-      <div class="desktop-container">
+    <section class="product-section desktop-product-providers" aria-labelledby="desktop-providers-heading">
+      <div class="product-container">
         <div class="desktop-product-provider-grid">
           <div>
-            <p class="desktop-product-eyebrow">Provider choice, without changing your workspace</p>
-            <h2 id="desktop-providers-heading">Choose the model.<br />Keep the project.</h2>
+            <h2 id="desktop-providers-heading">Choose the model. Keep the project.</h2>
             <p>
               Connect your accounts in Settings. Choose from the model catalog
               exposed by the harness, with reasoning controls where supported.
@@ -196,7 +182,7 @@ const providers = [
               accounts and charges are separate; a local workspace does not mean
               the model runs locally.
             </p>
-            <a class="desktop-product-link" href="/docs/providers/">Find your provider <span aria-hidden="true">&rarr;</span></a>
+            <a class="product-text-link" href="/docs/providers/">Find your provider <span aria-hidden="true">&rarr;</span></a>
           </div>
           <figure class="desktop-screenshot-card">
             <img
@@ -216,16 +202,15 @@ const providers = [
             from the composer. Add files, sketches, or voice input, and choose
             plan mode before work begins.
           </p>
-          <a class="desktop-product-link" href="/docs/workflows/">Skills, MCP &amp; workflows <span aria-hidden="true">&rarr;</span></a>
+          <a class="product-text-link" href="/docs/workflows/">Skills, MCP &amp; workflows <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
 
-    <section class="desktop-install" id="install">
-      <div class="desktop-container">
+    <section class="product-section desktop-install" id="download">
+      <div class="product-container">
         <div class="desktop-section-head">
-          <p class="desktop-product-eyebrow">Start with a project</p>
-          <h2>Install. Connect a provider. Open a repo.</h2>
+          <h2 id="install">Install. Connect a provider. Open a repo.</h2>
           <p>
             Pick your platform. macOS builds are signed and notarized; Windows ships a
             Squirrel x64 installer. Desktop source is on <a href="https://github.com/RoderAI/roder-desktop" rel="noopener">GitHub</a>.
@@ -242,7 +227,7 @@ const providers = [
                   <p class="desktop-download-file">{item.fileName}</p>
                 </div>
                 <a
-                  class="desktop-button desktop-button-primary"
+                  class="product-button product-button-primary"
                   data-download
                   data-download-surface="platform_card"
                   data-download-platform={item.id}
@@ -308,17 +293,17 @@ const providers = [
       </div>
     </section>
 
-    <section class="desktop-final">
-      <div class="desktop-container desktop-final-inner">
+    <section class="product-section desktop-final">
+      <div class="product-container desktop-final-inner">
         <div>
-          <h2>Bring a project.<br />Stay with the work.</h2>
+          <h2>Bring a project. Stay with the work.</h2>
           <p>
             Start a thread, choose a model, and keep the tools you need beside it.
             The <a href="/docs/desktop/">Desktop guide</a> walks through your first project.
           </p>
         </div>
         <a
-          class="desktop-button desktop-button-primary"
+          class="product-button product-button-primary"
           id="desktop-final-download"
           data-download
           data-download-surface="final_cta"
@@ -371,6 +356,9 @@ const providers = [
     document
       .querySelectorAll<HTMLAnchorElement>("#desktop-primary-download, #desktop-final-download")
       .forEach((anchor) => applyPrimaryDownload(anchor, platform));
+
+    const altPlatform = document.getElementById("desktop-alt-platform");
+    if (altPlatform) altPlatform.textContent = platform === "windows" ? "Also for Mac" : "Also for Windows";
 
     const meta = document.getElementById("desktop-download-meta");
     if (meta) {

@@ -11,7 +11,6 @@ const [latest, ...posts] = await getBlogPosts();
 <Layout title={BLOG_TITLE} description={BLOG_DESCRIPTION} canonicalPath="/blog/">
   <section class="blog-shell blog-index" aria-labelledby="blog-title">
     <header class="blog-heading">
-      <p class="blog-kicker">Roder / Engineering</p>
       <h1 id="blog-title">Roder Blog</h1>
       <p class="blog-dek">Benchmarks, design decisions, and lessons from building an open coding-agent harness.</p>
       <a class="blog-feed" href={BLOG_FEED}>RSS feed <span aria-hidden="true">↗</span></a>

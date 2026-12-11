@@ -1,64 +1,31 @@
 ---
-import { buildSeo, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_NAME } from "../lib/seo";
-
-const seo = buildSeo({
-  title: "Talk to the Roder devs",
-  description: "Contact the Roder team about agent runtime infrastructure, evals, and product work.",
-  pathname: Astro.url.pathname,
-  image: "/og/contact.png",
-});
+import Layout from "../layouts/Layout.astro";
+import "../styles/contact.css";
 ---
 
-<html>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-    <meta name="description" content={seo.description} />
-    <link rel="canonical" href={seo.canonicalUrl} />
-    <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:type" content={seo.type} />
-    <meta property="og:title" content={seo.title} />
-    <meta property="og:description" content={seo.description} />
-    <meta property="og:url" content={seo.canonicalUrl} />
-    <meta property="og:image" content={seo.imageUrl} />
-    <meta property="og:image:secure_url" content={seo.imageUrl} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
-    <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
-    <meta property="og:image:alt" content={seo.imageAlt} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={seo.title} />
-    <meta name="twitter:description" content={seo.description} />
-    <meta name="twitter:image" content={seo.imageUrl} />
-    <meta name="twitter:image:alt" content={seo.imageAlt} />
-    <title>{seo.title}</title>
-    <script async src="https://tally.so/widgets/embed.js"></script>
-    <style type="text/css">
-      html {
-        margin: 0;
-        height: 100%;
-        overflow: hidden;
-      }
-
-      iframe {
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        border: 0;
-      }
-    </style>
-  </head>
-  <body>
-    <iframe
-      data-tally-src="https://tally.so/r/gDk8XD?transparentBackground=1"
-      width="100%"
-      height="100%"
-      frameborder="0"
-      marginheight="0"
-      marginwidth="0"
-      title="Talk to the Roder devs"
-    ></iframe>
-  </body>
-</html>
+<Layout
+  title="Talk to the Roder devs"
+  description="Contact the Roder team about agent runtime infrastructure, evals, and product work."
+  canonicalPath="/contact/"
+  image="/og/contact.png"
+>
+  <section class="contact-page" aria-labelledby="contact-title">
+    <h1 id="contact-title">Talk to the Roder devs</h1>
+    <p class="contact-lead">
+      Contact the Roder team about agent runtime infrastructure, evals, and product work.
+    </p>
+    <div class="contact-form-frame">
+      <iframe
+        data-tally-src="https://tally.so/r/gDk8XD?transparentBackground=1&dynamicHeight=1&hideTitle=1"
+        loading="lazy"
+        width="100%"
+        height="480"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="Talk to the Roder devs"
+      ></iframe>
+    </div>
+  </section>
+  <script is:inline async src="https://tally.so/widgets/embed.js"></script>
+</Layout>

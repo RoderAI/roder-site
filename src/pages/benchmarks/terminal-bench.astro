@@ -21,49 +21,18 @@ import "../../styles/benchmarks.css";
     <BenchmarksNav current="terminal-bench" />
 
     <header class="bench-heading">
-      <p class="bench-kicker">Benchmarks / Agent capability</p>
       <h1 id="tbench-title">Terminal-Bench 4.1</h1>
       <p class="bench-dek">
         Roder CLI places <strong>#{TERMINAL_BENCH_HEADLINE.rank} overall</strong> on Terminal-Bench 4.1 at <strong>{TERMINAL_BENCH_HEADLINE.percent.toFixed(1)}%</strong> ({TERMINAL_BENCH_HEADLINE.passes} of {TERMINAL_BENCH_HEADLINE.trials} tasks passed) running <code>{TERMINAL_BENCH_SOURCE.model}</code> with <code>{TERMINAL_BENCH_SOURCE.reasoning}</code> reasoning.
       </p>
-      <p class="bench-meta">
-        <span>roder {TERMINAL_BENCH_SOURCE.roderVersion}</span>
-        <span>Harbor {TERMINAL_BENCH_SOURCE.harborVersion}</span>
-        <span>{TERMINAL_BENCH_SOURCE.suiteName}</span>
-        <span>{TERMINAL_BENCH_SOURCE.model} ({TERMINAL_BENCH_SOURCE.reasoning})</span>
-        <span>Updated {TERMINAL_BENCH_SOURCE.updatedAt}</span>
-      </p>
     </header>
-
-    <div class="bench-stat-strip" aria-label="Terminal-Bench 4.1 headline metrics">
-      <div class="bench-stat">
-        <strong>#{TERMINAL_BENCH_HEADLINE.rank}</strong>
-        <span>Overall standing</span>
-        <small>Terminal-Bench 4.1 leaderboard</small>
-      </div>
-      <div class="bench-stat">
-        <strong>{TERMINAL_BENCH_HEADLINE.percent.toFixed(1)}%</strong>
-        <span>Tasks passed</span>
-        <small>{TERMINAL_BENCH_HEADLINE.passes} of {TERMINAL_BENCH_HEADLINE.trials} graded ({TERMINAL_BENCH_HEADLINE.exactPercent}%)</small>
-      </div>
-      <div class="bench-stat">
-        <strong>100%</strong>
-        <span>Graded &amp; ATIF-v1.8</span>
-        <small>{TERMINAL_BENCH_HEADLINE.trials} of {TERMINAL_BENCH_HEADLINE.trials} verified, {TERMINAL_BENCH_HEADLINE.safetyBlocks} safety blocks</small>
-      </div>
-      <div class="bench-stat">
-        <strong>{TERMINAL_BENCH_HEADLINE.eventLogTotalMb} MB</strong>
-        <span>Total O(N) event logs</span>
-        <small>{TERMINAL_BENCH_HEADLINE.eventLogRangeMb} across all {TERMINAL_BENCH_HEADLINE.trials} tasks</small>
-      </div>
-    </div>
 
     <TerminalBenchFigure />
 
     <div class="bench-prose">
       <h2>Standing and methodology</h2>
       <p>
-        Against the published <a href={TERMINAL_BENCH_SOURCE.leaderboardUrl} rel="noopener noreferrer">{TERMINAL_BENCH_SOURCE.leaderboardLabel}</a>, Roder CLI (<code>roder {TERMINAL_BENCH_SOURCE.roderVersion}</code>) scores <strong>{TERMINAL_BENCH_HEADLINE.percent.toFixed(1)}%</strong> ({TERMINAL_BENCH_HEADLINE.passes} of {TERMINAL_BENCH_HEADLINE.trials} tasks passed, {TERMINAL_BENCH_HEADLINE.exactPercent}%) on <code>{TERMINAL_BENCH_SOURCE.dataset}</code>, placing <strong>#{TERMINAL_BENCH_HEADLINE.rank} overall</strong> ahead of {TERMINAL_BENCH_HEADLINE.leaderboardTop.name} ({TERMINAL_BENCH_HEADLINE.leaderboardTop.scorePercent}%), {TERMINAL_BENCH_HEADLINE.leaderboardSecond.name} ({TERMINAL_BENCH_HEADLINE.leaderboardSecond.scorePercent}%), Gemini 4 Carbon (64.5%), GPT-6.2 Astra (62.1%), and Codex CLI on GPT-6.2 Sol (61.5%).
+        On <code>{TERMINAL_BENCH_SOURCE.dataset}</code>, Roder CLI (<code>roder {TERMINAL_BENCH_SOURCE.roderVersion}</code>) finishes ahead of {TERMINAL_BENCH_HEADLINE.leaderboardTop.name} ({TERMINAL_BENCH_HEADLINE.leaderboardTop.scorePercent}%), {TERMINAL_BENCH_HEADLINE.leaderboardSecond.name} ({TERMINAL_BENCH_HEADLINE.leaderboardSecond.scorePercent}%), Gemini 4 Carbon (64.5%), GPT-6.2 Astra (62.1%), and Codex CLI on GPT-6.2 Sol (61.5%) on the published <a href={TERMINAL_BENCH_SOURCE.leaderboardUrl} rel="noopener noreferrer">{TERMINAL_BENCH_SOURCE.leaderboardLabel}</a>; the exact score is {TERMINAL_BENCH_HEADLINE.exactPercent}%.
       </p>
       <p>
         Every task reached 100% graded coverage under the official Terminal-Bench 4.1 verifiers with zero exceptions and zero safety-block losses: 50 non-compose tasks ran on Blaxel Cloud (37/50 passed, 74.0%), 11 multi-container Docker Compose service tasks ran on local Docker (8/11 passed, 72.7%), and 2 oversized single-container images ran on local Docker (1/2 passed, 50.0%).

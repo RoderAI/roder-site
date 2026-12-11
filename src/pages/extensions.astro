@@ -40,7 +40,7 @@ const installTone = (install: string) => {
 
   <div class="callout">
     <strong>Directory vs runtime.</strong> This page lists what exists in the source tree. The
-    live runtime reports its installed set through the app-server <code>extensions/list</code>
+    live runtime reports its installed set through the app-server <code>extensions/list</code>{" "}
     method — configuration, API keys, and distribution profiles decide which of these are
     actually active.
   </div>
@@ -48,10 +48,10 @@ const installTone = (install: string) => {
   <div class="callout">
     <strong>Released binary vs full build.</strong> Since CLI 0.4.24, every opt-in extension is a
     Cargo feature. The released <code>roder</code> binary ships the <code>base</code> build;
-    {optInCount} crates marked <span class="ext-feature">feature</span> below need
-    <code>--features &lt;name&gt;</code> or <code>--features full</code>.
-    <a href="/desktop/">Roder Desktop</a> embeds the full build. Custom profiles such as
-    <code>minimal</code>, <code>openai-only</code>, and <code>research-headless</code> are generated with
+    {" "}{optInCount} crates marked <span class="ext-feature">feature</span> below need{" "}
+    <code>--features &lt;name&gt;</code> or <code>--features full</code>.{" "}
+    <a href="/desktop/">Roder Desktop</a> embeds the full build. Custom profiles such as{" "}
+    <code>minimal</code>, <code>openai-only</code>, and <code>research-headless</code> are generated with{" "}
     <code>roder-configure</code>; see <a href="/docs/distributions/">Distributions &amp; build features</a>.
   </div>
 
@@ -104,7 +104,7 @@ const installTone = (install: string) => {
   </p>
   <ul>
     <li>
-      <strong>Manifest.</strong> The crate implements <code>RoderExtension</code> and returns an
+      <strong>Manifest.</strong> The crate implements <code>RoderExtension</code> and returns an{" "}
       <code>ExtensionManifest</code> describing itself and the sensitive capabilities it needs
       (network hosts, secrets, filesystem scopes, process spawning).
     </li>
@@ -122,13 +122,13 @@ const installTone = (install: string) => {
     <li>
       <strong>Use.</strong> The turn engine, tool policy, and task system resolve services from
       the registry at runtime — never from the crates directly — so any service can be replaced
-      by an alternative implementation, including one running out-of-process via
+      by an alternative implementation, including one running out-of-process via{" "}
       <code>roder-ext-process-host</code>.
     </li>
   </ul>
 
   <p>
-    For the service-type taxonomy and how to write your own extension, see the
+    For the service-type taxonomy and how to write your own extension, see the{" "}
     <a href="/docs/extensibility/">extension model</a> documentation.
   </p>
 </DocsLayout>

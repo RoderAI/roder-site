@@ -1,0 +1,63 @@
+---
+/**
+ * Selectable command with a copy button.
+ * Props: command (required), label (optional accessible name for the field).
+ * Classes: .install-command, .install-command-text, .install-command-copy
+ * Custom properties (override on a parent/instance): --install-bg, --install-fg, --install-border
+ */
+export interface Props {
+  command: string;
+  label?: string;
+}
+const { command, label } = Astro.props;
+---
+
+<div class="install-command" data-install-command>
+  <code class="install-command-text" tabindex="0" role="group" aria-label={label ?? "Command"}>{command}</code>
+  <button
+    class="install-command-copy"
+    type="button"
+    aria-label={label ? `Copy: ${label}` : `Copy command: ${command}`}
+    data-copy-command={command}
+  >
+    <span data-copy-label aria-hidden="true">Copy</span>
+    <span class="install-command-live" role="status" aria-live="polite" data-copy-status></span>
+  </button>
+</div>
+
+<script is:inline>
+  (() => {
+    if (window.__installCommandBound) return;
+    window.__installCommandBound = true;
+    document.addEventListener("click", async (event) => {
+      const button = event.target instanceof Element ? event.target.closest("[data-copy-command]") : null;
+      if (!button) return;
+      const text = button.getAttribute("data-copy-command") || "";
+      const labelEl = button.querySelector("[data-copy-label]");
+      const status = button.querySelector("[data-copy-status]");
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { ok = document.execCommand("copy"); } catch {}
+        area.remove();
+      }
+      if (!ok) return;
+      if (labelEl) labelEl.textContent = "Copied";
+      if (status) status.textContent = "Copied";
+      clearTimeout(button.__copyTimer);
+      button.__copyTimer = setTimeout(() => {
+        if (labelEl) labelEl.textContent = "Copy";
+        if (status) status.textContent = "";
+      }, 1500);
+    });
+  })();
+</script>

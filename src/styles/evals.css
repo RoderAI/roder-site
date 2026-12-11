@@ -9,15 +9,6 @@
   align-items: end;
 }
 
-.eval-kicker {
-  font-family: var(--mono);
-  color: var(--accent-strong);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 0.9rem;
-}
-
 .eval-hero h1 {
   max-width: 760px;
 }

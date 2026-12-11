@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import "../styles/nav.css";
 import "../styles/product-navigation.css";
+import "../styles/ui.css";
 import PostHog from "../components/posthog.astro";
 import { buildSeo, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_NAME, type SeoType } from "../lib/seo";
 
@@ -43,28 +44,53 @@ const seo = buildSeo({
   noindex,
 });
 
+// Download anchor: desktop.astro has no id="download" yet; "#install" is its platforms/download section.
+const DOWNLOAD_HREF = "/desktop/#download";
 const navItems = [
-  { href: "/harness/", label: "Harness" },
   { href: "/desktop/", label: "Desktop" },
   { href: "/cli/", label: "CLI" },
+  { href: "/harness/", label: "Harness" },
   { href: "/benchmarks/", label: "Benchmarks" },
   { href: "/docs/", label: "Docs" },
-  { href: "/extensions/", label: "Extensions" },
-  { href: "/blog/", label: "Blog" },
   { href: "/changelog/", label: "Changelog" },
-  { href: "https://github.com/RoderAI/roder", label: "GitHub", external: true },
 ];
-const resourceLinks = [
-  { href: "/docs/architecture/", label: "Architecture" },
-  { href: "/mission/", label: "Design principles" },
-  { href: "/benchmarks/", label: "Benchmarks" },
-  { href: "/blog/", label: "Engineering blog" },
-  { href: "/contact/", label: "Contact" },
+const GITHUB_URL = "https://github.com/RoderAI/roder";
+const footerColumns = [
+  {
+    title: "Product",
+    links: [
+      { href: "/desktop/", label: "Desktop" },
+      { href: "/cli/", label: "CLI" },
+      { href: "/harness/", label: "Harness" },
+      { href: "/extensions/", label: "Extensions" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { href: "/docs/", label: "Docs" },
+      { href: "/benchmarks/", label: "Benchmarks" },
+      { href: "/blog/", label: "Engineering blog" },
+      { href: "/changelog/", label: "Changelog" },
+      { href: "/docs/architecture/", label: "Architecture" },
+      { href: "/mission/", label: "Design principles" },
+    ],
+  },
+  {
+    title: "Project",
+    links: [
+      { href: GITHUB_URL, label: "GitHub", external: true },
+      { href: "/contact/", label: "Contact" },
+      { href: `${GITHUB_URL}/blob/main/LICENSE`, label: "MIT license", external: true },
+    ],
+  },
 ];
 const navCurrent = (href: string) =>
   Astro.url.pathname === href
     ? "page"
-    : (href === "/blog/" || href === "/benchmarks/" || href === "/docs/") && Astro.url.pathname.startsWith(href)
+    : Astro.url.pathname.startsWith("/desktop/changelog")
+      ? href === "/changelog/" ? "location" : undefined
+      : (href === "/benchmarks/" || href === "/docs/" || href === "/changelog/") && Astro.url.pathname.startsWith(href)
       ? "location"
       : undefined;
 ---
@@ -121,6 +147,8 @@ const navCurrent = (href: string) =>
           {navItems.map((item) => (
             <a href={item.href} aria-current={navCurrent(item.href)} rel={item.external ? "noopener noreferrer" : undefined}>{item.label}</a>
           ))}
+          <a class="nav-github" href={GITHUB_URL} rel="noopener noreferrer">GitHub</a>
+          <a class="nav-cta" href={DOWNLOAD_HREF}>Download</a>
         </nav>
         <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation" data-nav-toggle>
           <span></span>
@@ -139,6 +167,8 @@ const navCurrent = (href: string) =>
               {item.label}
             </a>
           ))}
+          <a href={GITHUB_URL} rel="noopener noreferrer" style={`--nav-delay: ${120 + navItems.length * 55}ms`}>GitHub</a>
+          <a class="nav-overlay-cta" href={DOWNLOAD_HREF} style={`--nav-delay: ${120 + (navItems.length + 1) * 55}ms`}>Download</a>
         </nav>
       </div>
     </header>
@@ -146,15 +176,19 @@ const navCurrent = (href: string) =>
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="container product-footer">
-        <div>
+      <div class="product-container product-footer">
+        <div class="product-footer-about">
           <a class="product-footer-brand" href="/">Roder</a>
-          <p>The open coding-agent harness.<br />Desktop and terminal clients, built on Rust.</p>
-          <span><a href="https://github.com/RoderAI/roder" rel="noopener">MIT-licensed open source on GitHub</a></span>
+          <p>The open coding-agent harness. Desktop and terminal clients, built on Rust.</p>
         </div>
-        <nav aria-label="Resources">
-          {resourceLinks.map((item) => <a href={item.href}>{item.label}</a>)}
-        </nav>
+        {footerColumns.map((column) => (
+          <nav class="product-footer-col" aria-label={column.title}>
+            <p class="product-footer-title">{column.title}</p>
+            {column.links.map((item) => (
+              <a href={item.href} rel={item.external ? "noopener noreferrer" : undefined}>{item.label}</a>
+            ))}
+          </nav>
+        ))}
       </div>
     </footer>
     <script is:inline>

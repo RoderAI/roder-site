@@ -1,290 +1,221 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import HarnessStack from "../components/HarnessStack.astro";
-import { TERMINAL_BENCH_BARS, TERMINAL_BENCH_HEADLINE, TERMINAL_BENCH_PROOFS } from "../data/terminalBench";
-import { applyPatchBenchmark, warmSpeedup } from "../data/applyPatchBenchmark";
+import DownloadButton from "../components/ui/DownloadButton.astro";
+import InstallCommand from "../components/ui/InstallCommand.astro";
+import ProofBoard from "../components/home/ProofBoard.astro";
 import "../styles/product.css";
 import "../styles/home-product.css";
 
+const INSTALL = "npm install -g @roderai/roder";
+
 const workflows = [
   {
-    number: "01",
     title: "Work across models",
-    body: "Choose a provider for the task. Keep tools, approvals, and saved work in the same harness.",
+    body: "Choose a provider for the task. Tools, approvals, and saved work stay the same.",
     href: "/docs/providers/",
     link: "Model and provider choices",
+    img: "/product/roder-desktop/desktop-providers.png",
+    w: 2880,
+    h: 1880,
+    crop: { zoom: 150, x: -42, y: -6 },
+    alt: "Roder Desktop settings on the Providers page: a provider list beside the models enabled for the selected provider.",
   },
   {
-    number: "02",
     title: "Delegate without losing the thread",
     body: "Split independent work among agents, inspect their progress, and bring results back to the parent conversation.",
     href: "/docs/agent-control/",
     link: "Agents and worktree isolation",
+    img: "/product/roder-desktop/desktop-subagents-panel.png",
+    w: 2880,
+    h: 1880,
+    crop: { zoom: 275, x: -56, y: -112 },
+    alt: "A Roder Desktop thread where three delegated agents have finished and their results are summarized in the parent conversation.",
   },
   {
-    number: "03",
     title: "Keep the project context",
     body: "Resume saved threads. Give a Roder a mission, let it delegate issues to workers, then explicitly enable bounded work in Desktop.",
     href: "/docs/persistent-agents/",
     link: "Roders and local issues",
+    img: "/product/roder-cli/ghostty-resume.png",
+    w: 2324,
+    h: 1584,
+    alt: "Terminal showing roder resume reopening a saved thread with its earlier work and verification summary.",
   },
   {
-    number: "04",
-    title: "Check more than the code",
-    body: "Inspect files, run commands, review changes, and check browser evidence beside the conversation.",
-    href: "/docs/desktop/",
-    link: "The Desktop workspace",
+    title: "Run it headless",
+    body: "roder exec runs a task from a script or CI job, creates the files, verifies them, and prints the result.",
+    href: "/cli/",
+    link: "Roder CLI",
+    img: "/product/roder-cli/ghostty-roder-demo.png",
+    w: 2324,
+    h: 1584,
+    alt: "Terminal where roder exec creates two files, verifies they exist, and lists them with ls.",
   },
 ];
 
 const choices = [
   {
-    title: "Your model is a choice.",
-    body: "Roder connects to multiple inference providers. Authentication and supported capabilities are documented for each provider.",
+    title: "Pick any supported model",
+    body: "Roder connects to multiple model providers. Authentication and supported capabilities are documented for each one.",
     href: "/docs/providers/",
+    link: "Provider docs",
   },
   {
-    title: "The runtime is open to change.",
-    body: "Providers, tools, storage, memory, and runners plug into the harness. Build a different product surface without rewriting the turn loop.",
+    title: "Change the parts you need",
+    body: "Providers, tools, storage, memory, and runners plug in, so you can build a different interface without rewriting the core agent.",
     href: "/docs/extensibility/",
+    link: "Extensibility",
   },
   {
-    title: "Agent work leaves a record.",
-    body: "Saved threads and typed events expose tool activity, approvals, and outcomes for inspection, recovery, and evaluation.",
+    title: "Every action is saved",
+    body: "Saved threads record tool activity, approvals, and outcomes, so you can review what it did, recover, and evaluate.",
     href: "/docs/event-bus/",
+    link: "Event bus",
   },
   {
-    title: "The app uses the same foundation.",
-    body: "Desktop, the terminal client, and app-server integrations build on the Rust harness. Desktop adds native workspace panels and project workflows.",
+    title: "One foundation for the app",
+    body: "Desktop, the terminal client, and integrations all build on the same Rust harness. Desktop adds workspace panels and project workflows.",
     href: "/harness/",
+    link: "The harness",
   },
 ];
 ---
 
 <Layout
-  title="Roder · the #1 coding harness and desktop"
-  description="The #1 open-source Rust coding-agent harness — ranked #1 on Terminal-Bench 4.1 (73.0%, 46/63) and #1 of 16 ADEs on ADEMark v2, with verifiable SHA-256 trial proofs."
+  title="Roder · the #1 coding agent on Terminal-Bench 4.1"
+  description="Roder is an open-source coding agent for your desktop and terminal. Ranked #1 on Terminal-Bench 4.1 (73.0%, 46/63) and #1 of 16 ADEs on ADEMark v2, with verifiable SHA-256 trial proofs."
   canonicalPath="/"
 >
   <div class="product-page product-home">
-    <section class="product-container product-hero home-intro">
-      <div class="home-intro-copy">
-        <a class="home-rank-pill" href="/benchmarks/terminal-bench/">
-          <span class="product-status-dot"></span>
-          <span>#1 on Terminal-Bench 4.1 ({TERMINAL_BENCH_HEADLINE.percent.toFixed(1)}%, {TERMINAL_BENCH_HEADLINE.passes}/{TERMINAL_BENCH_HEADLINE.trials}) &amp; #1 on ADEMark v2</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <h1>The <span class="product-accent">#1</span> coding<br />harness<span class="product-accent">.</span></h1>
-        <p class="product-lead">
-          Ranked #1 overall on Terminal-Bench 4.1 and #1 of 16 desktop ADEs on
-          ADEMark v2. Run it in Roder Desktop, in your terminal, or build your own
-          agent on the same open Rust runtime.
-        </p>
-        <p class="home-intro-detail">
-          Task-aware Auto routing across frontier models, durable threads, native
-          tools, and subagent coordination — backed by {TERMINAL_BENCH_PROOFS.artifactDigestCount} public
-          SHA-256 Harbor trial digests.
-        </p>
-        <div class="product-actions">
-          <a class="product-button product-button-primary" href="/desktop/">Explore Desktop <span aria-hidden="true">↗</span></a>
-          <a class="product-button" href="/benchmarks/terminal-bench/">See #1 results &amp; proofs <span aria-hidden="true">→</span></a>
-          <a class="product-button" href="/harness/">Meet the harness <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="home-intro-foot">
-          <a href="/cli/">Prefer the terminal? Install the CLI <span aria-hidden="true">→</span></a>
-          <span><a href="https://github.com/RoderAI/roder" rel="noopener">MIT open source</a>. macOS &amp; Windows desktop builds.</span>
-        </div>
+    <section class="product-container home-hero">
+      <h1>The <span class="product-accent">#1</span> coding agent on Terminal-Bench&nbsp;4.1.</h1>
+      <p class="product-lead">
+        Roder is a free, open-source AI coding agent. It works in a project folder on your
+        machine: it reads code, runs commands, edits files, and checks its own results.
+      </p>
+      <div class="home-hero-actions">
+        <DownloadButton surface="home_hero" />
+        <InstallCommand command={INSTALL} label="Install the Roder CLI with npm" />
       </div>
-      <aside class="home-hero-scoreboard" aria-label="Terminal-Bench 4.1 #1 leaderboard standing">
-        <div class="home-scoreboard-head">
-          <div>
-            <span class="product-index">Terminal-Bench 4.1 · {TERMINAL_BENCH_HEADLINE.trials} tasks</span>
-            <strong>#1 Coding Harness</strong>
-          </div>
-          <div class="home-scoreboard-stat">
-            <strong>{TERMINAL_BENCH_HEADLINE.percent.toFixed(1)}%</strong>
-            <span>{TERMINAL_BENCH_HEADLINE.passes}/{TERMINAL_BENCH_HEADLINE.trials} passed</span>
-          </div>
+      <p class="home-trust">
+        <a href="https://github.com/RoderAI/roder" rel="noopener">MIT open source</a>. Desktop for
+        macOS (Apple silicon) and Windows (x64). Bring your own model provider.
+      </p>
+      <figure class="home-shot home-hero-shot">
+        <img
+          class="home-hero-wide"
+          src="/product/roder-desktop/desktop-model-picker.png"
+          width="2880"
+          height="1880"
+          alt="Roder Desktop: a project sidebar, a thread where three delegated agents have reported back, and the model picker open above the composer."
+          fetchpriority="high"
+        />
+        <div class="home-crop home-hero-narrow" style="--zoom:300%;--x:-97%;--y:-62%">
+          <img
+            src="/product/roder-desktop/desktop-model-picker.png"
+            width="2880"
+            height="1880"
+            alt="Roder Desktop: a thread where three delegated agents have reported back, with the model picker open above the composer."
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-        <ul class="home-scoreboard-bars">
-          {TERMINAL_BENCH_BARS.slice(0, 5).map((bar) => (
-            <li class:list={[bar.kind]}>
-              <div class="home-scoreboard-row">
-                <span>{bar.label}</span>
-                <strong>{bar.scorePercent.toFixed(1)}%</strong>
+        <figcaption>Roder Desktop: a thread where delegated agents reported back, with the model picker open.</figcaption>
+      </figure>
+    </section>
+
+    <ProofBoard />
+
+    <section class="product-container home-section" aria-labelledby="home-do-heading">
+      <h2 id="home-do-heading">What you can do with Roder</h2>
+      <div class="home-workflows">
+        {workflows.map((item) => (
+          <article>
+            {item.crop ? (
+              <div class="home-crop" style={`--zoom:${item.crop.zoom}%;--x:${item.crop.x}%;--y:${item.crop.y}%`}>
+                <img src={item.img} width={item.w} height={item.h} alt={item.alt} loading="lazy" decoding="async" />
               </div>
-              <div class="home-scoreboard-track" aria-hidden="true">
-                <span style={`width:${bar.scorePercent}%`}></span>
-              </div>
+            ) : (
+              <img src={item.img} width={item.w} height={item.h} alt={item.alt} loading="lazy" decoding="async" />
+            )}
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+            <a class="product-text-link" href={item.href}>{item.link} <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="product-container home-section" aria-labelledby="home-ways-heading">
+      <h2 id="home-ways-heading">Three ways to run it</h2>
+      <div class="home-ways">
+        <article>
+          <img
+            src="/product/roder-desktop/desktop-new-agent.png"
+            width="2880"
+            height="1880"
+            alt="Roder Desktop on the New Agent screen: project sidebar, a project picker, recent threads, and the message composer."
+            loading="lazy"
+            decoding="async"
+          />
+          <h3>Roder Desktop</h3>
+          <p>Open a repository, choose a model, and keep agent work, files, review, and browser checks in one place.</p>
+          <a class="product-text-link" href="/desktop/">Get Desktop <span aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <img
+            src="/product/roder-cli/ghostty-providers.png"
+            width="2236"
+            height="1496"
+            alt="Terminal showing roder auth status, roder media providers, and the roder exec options."
+            loading="lazy"
+            decoding="async"
+          />
+          <h3>Terminal</h3>
+          <p>The same agent in your shell, for interactive work, scripts, and headless runs.</p>
+          <a class="product-text-link" href="/cli/">Install the Roder CLI <span aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <div class="home-stack-panel"><HarnessStack /></div>
+          <h3>Build on the harness</h3>
+          <p>The harness is the runtime that connects a model to tools, approvals, and saved threads. Bring your own interface, providers, or domain tools.</p>
+          <a class="product-text-link" href="/harness/">Explore the harness <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+
+      <div class="home-why">
+        <h2>Why Roder</h2>
+        <ul>
+          {choices.map((choice) => (
+            <li>
+              <h3>{choice.title}</h3>
+              <p>{choice.body}</p>
+              <a class="product-text-link" href={choice.href}>{choice.link} <span aria-hidden="true">→</span></a>
             </li>
           ))}
         </ul>
-        <div class="home-scoreboard-foot">
-          <a href="/benchmarks/terminal-bench/">All 63 tasks &amp; methodology →</a>
-          <a href={TERMINAL_BENCH_PROOFS.manifestUrl}>SHA-256 proofs (.json) ↗</a>
-        </div>
-      </aside>
-    </section>
-
-    <section class="product-container home-proof-band" aria-labelledby="home-proof-heading">
-      <div class="home-proof-topline">
-        <div>
-          <p class="product-kicker">Measured in public</p>
-          <h2 id="home-proof-heading">Benchmarks with verifiable proofs.</h2>
-        </div>
-        <a class="product-text-link" href="/benchmarks/">All benchmarks &amp; proofs <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="home-proof-grid">
-        <article class="home-proof-card featured">
-          <span class="product-index">Terminal-Bench 4.1 · Agent capability</span>
-          <strong>#{TERMINAL_BENCH_HEADLINE.rank} overall · {TERMINAL_BENCH_HEADLINE.percent.toFixed(1)}%</strong>
-          <p>
-            {TERMINAL_BENCH_HEADLINE.passes} of {TERMINAL_BENCH_HEADLINE.trials} tasks passed (0 safety blocks) in Auto mode across Claude Fable 5.2 and GPT-6.2 Astra — backed by {TERMINAL_BENCH_PROOFS.artifactDigestCount} SHA-256 Harbor trial digests.
-          </p>
-          <div class="home-proof-links">
-            <a class="product-text-link" href="/benchmarks/terminal-bench/">Results &amp; methodology <span aria-hidden="true">→</span></a>
-            <a class="product-text-link" href="/blog/terminal-bench-4-1-benchmark/">Engineering write-up <span aria-hidden="true">→</span></a>
-            <a class="product-text-link" href={TERMINAL_BENCH_PROOFS.manifestUrl}>63-trial proof JSON <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="home-proof-card">
-          <span class="product-index">ADEMark v2 · Desktop ADE</span>
-          <strong>#1 of 16 ADEs</strong>
-          <p>
-            #1 raw and #1 host-normalized on Claude Opus 5.5 (16 ms 2,000-item thread open, 0 side calls, 6/6 repo rules obeyed).
-          </p>
-          <div class="home-proof-links">
-            <a class="product-text-link" href="/benchmarks/ademark-v2/">Explore ADEMark v2 <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        <article class="home-proof-card">
-          <span class="product-index">apply_patch · Rust executor</span>
-          <strong>{warmSpeedup}× peak speedup</strong>
-          <p>
-            Wins {applyPatchBenchmark.workloads.length}/{applyPatchBenchmark.workloads.length} real-file disk workloads against Codex CLI, verified byte-for-byte across 1,080 runs.
-          </p>
-          <div class="home-proof-links">
-            <a class="product-text-link" href="/benchmarks/apply-patch/">Explore apply_patch <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
       </div>
     </section>
 
-    <section class="product-container home-desktop" aria-labelledby="desktop-preview-heading">
-      <div class="home-desktop-topline">
-        <div>
-          <p class="product-kicker">Roder Desktop</p>
-          <h2 id="desktop-preview-heading">A workspace for the whole task.</h2>
-        </div>
-        <a class="product-text-link" href="/desktop/">See what Desktop can do <span aria-hidden="true">↗</span></a>
-      </div>
-      <figure class="home-app-frame">
-        <div class="home-app-label" aria-hidden="true">
-          <span><i></i><i></i><i></i></span>
-          <span>Roder Desktop · project workspace</span>
-          <span>Actual app</span>
-        </div>
-        <img
-          src="https://dl.roder.sh/desktop/product/desktop-subagents-panel.png"
-          width="2880"
-          height="1880"
-          alt="Roder Desktop with the conversation, tool activity, and Subagents panel open in one project workspace."
-          fetchpriority="high"
-        />
-        <figcaption>
-          Follow the work from the conversation to the agents doing it. Open
-          review, files, terminal, and browser panels as the task needs them.
-        </figcaption>
-      </figure>
-      <div class="home-workflows">
-        {workflows.map((workflow) => (
-          <article>
-            <span class="product-index">{workflow.number}</span>
-            <div>
-              <h3>{workflow.title}</h3>
-              <p>{workflow.body}</p>
-              <a class="product-text-link" href={workflow.href}>{workflow.link} <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section class="home-harness-band" aria-labelledby="harness-heading">
-      <div class="product-container home-harness-grid">
-        <div>
-          <p class="product-kicker">Under the app</p>
-          <h2 id="harness-heading">The harness does the runtime work.</h2>
-          <p class="product-lead">A model proposes the next step. Roder manages the turn around it.</p>
-          <p>
-            The Rust core coordinates context, inference, tool execution, policy,
-            cancellation, and state. Extensions supply the provider and workspace
-            capabilities. Clients use the app-server control plane.
-          </p>
-          <a class="product-button product-button-light" href="/harness/">Explore the harness <span aria-hidden="true">→</span></a>
-        </div>
-        <HarnessStack />
-      </div>
-    </section>
-
-    <section class="product-container product-section home-differences" aria-labelledby="differences-heading">
-      <div class="product-section-heading">
-        <p class="product-kicker">Why Roder</p>
-        <h2 id="differences-heading">A coding tool you can<br />build on.</h2>
-        <p>
-          If you are comparing coding tools, these are the choices Roder makes:
-          an open runtime, multiple providers, and a workspace that exposes the work.
-        </p>
-      </div>
-      <div class="home-choice-list">
-        {choices.map((choice) => (
-          <a href={choice.href}>
-            <h3>{choice.title}</h3>
-            <p>{choice.body}</p>
-            <span aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
+    <section class="product-container home-section home-cost" aria-labelledby="home-cost-heading">
+      <h2 id="home-cost-heading">Free software, your model bill</h2>
+      <p>
+        Roder itself is free. Model usage is billed by the provider you connect, so capabilities and
+        costs vary by provider.
+      </p>
       <p class="product-fineprint">
-        Local threads do not mean offline inference. Requests go to the configured
-        provider; browser and cloud tools use the services you connect. Provider
-        capabilities and costs vary. The Roder harness is <a href="https://github.com/RoderAI/roder" rel="noopener">MIT-licensed open source</a>.
+        Local threads do not mean offline inference. Requests go to the configured provider; browser
+        and cloud tools use the services you connect.
       </p>
     </section>
 
-    <section class="home-start-band">
-      <div class="product-container product-section">
-        <div class="product-section-heading">
-          <p class="product-kicker">Start with your workflow</p>
-          <h2>Use Roder. Or build on it.</h2>
-        </div>
-        <div class="home-entry-grid">
-          <article>
-            <span class="product-index">For your projects</span>
-            <h3>Roder Desktop</h3>
-            <p>
-              Open a repository, choose a model, and keep agent work, files, review,
-              and browser checks in one place.
-            </p>
-            <a class="product-button product-button-primary" href="/desktop/">Get Desktop <span aria-hidden="true">↗</span></a>
-            <a class="product-text-link" href="/cli/">Or work in the terminal <span aria-hidden="true">→</span></a>
-          </article>
-          <article>
-            <span class="product-index">For your product</span>
-            <h3>The Roder harness</h3>
-            <p>
-              Bring your interface, providers, or domain tools. Reuse the turn
-              engine and connect through the app server, SDK, or extension API.
-            </p>
-            <a class="product-button" href="/harness/#build">Build on Roder <span aria-hidden="true">→</span></a>
-            <a class="product-text-link" href="https://github.com/RoderAI/roder" rel="noopener noreferrer">Read the source <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-        <div class="home-resource-links">
-          <a href="/changelog/">Recent releases</a>
-          <a href="/benchmarks/">Benchmarks</a>
-          <a href="/mission/">Design principles</a>
-          <a href="/contact/">Talk to the team</a>
+    <section class="home-closing" aria-labelledby="home-closing-heading">
+      <div class="product-container">
+        <h2 id="home-closing-heading">Try Roder on a real repository</h2>
+        <div class="home-hero-actions">
+          <DownloadButton surface="home_final" />
+          <InstallCommand command={INSTALL} label="Install the Roder CLI with npm" />
         </div>
       </div>
     </section>
