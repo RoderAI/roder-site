@@ -4,6 +4,7 @@ import HarnessStack from "../components/HarnessStack.astro";
 import DownloadButton from "../components/ui/DownloadButton.astro";
 import InstallCommand from "../components/ui/InstallCommand.astro";
 import ProofBoard from "../components/home/ProofBoard.astro";
+import { TERMINAL_BENCH_HEADLINE as score } from "../data/terminalBench";
 import "../styles/product.css";
 import "../styles/home-product.css";
 
@@ -89,19 +90,45 @@ const choices = [
 >
   <div class="product-page product-home">
     <section class="product-container home-hero">
-      <h1>The <span class="product-accent">#1</span> coding agent on Terminal-Bench&nbsp;4.1.</h1>
+      <div class="launch-meta">
+        <span>Engineering</span>
+        <time datetime="2026-12-09">December 9, 2026</time>
+      </div>
+      <h1>Roder takes <span class="product-accent">#{score.rank}</span></h1>
       <p class="product-lead">
-        Roder is a free, open-source AI coding agent. It works in a project folder on your
-        machine: it reads code, runs commands, edits files, and checks its own results.
+        Our open-source coding agent solved {score.passes} of {score.trials} tasks on
+        Terminal&#8209;Bench&nbsp;4.1, putting Roder CLI at the top of the leaderboard.
       </p>
       <div class="home-hero-actions">
+        <a class="product-button launch-report" href="/blog/terminal-bench-4-1-benchmark/">Read the full story <span aria-hidden="true">→</span></a>
         <DownloadButton surface="home_hero" />
-        <InstallCommand command={INSTALL} label="Install the Roder CLI with npm" />
       </div>
-      <p class="home-trust">
-        <a href="https://github.com/RoderAI/roder" rel="noopener">MIT open source</a>. Desktop for
-        macOS (Apple silicon) and Windows (x64). Bring your own model provider.
+      <picture class="launch-cover">
+        <source media="(max-width: 680px)" srcset="/roder-summit-mobile.webp" width="960" height="720" />
+        <img src="/roder-summit.webp" width="2360" height="885" alt="A Roder flag on a mountain summit against a blazing orange sun." fetchpriority="high" />
+      </picture>
+    </section>
+
+    <article class="product-container launch-story">
+      <h2>One CLI. Every task.</h2>
+      <p>
+        We gave Roder CLI 0.4.47 a list of 63 jobs.
+        One asked it to build a React form. Another asked it to model lake temperatures.
+        Each started with the same command, with Auto mode choosing a model for the job.
       </p>
+      <p>
+        The React form passed all 167 checks. The lake model took nearly two hours
+        and passed on its single decisive check. We published the results for every
+        task, including the {score.trials - score.passes} Roder missed.
+      </p>
+    </article>
+
+    <ProofBoard />
+
+    <section class="product-container home-section">
+      <h2>From the benchmark to your repo</h2>
+      <p>Open a project in Desktop or run <code>roder</code> in your terminal. Ask it to reproduce a bug, make a patch, and run the tests. Review the diff before you commit.</p>
+      <InstallCommand command={INSTALL} label="Install the Roder CLI with npm" />
       <figure class="home-shot home-hero-shot">
         <img
           class="home-hero-wide"
@@ -109,7 +136,7 @@ const choices = [
           width="2880"
           height="1880"
           alt="Roder Desktop: a project sidebar, a thread where three delegated agents have reported back, and the model picker open above the composer."
-          fetchpriority="high"
+          loading="lazy"
         />
         <div class="home-crop home-hero-narrow" style="--zoom:300%;--x:-97%;--y:-62%">
           <img
@@ -124,8 +151,6 @@ const choices = [
         <figcaption>Roder Desktop: a thread where delegated agents reported back, with the model picker open.</figcaption>
       </figure>
     </section>
-
-    <ProofBoard />
 
     <section class="product-container home-section" aria-labelledby="home-do-heading">
       <h2 id="home-do-heading">What you can do with Roder</h2>

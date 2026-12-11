@@ -1,13 +1,25 @@
 /* Homepage. Shared tokens, buttons, and headings come from product.css / ui.css. */
-.home-hero { padding-top: clamp(2.5rem, 5vw, 4.5rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
-.home-hero h1 { max-width: 20ch; font-size: clamp(2.3rem, 5vw, 4.1rem); line-height: 1.02; margin-bottom: 1.25rem; }
-.home-hero .product-lead { max-width: 60ch; margin: 0; }
-.home-hero h1 { text-wrap: balance; }
-.home-hero .product-lead a { color: var(--ink, #17191d); font-weight: 600; text-underline-offset: 3px; }
+.home-hero { padding-top: clamp(2.5rem, 4vw, 4rem); text-align: center; }
+.launch-meta { display: flex; align-items: center; justify-content: center; gap: 1rem; font: 0.78rem var(--mono); color: var(--product-muted); }
+.launch-meta span { color: var(--product-accent); display: flex; align-items: center; gap: 0.5rem; }
+.launch-meta span::before { content: ""; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+.launch-meta time { border-left: 1px solid var(--product-rule); padding-left: 1rem; }
+.home-hero h1 { font-size: clamp(2.6rem, 12vw, 7.75rem); line-height: 1; letter-spacing: -0.075em; margin: 1.1rem auto 1.25rem; }
+.home-hero .product-lead { max-width: 58ch; margin: auto; text-wrap: balance; line-height: 1.48; }
+.home-hero .home-hero-actions { justify-content: center; }
+.home-hero .product-button { border-radius: 99px; }
+.launch-report { color: white; background: var(--product-ink); border-color: var(--product-ink); }
+.launch-report:hover { background: #37393c; }
+.launch-report span { font-size: 1.25rem; line-height: 1; transition: transform 160ms ease; }
+.launch-report:hover span { transform: translateX(3px); }
+.home-hero .download-button { background: transparent; color: var(--product-ink); border-color: #c7cbc3; }
+.home-hero .download-button:hover { background: var(--bg-elev); }
+.launch-cover img { display: block; width: 100%; height: auto; border-radius: 14px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.launch-story { max-width: 670px; padding-block: clamp(2.5rem, 6vw, 5rem); font-size: clamp(1.1rem, 1.5vw, 1.25rem); }
+.launch-story p:last-child { margin-bottom: 0; }
+.home-section > .install-command { max-width: 23rem; }
 .home-hero-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.75rem; margin-top: 1.75rem; }
 .home-hero-actions .install-command { flex: 0 1 22rem; min-width: 0; }
-.home-trust { max-width: 65ch; text-wrap: balance; margin: 1rem 0 0; font-size: 0.9rem; line-height: 1.6; color: var(--product-muted); }
-.home-trust a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 .home-shot { margin: clamp(2rem, 4vw, 3rem) 0 0; }
 .home-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--product-rule); border-radius: 10px; background: #f6f7f3; }
@@ -71,6 +83,7 @@
   .home-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
+  .home-hero .home-hero-actions { max-width: 22rem; margin-inline: auto; }
   .home-hero-actions { flex-direction: column; align-items: stretch; }
   .home-hero-actions .product-button { justify-content: center; width: 100%; }
   .home-hero-actions .install-command { flex-basis: auto; width: 100%; }
