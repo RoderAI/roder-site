@@ -44,9 +44,10 @@ const seo = buildSeo({
   noindex,
 });
 
-// Download anchor: desktop.astro has no id="download" yet; "#install" is its platforms/download section.
-const DOWNLOAD_HREF = "/desktop/#download";
+const flashPage = canonicalPath === "/flash/";
+const DOWNLOAD_HREF = flashPage ? "#download" : "/desktop/#download";
 const navItems = [
+  { href: "/flash/", label: "Flash" },
   { href: "/desktop/", label: "Desktop" },
   { href: "/cli/", label: "CLI" },
   { href: "/harness/", label: "Harness" },
@@ -59,6 +60,7 @@ const footerColumns = [
   {
     title: "Product",
     links: [
+      { href: "/flash/", label: "Flash" },
       { href: "/desktop/", label: "Desktop" },
       { href: "/cli/", label: "CLI" },
       { href: "/harness/", label: "Harness" },
@@ -81,7 +83,7 @@ const footerColumns = [
     links: [
       { href: GITHUB_URL, label: "GitHub", external: true },
       { href: "/contact/", label: "Contact" },
-      { href: `${GITHUB_URL}/blob/main/LICENSE`, label: "MIT license", external: true },
+      { href: `${GITHUB_URL}/blob/master/LICENCE`, label: "MIT license", external: true },
     ],
   },
 ];
@@ -139,7 +141,7 @@ const navCurrent = (href: string) =>
     <slot name="head" />
     <PostHog />
   </head>
-  <body>
+  <body class:list={{ "flash-site": flashPage }}>
     <header class="site-header" data-site-header>
       <div class="nav-island">
         <a class="brand" href="/"><img src="/roder-icon.png" alt="" /> <span>Roder</span></a>
@@ -219,7 +221,7 @@ const navCurrent = (href: string) =>
           toggle?.focus();
         }
       });
-      window.matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
+      window.matchMedia("(min-width: 981px)").addEventListener("change", (event) => {
         if (event.matches) setMenuOpen(false);
       });
     </script>

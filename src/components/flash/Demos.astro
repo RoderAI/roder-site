@@ -1,0 +1,63 @@
+---
+import Icon from "./FlashIcon.astro";
+const clips = [
+  {
+    id: "switch",
+    title: "Switch projects",
+    key: "⌘K",
+    caption: "Find a trail preview in another project, then jump back to the map cache.",
+    description: "A developer opens a completed turn, searches for ‘trail’ with Command K, opens the matching thread in atlas-web, then returns to the atlas tab.",
+  },
+  {
+    id: "model",
+    title: "Choose a model",
+    key: "",
+    caption: "Switch models in the same thread and raise reasoning effort to Max.",
+    description: "The developer opens the composer’s model menu, switches from GPT-6.3 Astra to Claude Code Opus 5.5 and moves the reasoning slider to Max.",
+  },
+  {
+    id: "split",
+    title: "Split panes",
+    key: "⌘D",
+    caption: "Compare a patch with the benchmark results in a second thread.",
+    description: "A second pane shows route replay results beside the map cache. The developer expands a pane, restores the split and drafts a follow-up test.",
+  },
+] as const;
+---
+
+<section id="demos" class="flash-demos" aria-label="Flash product demos">
+  <div class="flash-width">
+    <div class="clip-picker" role="group" aria-label="Choose a demo" hidden>
+      {clips.map(clip => (
+        <button type="button" aria-controls={`demo-${clip.id}`}>
+          <Icon name={clip.id} />{clip.title}
+        </button>
+      ))}
+    </div>
+    {clips.map(clip => (
+      <figure id={`demo-${clip.id}`}>
+        <video controls playsinline muted preload="none" width="1600" height="1000"
+          poster={`/product/flash/${clip.id}.webp`} src={`/product/flash/${clip.id}.mp4`}
+          aria-label={clip.title} aria-describedby={`description-${clip.id}`}>
+          <a href={`/product/flash/${clip.id}.mp4`}>Download the {clip.title} video</a>
+        </video>
+        <div class="clip-controls" hidden>
+          <button type="button" class="clip-toggle" aria-label="Play demo">
+            <Icon name="play" /><Icon name="pause" />
+          </button>
+          <input type="range" min="0" max="12" step="0.1" value="0" aria-label="Playback position" />
+          <span>0:00 / 0:12</span>
+          <button type="button" class="clip-fullscreen" aria-label="Watch in full screen">
+            <Icon name="fullscreen" />
+          </button>
+        </div>
+        <span hidden id={`description-${clip.id}`}>{clip.description}</span>
+        <figcaption>
+          <span>{clip.key && <kbd>{clip.key}</kbd>} {clip.caption}</span>
+          <small>{clip.id === "split" ? "Split panes preview" : "Preview build"} · Sample project</small>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<script src="../../scripts/flash-demos.ts"></script>

@@ -1,0 +1,303 @@
+/* The header shares the print's paper. Keep the usual Roder navigation and mobile menu. */
+.flash-site {
+  --paper: #faf7ef;
+  --ink: #1b1917;
+  --sun: #f34808;
+  --sky: #ffe6c4;
+  background: var(--paper);
+  color: var(--ink);
+}
+.flash-site .site-header {
+  position: relative;
+  background: var(--sky);
+}
+.flash-site .nav-island {
+  width: min(88%, 1480px);
+  margin-top: 0;
+  padding: 1.05rem 0;
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+}
+.flash-site .brand { padding-left: 0; font-size: 1.25rem; }
+.flash-site .nav-cta { margin-left: 1rem; }
+.flash-site .site-footer { margin-top: 0; border: 0; }
+.flash-site :focus-visible { outline: 3px solid #1671c9; outline-offset: 4px; }
+.flash-width { width: min(88%, 1140px); margin-inline: auto; }
+.flash :is(h1, h2, h3, p, figure) { margin: 0; padding: 0; border: 0; color: inherit; }
+.flash :is(h1, h2, h3) { font-family: var(--sans); letter-spacing: -0.04em; font-weight: 650; line-height: 1.08; }
+.flash h2 { font-size: clamp(2.4rem, 4.4vw, 4rem); }
+.flash a { color: inherit; text-underline-offset: 0.2em; }
+.flash-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--sky);
+}
+.flash-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4vw;
+  background: linear-gradient(transparent, #1a1816);
+  pointer-events: none;
+}
+.flash-art {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Ease the sky into the header while keeping the edge of the sun crisp. */
+  mask-image: radial-gradient(ellipse 16% 35% at 79% 35%, #000 98%, transparent),
+    linear-gradient(transparent, #000 10%);
+}
+.flash-hero .flash-width {
+  width: min(88%, 1480px);
+  height: 44vw;
+  min-height: 470px;
+  padding-top: clamp(3.5rem, 5.4vw, 7rem);
+}
+.flash-hero h1 {
+  font-size: min(7.45vw, 132px);
+  line-height: 1;
+  letter-spacing: -0.054em;
+  font-weight: 700;
+}
+.flash-hero h1 i {
+  display: inline-block;
+  color: var(--sun);
+  font-style: normal;
+  transform: skewX(-12deg);
+  letter-spacing: -0.048em;
+}
+.flash-hero .flash-lead {
+  max-width: 20em;
+  font-size: clamp(1.125rem, 1.65vw, 1.9rem);
+  margin-top: 0.85em;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.flash-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+  margin-top: clamp(1.5rem, 2.2vw, 2.6rem);
+}
+.flash-button, .flash-watch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 1.3;
+  gap: 0.6em;
+  min-height: 3rem;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+.flash a.flash-button {
+  background: var(--ink);
+  color: white;
+  border-radius: 999px;
+  padding: 1em 1.45em;
+}
+.flash-button svg { font-size: 1.2em; margin-top: -0.1em; }
+.flash a.flash-button:hover { background: #39332f; text-decoration: none; transform: translateY(-2px); }
+.flash-watch svg {
+  width: 1.5em;
+  height: 1.5em;
+  border: 1.6px solid;
+  border-radius: 50%;
+  padding: 0.28em;
+}
+.flash .flash-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65em;
+  margin-top: 1.1rem;
+  font-size: 0.84rem;
+  color: #5b4c3c;
+}
+.flash-meta a { text-decoration: underline; text-decoration-color: #675c4a85; }
+.flash-meta a:hover { text-decoration-color: currentColor; }
+
+/* One player at a time with JavaScript. All clips stay available without it. */
+.flash-demos {
+  padding: clamp(2.2rem, 4vw, 4rem) 0 clamp(3rem, 6vw, 6rem);
+  background: #1a1816;
+  color: #f8f2e7;
+}
+.flash-demos .flash-width { max-width: clamp(680px, 160svh - 440px, 1010px); }
+.clip-picker:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.8rem, 4.5vw, 4.5rem);
+  margin-bottom: clamp(1.5rem, 2.75vw, 2.5rem);
+}
+.clip-picker button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  font: 450 clamp(1rem, 1.45vw, 1.2rem)/1.4 var(--sans);
+  letter-spacing: -0.02em;
+  padding: 0.55em 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: #aba8a2;
+  cursor: pointer;
+  transition: color 160ms;
+}
+.clip-picker svg { font-size: 1.16em; }
+.clip-picker [aria-pressed="true"] { color: white; font-weight: 650; }
+.clip-picker [aria-pressed="true"] svg { color: #ff6930; }
+.clip-picker button:hover { color: white; }
+.flash-demos video {
+  display: block;
+  cursor: pointer;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/10;
+  border-radius: clamp(6px, 1.3vw, 16px);
+  background: #181716;
+  box-shadow: 0 0 0 1px #ffffff2e, 0 24px 60px #0004;
+}
+.clip-controls:not([hidden]) {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  margin: 0.7rem -0.55rem 0;
+  font: 500 0.78rem var(--mono);
+  color: #d5cec4;
+}
+.clip-controls button:not([hidden]) {
+  width: 2.65rem;
+  height: 2.65rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.clip-controls button:hover { color: white; background: #ffffff10; }
+.clip-toggle.playing svg:first-child, .clip-toggle:not(.playing) svg:last-child { display: none; }
+.clip-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 2rem;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(to right, #ff6930 var(--played), #534f49 var(--played)) center / 100% 3px no-repeat;
+  accent-color: #ff6930;
+}
+.clip-controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff763f;
+}
+.clip-controls input::-moz-range-thumb { background: #ff763f; border: 0; }
+.flash-demos figcaption, .flash-demos figcaption span {
+  display: flex;
+  gap: 0.95rem;
+  align-items: center;
+}
+.flash-demos figcaption {
+  margin-top: 0.9rem;
+  justify-content: space-between;
+  color: #ded9d0;
+  line-height: 1.5;
+  font-size: 0.96rem;
+}
+.flash-demos small { color: #afaaa0; }
+.flash kbd { padding: 0.1em 0.4em; border: 1px solid #847e7477; border-radius: 0.35em; font: 500 0.85em var(--mono); white-space: nowrap; }
+.flash-demos figure:not([hidden]) + figure:not([hidden]) { margin-top: 3rem; }
+
+.flash-details { padding-block: clamp(4.5rem, 8vw, 8rem); }
+.flash-intro, .flash-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 7%;
+}
+.flash-intro { margin-bottom: clamp(3rem, 5.5vw, 5rem); }
+.flash-intro p { font-size: clamp(1.12rem, 1.5vw, 1.3rem); letter-spacing: -0.02em; line-height: 1.5; }
+.flash-intro p + p { margin-top: 1rem; color: #5c5851; }
+.flash-intro a, .flash-note a { text-decoration: underline; }
+.flash-features article {
+  border-top: 1px solid #d7d2c9;
+  display: flex;
+  gap: 1.3rem;
+  padding-top: 2rem;
+}
+.flash-features article > svg { font-size: 1.65rem; flex-shrink: 0; color: #dc440b; }
+.flash-features h3 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.035em; }
+.flash-features p { color: #5c5851; margin: 0.8rem 0 1rem; }
+.flash-features a { display: inline-flex; align-items: center; gap: 0.5em; font-size: 0.95rem; font-weight: 600; }
+.flash-install { text-align: center; background: #f0eadd; padding-block: clamp(3rem, 6.5vw, 6rem); }
+.flash-install img { border-radius: 24%; box-shadow: inset 0 0 0 1px #0001, 0 10px 26px #4f321a19; }
+.flash-install h2 { margin-top: 1.6rem; }
+.flash-install h2 + p { max-width: 32em; margin: 1.25rem auto 1.9rem; font-size: 1.12rem; color: #58534e; text-wrap: balance; }
+.flash-install .flash-meta { justify-content: center; }
+.flash-install .flash-note { margin-top: 1.25rem; font-size: 0.88rem; color: #5b554d; }
+
+@media (min-width: 1800px) {
+  .flash-hero .flash-width { width: 82%; }
+}
+@media (max-width: 1100px) {
+  .flash-hero .flash-width { padding-top: 2rem; }
+  .flash-site .nav-island { width: 94%; }
+  .flash-width, .flash-hero .flash-width { width: 91%; }
+  .flash-actions { gap: 1.1rem; }
+  .flash-button, .flash-watch { font-size: 0.94rem; }
+}
+@media (max-width: 980px) {
+  .flash-site .nav-island { width: 91%; }
+  .flash-hero .flash-width { height: max(54vw, 465px); }
+  .flash-hero h1 { font-size: 8.35vw; }
+  .flash-intro { grid-template-columns: 1fr; gap: 1.6rem; }
+  .flash-intro p { max-width: 42em; }
+  .flash-demos figcaption { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 760px) {
+  .flash-art { position: relative; width: 144%; margin-left: -44%; margin-top: 1.5rem; }
+  .flash-hero { display: flex; flex-direction: column-reverse; }
+  .flash-hero .flash-width { padding-top: 1.8rem; height: auto; min-height: 0; text-align: center; }
+  .flash-hero h1 { font-size: min(15vw, 5.4rem); }
+  .flash-hero .flash-lead { max-width: 23em; margin: 1rem auto 0; font-size: 1.1rem; text-wrap: balance; }
+  .flash-hero .flash-meta { font-size: 0.78rem; margin-top: 0.9rem; }
+  .flash-meta, .flash-actions { justify-content: center; }
+  .flash-actions { margin-top: 1.35rem; }
+  .flash-features { grid-template-columns: 1fr; gap: 1.75rem; }
+  .flash-features article { padding-top: 1.75rem; gap: 1rem; }
+  .clip-picker:not([hidden]) { justify-content: space-around; gap: 0; }
+  .clip-picker button { flex-direction: column; font-size: clamp(0.7rem, 2.95vw, 0.95rem); gap: 0.65rem; }
+  .clip-picker svg { font-size: 1.5rem; }
+  .flash-demos figcaption { font-size: 0.9rem; gap: 0.7rem; }
+  .flash-demos figcaption span { align-items: flex-start; gap: 0.7rem; }
+  .flash-demos small { font-size: 0.77rem; }
+}
+@media (max-width: 400px) {
+  .flash-actions { gap: 0.85rem; }
+  .flash-button, .flash-watch { font-size: 0.86rem; }
+  .flash a.flash-button { padding-inline: 1em; }
+  .flash-hero .flash-meta { font-size: 0.75rem; }
+}
+@media (max-width: 350px) {
+  .flash-actions { flex-direction: column; gap: 0; }
+  .flash-hero .flash-meta { margin-top: 0.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flash a.flash-button:hover { transform: none; }
+  .flash a.flash-button { transition: none; }
+}

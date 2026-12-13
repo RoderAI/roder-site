@@ -1,6 +1,6 @@
-.nav-links a:is([aria-current="page"], [aria-current="location"]) { color: var(--accent-strong); background: rgba(255, 77, 0, 0.06); }
+.nav-links a:is([aria-current="page"], [aria-current="location"]) { color: var(--fg); font-weight: 700; }
 .nav-overlay-links a[aria-current="page"],
-.nav-overlay-links a[aria-current="location"] { color: var(--accent-strong); }
+.nav-overlay-links a[aria-current="location"] { color: var(--fg); font-weight: 800; }
 
 /* Footer: site map on the same container edges as page content. */
 .site-footer { text-align: left; margin-top: 4rem; padding: 3rem 0 3.5rem; }
