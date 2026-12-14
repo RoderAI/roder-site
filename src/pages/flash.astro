@@ -56,7 +56,7 @@ const features = [
         <p class="flash-lead">A lightweight coding agent app for Mac and Linux. Jump between projects at keyboard speed.</p>
         <div class="flash-actions">
           <a class="flash-button" href={mac.href}><Icon name="mac" /> Download for Mac</a>
-          <a class="flash-button flash-linux" href="#linux"><Icon name="terminal" /> Install on Linux</a>
+          <a class="flash-button flash-secondary flash-linux" href="#linux"><Icon name="terminal" /> Install on Linux</a>
         </div>
         <div class="flash-meta">
           <a class="flash-watch" href="#demos"><Icon name="play" /> Watch demos</a>
@@ -99,17 +99,21 @@ const features = [
           <section id="linux" aria-labelledby="linux-title">
             <h3 id="linux-title"><Icon name="terminal" /> Linux</h3>
             <h4>Ubuntu 24.04+ and Debian 13+</h4>
-            <div class="flash-debs">
-              <a class="flash-button" href={debX64.href}>Intel / AMD · .deb</a>
-              <a class="flash-button" href={debArm.href}>ARM64 · .deb</a>
-            </div>
-            <p>Open the package in your software installer, then launch <strong>Roder Flash</strong> from the app menu.</p>
+            <p>Run this in Terminal to add the signed Roder APT repository and install Flash. APT selects your CPU and handles future updates.</p>
+            <InstallCommand command="curl -fsSL https://roder.sh/apt/install.sh | sh" label="Install Flash with APT" />
+            <p>Launch <strong>Roder Flash</strong> from the app menu or run <code>roder-flash</code>. <a href="/apt/install.sh">View APT setup</a></p>
             <details>
-              <summary>Install the .deb with APT</summary>
-              <p>In the download folder, run the command for your CPU.</p>
-              {[{build: debX64, cpu: "Intel / AMD"}, {build: debArm, cpu: "ARM64"}].map(({build, cpu}) => (
-                <InstallCommand command={`sudo apt install ./${build.href.split("/").at(-1)}`} label={`Install Roder Flash for ${cpu}`} />
-              ))}
+              <summary>Download a .deb instead</summary>
+              <p>If Ubuntu opens an archive, close it without extracting. Open Terminal in your download folder and run the command below the matching file.</p>
+              <div class="flash-debs">
+                {[{build: debX64, cpu: "Intel / AMD", arch: "amd64"}, {build: debArm, cpu: "ARM64", arch: "arm64"}].map(({build, cpu, arch}) => {
+                  const file = build.href.split("/").at(-1)!.replace("_0.1.23_", "_0.1.23-1_");
+                  return <div data-arch={arch}>
+                    <a class="flash-button" href={`/apt/pool/${file}`}>{cpu} · .deb</a>
+                    <InstallCommand command={`sudo apt install ./${file}`} label={`Install Roder Flash for ${cpu}`} />
+                  </div>
+                })}
+              </div>
             </details>
             <h4>Install from the terminal without sudo</h4>
             <p>Requires glibc 2.39+, X11 or Wayland, and Vulkan drivers. The script detects your CPU and verifies the download.</p>
@@ -139,3 +143,34 @@ const features = [
     </section>
   </div>
 </Layout>
+
+
+<script>
+  const platform = navigator.platform;
+  const desktopLinux = /^Linux/i.test(platform) && !/Android|CrOS/i.test(navigator.userAgent);
+  const actions = document.querySelector(".flash-actions")!;
+  const linux = actions.querySelector(".flash-linux")!;
+  if (desktopLinux) {
+    actions.firstElementChild?.classList.add("flash-secondary");
+    linux.classList.remove("flash-secondary");
+    actions.prepend(linux);
+    const recommend = (arch: string) => {
+      const choice = document.querySelector(`[data-arch="${arch}"]`);
+      if (!choice) return;
+      choice.parentElement?.prepend(choice);
+      choice.querySelector("a")?.append(" · Recommended");
+    };
+    const hints = (navigator as Navigator & {
+      userAgentData?: { getHighEntropyValues(keys: string[]): Promise<{architecture?: string, bitness?: string}> }
+    }).userAgentData;
+    if (hints) {
+      hints.getHighEntropyValues(["architecture", "bitness"]).then(({architecture, bitness}) => {
+        if (bitness === "64" && (architecture === "arm" || architecture === "x86"))
+          recommend(architecture === "arm" ? "arm64" : "amd64");
+      }).catch(() => {});
+    } else if (/aarch64|arm64/i.test(platform)) recommend("arm64");
+    else if (/x86_64/i.test(platform)) recommend("amd64");
+  } else if (!/^Mac/.test(platform) || navigator.maxTouchPoints > 1) {
+    actions.firstElementChild?.classList.add("flash-secondary");
+  }
+</script>

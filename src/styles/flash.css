@@ -258,8 +258,8 @@
 .flash-install { text-align: center; background: #f0eadd; padding-block: clamp(3rem, 6.5vw, 6rem); }
 .flash-install img { border-radius: 24%; box-shadow: inset 0 0 0 1px #0001, 0 10px 26px #4f321a19; }
 .flash-install h2 { margin-top: 1.6rem; }
-.flash a.flash-linux { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; color: var(--ink); }
-.flash a.flash-linux:hover { background: #fff5; }
+.flash a.flash-secondary { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; color: var(--ink); }
+.flash a.flash-secondary:hover { background: #fff5; }
 .flash-hero .flash-meta { gap: 1em; margin-top: .55rem; }
 .flash-hero .flash-meta a { font-size: .9rem; text-decoration: none; }
 .flash-hero .flash-meta a:hover { text-decoration: underline; }
@@ -274,7 +274,7 @@
 .flash-platforms section { min-width: 0; border-top: 1px solid #c9bfad; padding-top: 1.6rem; scroll-margin-top: 2rem; }
 .flash-platforms h3 { display: flex; align-items: center; gap: .5em; font-size: 1.65rem; }
 .flash-platforms h4 { margin-block: 1.5rem .8rem; font-size: 1.08rem; }
-.flash-debs { display: flex; flex-wrap: wrap; gap: .6rem; }
+.flash-debs { display: grid; gap: .6rem; grid-template-columns: minmax(0,1fr); }
 .flash-platforms details .install-command { margin-block: .6rem; }
 .flash-platforms p { color: #534d45; margin-block: 1rem; line-height: 1.55; }
 .flash-platforms code { overflow-wrap: anywhere; }

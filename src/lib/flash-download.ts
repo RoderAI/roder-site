@@ -31,8 +31,10 @@ export function resolveFlashDownloads(entries: Release[]) {
 
   return {
     mac: archive("Roder-Flash-aarch64-apple-darwin.zip", "0.1.23"),
-    debX64: archive("roder-flash_{version}_amd64.deb", "0.1.23"),
-    debArm: archive("roder-flash_{version}_arm64.deb", "0.1.23"),
+    debX64: archive("roder-flash_{version}_amd64.deb", "0.1.23",
+      "d5c1495c95c5d2a021f9cb16b94a34b375ded21d2f069c2642f7965d82e7ef87"),
+    debArm: archive("roder-flash_{version}_arm64.deb", "0.1.23",
+      "f0e227a8366a6bb098d40e54f57bb11767edfc720fd27f1bd6cf64fbdd87461a"),
     x64: archive("Roder-Flash-x86_64-unknown-linux-gnu.tar.gz", "0.1.23",
       "442253cbd455563395fdbbd30937e6ffdea33227d58705b2266392e87b588e2a"),
     arm: archive("Roder-Flash-aarch64-unknown-linux-gnu.tar.gz", "0.1.23",

@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [master]
+  schedule:
+    - cron: "27 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +18,10 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.changes.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -28,12 +33,46 @@ jobs:
         env:
           PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.PUBLIC_POSTHOG_PROJECT_TOKEN }}
           PUBLIC_POSTHOG_HOST: ${{ vars.PUBLIC_POSTHOG_HOST }}
+      - id: changes
+        run: |
+          curl -fsSL --retry 3 https://roder.sh/apt/packages.tsv -o previous.tsv || touch previous.tsv
+          for cpu in amd64 arm64; do
+            version() { sed -n "s/.*roder-flash_\([0-9.]*\)_${cpu}.deb$/\1/p" "$1"; }
+            old=$(version previous.tsv)
+            new=$(version dist/apt/packages.tsv)
+            test -n "$new"
+            if [[ -n "$old" ]] && dpkg --compare-versions "$old" gt "$new"; then
+              echo "Refusing to downgrade $cpu from $old to $new"
+              exit 1
+            fi
+          done
+          if [[ "$GITHUB_EVENT_NAME" != schedule ]] || ! cmp -s previous.tsv dist/apt/packages.tsv; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changes.outputs.publish == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apt-utils
+          bash scripts/build-apt.sh
+      - if: steps.changes.outputs.publish == 'true'
+        name: Sign Flash package index
+        working-directory: dist/apt
+        env:
+          KEY: ${{ secrets.FLASH_APT_SIGNING_KEY }}
+        run: |
+          export GNUPGHOME=$(mktemp -d)
+          printf '%s' "$KEY" | gpg --batch --import
+          gpg --batch --digest-algo SHA256 --clearsign -o InRelease Release
+          gpg --dearmor -o "$RUNNER_TEMP/roder.gpg" roder.asc
+          gpgv --keyring "$RUNNER_TEMP/roder.gpg" InRelease
       - uses: actions/upload-pages-artifact@v5
+        if: steps.changes.outputs.publish == 'true'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
