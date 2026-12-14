@@ -24,6 +24,8 @@ assert.deepEqual(builds.debArm, fallback.debArm);
 const page = readFileSync("dist/flash/index.html", "utf8");
 const script = readFileSync("dist/flash/install.sh", "utf8");
 assert(page.includes("https://roder.sh/flash/install.sh | sh"));
+assert(script.includes('launcher="$HOME/.local/bin/roder-flash"'));
+assert(page.includes('data-copy-command="~/.local/bin/roder-flash"'));
 for (const arch of ["x86_64", "aarch64"]) {
   const match = script.match(new RegExp(`url='([^']+/Roder-Flash-${arch}-unknown-linux-gnu.tar.gz)'[;] hash='[a-f0-9]{64}'`));
   assert(match && page.includes(`href="${match[1]}"`), `Missing or mismatched ${arch} download`);
