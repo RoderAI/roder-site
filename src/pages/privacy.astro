@@ -1,0 +1,70 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Roder Flash Privacy Policy"
+  description="How Roder Flash handles information on your device and when you connect to other services."
+  canonicalPath="/privacy/"
+  image="/og/roder.png"
+>
+  <article class="privacy">
+    <h1>Roder Flash Privacy Policy</h1>
+    <p class="updated">Last updated <time datetime="2026-12-14">14 December 2026</time></p>
+
+    <p>
+      Roder Flash is a desktop coding workspace from L6 Software Ltd, trading as Composal.
+      You can use Flash without a Roder account. The app does not send your prompts, project
+      files, or usage analytics to Composal for telemetry or analytics.
+    </p>
+
+    <h2>Data on your device</h2>
+    <p>
+      Flash reads the project folders you open and saves settings, workspace state, and
+      conversation history so you can resume your work. Usage statistics are stored locally
+      and can be turned off. Flash uses your device’s filesystem permissions for local
+      files. You can remove local data by deleting the relevant files from your Roder
+      data directory.
+    </p>
+
+    <h2>Services you choose to use</h2>
+    <p>
+      When you use a connected model provider, backend, or tool, Flash may send it your
+      prompts, attachments, and relevant project or tool context to carry out your request.
+      Voice transcription sends the audio you choose to record to your selected transcription
+      provider. A remote workspace runs on the host you connect to. These services may
+      require their own sign-in and handle information under their own privacy policies.
+    </p>
+    <p>
+      Microsoft handles Store downloads and updates under its own privacy policy. Flash
+      releases distributed outside the Store may check for updates through GitHub.
+    </p>
+
+    <h2>Website and support</h2>
+    <p>
+      This website uses PostHog to understand page use and downloads and to diagnose website
+      errors. Flash’s local usage statistics are separate. If you contact us, we use the
+      details you share to respond. For privacy questions or requests, email
+      <a href="mailto:support@composal.ai">support@composal.ai</a>.
+    </p>
+  </article>
+</Layout>
+
+<style>
+  .privacy {
+    width: min(44rem, calc(100% - 2 * var(--page-gutter)));
+    margin-inline: auto;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .privacy h2 {
+    margin-top: 2rem;
+    border: 0;
+    padding-bottom: 0;
+  }
+
+  .updated {
+    color: var(--fg-muted);
+    margin-bottom: 1.75rem;
+  }
+</style>
