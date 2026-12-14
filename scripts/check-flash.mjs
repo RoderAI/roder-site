@@ -30,8 +30,11 @@ for (const arch of ["x86_64", "aarch64"]) {
   const match = script.match(new RegExp(`url='([^']+/Roder-Flash-${arch}-unknown-linux-gnu.tar.gz)'[;] hash='[a-f0-9]{64}'`));
   assert(match && page.includes(`href="${match[1]}"`), `Missing or mismatched ${arch} download`);
 }
-for (const arch of ["amd64", "arm64"]) {
-  const match = page.match(new RegExp(String.raw`href="https://github\.com/RoderAI/roder/releases/download/roder-gpui/v([0-9.]+)/(roder-flash_\1_${arch}\.deb)"`));
-  assert(match && page.includes(`sudo apt install ./${match[2]}`), `Missing or mismatched ${arch} package`);
+assert(page.includes("curl -fsSL https://roder.sh/apt/install.sh | sh"));
+for (const line of readFileSync("dist/apt/packages.tsv", "utf8").trim().split("\n")) {
+  const [hash, url] = line.split("\t");
+  assert.match(hash, /^[a-f0-9]{64}$/);
+  const file = url.split("/").at(-1).replace("_0.1.23_", "_0.1.23-1_");
+  assert(page.includes(`href="/apt/pool/${file}"`) && page.includes(`sudo apt install ./${file}`));
 }
 console.log("Flash installer commands and Linux downloads match.");
