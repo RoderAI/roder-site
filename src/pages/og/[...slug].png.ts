@@ -1,63 +1,55 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
-import { sortChangelog } from "../../lib/changelog";
-import { blogImage, getBlogPosts } from "../../lib/blog";
-import {
-  ogMetadataForChangelog,
-  ogMetadataForDesktopChangelog,
-  staticOgPages,
-  type OgImageMetadata,
-} from "../../lib/seo";
+import { docsSections } from "../../data/docsNavigation";
+import { getBlogPosts } from "../../lib/blog";
+import { versionLabel } from "../../lib/changelog";
 import {
   renderAdemarkOgImage,
   renderBenchmarkOgImage,
   renderOgImage,
   renderTerminalBenchOgImage,
+  type SocialCard,
 } from "../../lib/ogImage";
 
-type OgProps = { page: OgImageMetadata; benchmark?: "apply-patch" | "ademark-v2" | "terminal-bench" };
+const benchmarkCards = {
+  "apply-patch": renderBenchmarkOgImage,
+  "ademark-v2": renderAdemarkOgImage,
+  "terminal-bench": renderTerminalBenchOgImage,
+};
+
+type Props = { card: SocialCard } | { benchmark: keyof typeof benchmarkCards };
+
+function preview(slug: string, title: string, label: string) {
+  return { params: { slug }, props: { card: { title, label } } };
+}
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const changelogEntries = sortChangelog(await getCollection("changelog"));
-  const changelogImages = changelogEntries.map(ogMetadataForChangelog);
-  const desktopEntries = sortChangelog(await getCollection("desktopChangelog"));
-  const desktopImages = desktopEntries.map(ogMetadataForDesktopChangelog);
-  const pages = [...staticOgPages, ...changelogImages, ...desktopImages];
-
-  const blogImages = (await getBlogPosts()).map((post) => {
-    const slug = blogImage(post).slice("/og/".length, -".png".length);
-    const page: OgImageMetadata = {
-      slug,
-      title: post.data.title,
-      description: post.data.description,
-      eyebrow: post.data.category,
-      accent: "orange",
-    };
-    return { params: { slug }, props: { page, benchmark: post.data.benchmark } };
-  });
-
+  const [cli, desktop, posts] = await Promise.all([
+    getCollection("changelog"), getCollection("desktopChangelog"), getBlogPosts(),
+  ]);
   return [
-    ...pages.map((page) => ({
-      params: { slug: page.slug },
-      props: {
-        page,
-        benchmark:
-          page.slug === "benchmarks/ademark-v2"
-            ? ("ademark-v2" as const)
-            : page.slug === "benchmarks/terminal-bench"
-              ? ("terminal-bench" as const)
-              : page.slug === "benchmarks/apply-patch"
-                ? ("apply-patch" as const)
-                : undefined,
-      },
-    })),
-    ...blogImages,
+    preview("cli", "Roder CLI", "Terminal coding agent"),
+    preview("desktop", "Roder Desktop", "Workspace for coding agents"),
+    preview("harness", "The Roder harness", "Open-source Rust runtime"),
+    preview("docs", "Roder Docs", "Getting started"),
+    preview("changelog", "CLI changelog", "Release notes"),
+    preview("desktop/changelog", "Desktop changelog", "Release notes"),
+    preview("benchmarks", "Benchmarks", "Performance and methodology"),
+    preview("blog", "Engineering blog", "Inside Roder"),
+    preview("mission", "Design principles", "Our mission"),
+    preview("extensions", "Extension directory", "Build on Roder"),
+    preview("contact", "Contact the team", "Get in touch"),
+    ...docsSections.flatMap(({ label, items }) => items
+      .filter(({ href }) => href.startsWith("/docs/") && href !== "/docs/")
+      .map(({ href, title }) => preview(href.slice(1, -1), title, label))),
+    ...cli.map(entry => preview(`changelog/${entry.data.version}`, entry.data.headline, `CLI v${versionLabel(entry)}`)),
+    ...desktop.map(entry => preview(`desktop/changelog/${entry.data.version}`, entry.data.headline, `Desktop v${versionLabel(entry)}`)),
+    ...Object.keys(benchmarkCards).map(benchmark => ({ params: { slug: `benchmarks/${benchmark}` }, props: { benchmark } })),
+    ...posts.map(({ id, data }) => data.benchmark
+      ? { params: { slug: `blog/${id}` }, props: { benchmark: data.benchmark } }
+      : preview(`blog/${id}`, data.title, data.category)),
   ];
 };
 
-export const GET: APIRoute<OgProps> = ({ props }) => {
-  if (props.benchmark === "apply-patch") return renderBenchmarkOgImage();
-  if (props.benchmark === "ademark-v2") return renderAdemarkOgImage();
-  if (props.benchmark === "terminal-bench") return renderTerminalBenchOgImage();
-  return renderOgImage(props.page);
-};
+export const GET: APIRoute<Props> = ({ props }) =>
+  "benchmark" in props ? benchmarkCards[props.benchmark]() : renderOgImage(props.card);

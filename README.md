@@ -41,6 +41,7 @@ Astro will print the local URL, typically `http://localhost:4321`.
 npm run dev      # Start the Astro development server
 npm run start    # Alias for npm run dev
 npm run build    # Build the production site into dist/
+npm run check:seo # Recheck the existing build's search metadata and social cards
 npm run preview  # Preview the production build locally
 npm run astro    # Run the Astro CLI
 ```
@@ -54,6 +55,8 @@ npm run build
 ```
 
 The generated site is written to `dist/`.
+
+The build checks indexable pages against the sitemap and validates canonical URLs, structured data, breadcrumbs and 1200 × 630 PNG previews. Add new docs pages to `src/data/docsNavigation.ts` to generate their previews. Other page cards are registered in `src/pages/og/[...slug].png.ts`. The homepage uses `public/og/roder.png`, and Flash keeps its train illustration.
 
 ## Deployment
 

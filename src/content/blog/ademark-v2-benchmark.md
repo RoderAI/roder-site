@@ -1,6 +1,6 @@
 ---
 title: "Benchmarking Roder Desktop on ADEMark v2"
-description: "Roder Desktop v0.1.37 (roder 0.4.39) ranked #1 of 16 ADEs on ADEMark v2 raw (8 firsts, 4 top-third, 0 middle or bottom third) and #1 after Bare-CLI host normalization (6 firsts, 6 top-third, 0 middle or bottom third). Here are all 12 tests, Track C reliability checks, and the full methodology."
+description: "How we compared Roder Desktop with 15 other apps on ADEMark v2, tested reliability and adjusted for hardware differences across 12 tests."
 publishedAt: 2026-12-07
 category: Engineering benchmark
 tags: [Roder Desktop, ADEMark, Claude Code, Rust, Electron, benchmarks]

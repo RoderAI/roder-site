@@ -42,13 +42,10 @@
   text-decoration: none;
 }
 
-.bench-tab.active {
-  background: #18191d;
-  color: #f8f7f4;
-}
-
+.bench-tab.active,
 .bench-tab.active small {
-  color: #ffb08c;
+  color: var(--fg);
+  font-weight: 800;
 }
 
 .bench-heading {

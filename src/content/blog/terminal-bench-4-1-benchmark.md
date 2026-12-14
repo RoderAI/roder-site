@@ -1,6 +1,6 @@
 ---
 title: "Roder CLI Places #1 on Terminal-Bench 4.1 (73.0%, 46/63)"
-description: "Running task-aware Auto mode across Claude Fable 5.2 and GPT-6.2 Astra at xhigh reasoning, Roder CLI solved 46 of 63 tasks (73.0%) on Terminal-Bench 4.1 with 0 safety blocks, 100% graded coverage, ATIF-v1.8 trajectories, and verifiable SHA-256 trial proofs."
+description: "How Roder CLI solved 46 of 63 tasks on Terminal-Bench 4.1 with Auto routing between Claude Fable 5.2 and GPT-6.2 Astra. Includes traces and verification data."
 publishedAt: 2026-12-09
 category: Engineering benchmark
 tags: [Roder CLI, Terminal-Bench, Harbor, Auto routing, Rust, benchmarks]

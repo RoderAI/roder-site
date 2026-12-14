@@ -2,7 +2,6 @@
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import { changelogUrl, formatReleaseDate, sortChangelog, versionLabel } from "../../lib/changelog";
-import { changelogOgImage } from "../../lib/seo";
 import "../../styles/changelog.css";
 
 export async function getStaticPaths() {
@@ -28,10 +27,8 @@ const { Content } = await render(entry);
 ---
 
 <Layout
-  title={`${versionLabel(entry)}: ${entry.data.headline}`}
+  title={`Roder CLI ${versionLabel(entry)} · ${entry.data.headline}`}
   description={entry.data.summary}
-  image={changelogOgImage(entry)}
-  imageAlt={`Roder ${versionLabel(entry)} changelog social preview`}
   type="article"
   publishedTime={entry.data.releaseDate}
   tags={["Roder CLI", "changelog", entry.data.tag]}

@@ -27,7 +27,6 @@
 /* Switch sits under the title, as a quiet segmented control. */
 .changelog-switch { margin: 0; font-family: var(--sans); font-size: .9rem; font-weight: 600; border-radius: 8px; }
 .changelog-switch a { padding: .35rem .95rem; border-radius: 6px; }
-.changelog-switch a[aria-current="page"] { background: var(--graphite); color: #fff; }
 .changelog-switch a:focus-visible,
 .changelog-feature a:focus-visible,
 .changelog-entry a:focus-visible,

@@ -9,7 +9,7 @@ import {
   TERMINAL_BENCH_OG_HIGHLIGHTS,
   TERMINAL_BENCH_SOURCE,
 } from "../data/terminalBench";
-import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_NAME, SITE_URL, type OgImageMetadata } from "./seo";
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "./seo";
 
 type OgElement = {
   $$typeof: symbol;
@@ -41,29 +41,6 @@ function element(type: string, props: Record<string, unknown> = {}, ...children:
       children: children.length === 1 ? children[0] : children,
     },
   };
-}
-
-function roderMark() {
-  return element(
-    "img",
-    {
-      src: roderIcon,
-      width: 116,
-      height: 116,
-      style: {
-        display: "flex",
-        width: 116,
-        height: 116,
-        objectFit: "contain",
-      },
-    },
-  );
-}
-
-function accentColor(accent: OgImageMetadata["accent"]) {
-  if (accent === "mint") return "#66d7ad";
-  if (accent === "graphite") return "#111316";
-  return "#ff4d00";
 }
 
 export function renderBenchmarkOgImage(): Response {
@@ -268,144 +245,34 @@ export function renderTerminalBenchOgImage(): Response {
   );
 }
 
-export function renderOgImage(metadata: OgImageMetadata): Response {
-  const accent = accentColor(metadata.accent);
-  const card = element(
-    "div",
-    {
-      style: {
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        padding: "62px 72px",
-        background: "#f7f8f6",
-        color: "#111316",
-        fontFamily: "Inter, Arial, sans-serif",
-        position: "relative",
-        overflow: "hidden",
-      },
-    },
-    element("div", {
-      style: {
-        position: "absolute",
-        left: 0,
-        top: 0,
-        width: "100%",
-        height: 14,
-        background: accent,
-      },
+export type SocialCard = { title: string; label: string };
+
+const summit = `data:image/png;base64,${readFileSync(join(cwd(), "src/assets/social-summit.png"), "base64")}`;
+const bold = readFileSync(new URL(import.meta.resolve("@fontsource/geist/files/geist-latin-800-normal.woff")));
+
+export function renderOgImage({ title, label }: SocialCard): Response {
+  // Long release headlines need room to wrap above the foothills.
+  const size = title.length > 105 ? 41 : title.length > 74 ? 48 : title.length > 42 ? 58 : title.length > 16 ? 78 : 96;
+  const panel = (style: Style, ...children: unknown[]) => element("div", { style }, ...children);
+  const card = panel({
+    width: "100%", height: "100%", flexDirection: "column", padding: "64px 70px",
+    fontFamily: "Geist", fontWeight: 800, color: "#161514", background: "#f9f0df",
+  },
+    element("img", {
+      src: summit, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT,
+      style: { position: "absolute", left: 0, top: 0 },
     }),
-    element("div", {
-      style: {
-        position: "absolute",
-        right: -120,
-        top: 70,
-        width: 420,
-        height: 420,
-        border: "2px solid rgba(17, 19, 22, 0.08)",
-        borderRadius: 36,
-        transform: "rotate(18deg)",
-      },
-    }),
-    element("div", {
-      style: {
-        position: "absolute",
-        right: 110,
-        bottom: 100,
-        width: 220,
-        height: 220,
-        border: `28px solid ${accent}`,
-        opacity: 0.12,
-        borderRadius: 24,
-        transform: "rotate(-14deg)",
-      },
-    }),
-    element(
-      "div",
-      { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
-      element(
-        "div",
-        { style: { display: "flex", alignItems: "center", gap: 24 } },
-        roderMark(),
-        element(
-          "div",
-          { style: { display: "flex", flexDirection: "column", gap: 4 } },
-          element("div", { style: { fontSize: 42, fontWeight: 800, letterSpacing: -1 } }, SITE_NAME),
-          element("div", { style: { fontSize: 18, color: "rgba(17, 19, 22, 0.58)", fontWeight: 700 } }, metadata.eyebrow),
-        ),
-      ),
-      metadata.version
-        ? element(
-            "div",
-            {
-              style: {
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                minWidth: 146,
-                height: 70,
-                border: `3px solid ${accent}`,
-                borderRadius: 12,
-                fontSize: 34,
-                fontWeight: 900,
-                fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
-              },
-            },
-            `v${metadata.version}`,
-          )
-        : element("div", { style: { width: 146 } }),
+    panel({ alignItems: "center", gap: 13, marginLeft: -9, fontSize: 39, letterSpacing: -2 },
+      element("img", { src: roderIcon, width: 65, height: 65 }),
+      "Roder",
     ),
-    element(
-      "div",
-      { style: { display: "flex", flexDirection: "column", gap: 26, maxWidth: 900 } },
-      element(
-        "div",
-        {
-          style: {
-            fontSize: metadata.title.length > 62 ? 56 : 68,
-            lineHeight: 1.02,
-            fontWeight: 900,
-            letterSpacing: -2,
-          },
-        },
-        metadata.title,
-      ),
-      element(
-        "div",
-        {
-          style: {
-            maxWidth: 840,
-            color: "rgba(17, 19, 22, 0.68)",
-            fontSize: 28,
-            lineHeight: 1.28,
-            fontWeight: 650,
-          },
-        },
-        metadata.description,
-      ),
-    ),
-    element(
-      "div",
-      {
-        style: {
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          color: "rgba(17, 19, 22, 0.56)",
-          fontSize: 20,
-          fontWeight: 750,
-          fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
-        },
-      },
-      element("div", {}, new URL(SITE_URL).hostname),
-      element("div", {}, "tools · policy · state · replay"),
+    panel({ flexDirection: "column", width: 695, height: 380, justifyContent: "center", gap: 14 },
+      panel({ fontSize: 28, color: "#af3a06", letterSpacing: -0.7 }, label),
+      panel({ fontSize: size, letterSpacing: -0.052 * size, lineHeight: 1.04 }, title),
     ),
   );
-
   return new ImageResponse(card, {
-    width: OG_IMAGE_WIDTH,
-    height: OG_IMAGE_HEIGHT,
+    width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT,
+    fonts: [{ name: "Geist", data: bold, weight: 800, style: "normal" }],
   });
 }

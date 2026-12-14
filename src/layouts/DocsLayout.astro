@@ -1,6 +1,6 @@
 ---
 import Layout from "./Layout.astro";
-import { docsOgImageForPath } from "../lib/seo";
+import { docsSections } from "../data/docsNavigation";
 import "../styles/doc-diagrams.css";
 
 export interface Props {
@@ -14,121 +14,12 @@ export interface Props {
 const { title, eyebrow, description, prev, next } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const canonicalPath = Astro.url.pathname;
-
-const sections = [
-  {
-    label: "Getting started",
-    items: [
-      { href: "/docs/", title: "Overview" },
-      { href: "/docs/install/", title: "Install & run" },
-      { href: "/docs/distributions/", title: "Builds & features" },
-      { href: "/changelog/", title: "CLI changelog" },
-      { href: "/desktop/changelog/", title: "Desktop changelog" },
-      { href: "/docs/use-cases/", title: "Use cases" },
-      { href: "/docs/evals/", title: "Eval harness" },
-    ],
-  },
-  {
-    label: "Desktop & workspaces",
-    items: [
-      { href: "/docs/desktop/", title: "Desktop guide" },
-      { href: "/docs/persistent-agents/", title: "Roders & issues" },
-      { href: "/docs/cloud-machines/", title: "Cloud Machines" },
-      { href: "/docs/tui/", title: "Terminal interface" },
-    ],
-  },
-  {
-    label: "Models & providers",
-    items: [
-      { href: "/docs/providers/", title: "Inference providers" },
-      { href: "/docs/agent-backends/", title: "Agent backends" },
-      { href: "/docs/model-routing/", title: "Model profiles & routing" },
-      { href: "/docs/context/", title: "Context & compaction" },
-      { href: "/docs/claude-code/", title: "Claude Code provider" },
-      { href: "/docs/openrouter/", title: "OpenRouter" },
-      { href: "/docs/roder-cloud/", title: "roder.cloud provider" },
-      { href: "/docs/fireworks/", title: "Fireworks provider" },
-      { href: "/docs/vertex/", title: "Google Vertex AI" },
-      { href: "/docs/tool-search/", title: "Provider tool search" },
-    ],
-  },
-  {
-    label: "Agents & automation",
-    items: [
-      { href: "/docs/agent-control/", title: "Agent control" },
-      { href: "/docs/skills/", title: "Skills & commands" },
-      { href: "/docs/agent-swarm/", title: "Agent swarm" },
-      { href: "/docs/ultra-mode/", title: "Ultra mode" },
-      { href: "/docs/goal-mode/", title: "Plan mode & goals" },
-      { href: "/docs/thread-followups/", title: "Thread follow-ups" },
-      { href: "/docs/workflows/", title: "Dynamic workflows" },
-      { href: "/docs/roadmap-loop/", title: "Roadmap orchestration" },
-      { href: "/docs/local-hooks/", title: "Local hooks" },
-      { href: "/docs/code-review/", title: "Code review" },
-    ],
-  },
-  {
-    label: "Browser & media",
-    items: [
-      { href: "/docs/computer-use/", title: "Computer use & browsers" },
-      { href: "/docs/browser-decisions/", title: "Browser decisions" },
-      { href: "/docs/chrome/", title: "Chrome browser control" },
-      { href: "/docs/media-generation/", title: "Media generation" },
-      { href: "/docs/speech/", title: "Speech" },
-    ],
-  },
-  {
-    label: "Tools & remote execution",
-    items: [
-      { href: "/docs/tools/", title: "Tools & policy" },
-      { href: "/docs/code-search/", title: "Code & web search" },
-      { href: "/docs/codex-parity-tools/", title: "Codex-parity tools" },
-      { href: "/docs/edit-tools/", title: "Edit tools package" },
-      { href: "/docs/zerolang/", title: "Zerolang graph edits" },
-      { href: "/docs/blaxel-runner/", title: "Blaxel sandbox runner" },
-      { href: "/docs/remote-nodes/", title: "Remote agent nodes" },
-      { href: "/docs/hosted-service/", title: "Hosted service" },
-    ],
-  },
-  {
-    label: "State & observability",
-    items: [
-      { href: "/docs/event-bus/", title: "Events & replay" },
-      { href: "/docs/sessions/", title: "Sessions & state" },
-      { href: "/docs/lifecycle-recovery/", title: "Lifecycle recovery" },
-      { href: "/docs/workspace-forks/", title: "Workspace forks" },
-      { href: "/docs/memories/", title: "Memory & embeddings" },
-      { href: "/docs/knowledge/", title: "Project knowledge" },
-      { href: "/docs/usage-analytics/", title: "Usage analytics" },
-    ],
-  },
-  {
-    label: "Build on Roder",
-    items: [
-      { href: "/docs/architecture/", title: "Runtime architecture" },
-      { href: "/docs/extensibility/", title: "Extension model" },
-      { href: "/docs/sdk/", title: "TypeScript SDK" },
-      { href: "/extensions/", title: "Extension directory" },
-      { href: "/docs/mcp/", title: "MCP integration" },
-      { href: "/docs/process-extensions/", title: "Process extensions" },
-      { href: "/docs/cursor-sdk-agents/", title: "Cursor SDK agents" },
-    ],
-  },
-  {
-    label: "Protocols",
-    items: [
-      { href: "/docs/app-server/", title: "App server" },
-      { href: "/docs/acp/", title: "ACP compatibility" },
-    ],
-  },
-];
 ---
 
 <Layout
-  title={`${title} · Roder`}
+  title={path === "/docs" ? "Roder Docs · Install, configure and run coding agents" : `${title} · Roder Docs`}
   description={description}
   canonicalPath={canonicalPath}
-  image={docsOgImageForPath(canonicalPath)}
 >
   <div class="docs-container">
     <div class="docs-shell">
@@ -136,7 +27,7 @@ const sections = [
         <details class="docs-navigation" open>
           <summary>Browse docs</summary>
           <nav aria-label="Documentation">
-        {sections.map((section) => (
+        {docsSections.map((section) => (
           <>
             <h4>{section.label}</h4>
             <ul>
@@ -145,7 +36,7 @@ const sections = [
                 const active = itemPath === path;
                 return (
                   <li>
-                    <a href={item.href} class={active ? "active" : ""}>{item.title}</a>
+                    <a href={item.href} aria-current={active ? "page" : undefined}>{item.title}</a>
                   </li>
                 );
               })}
@@ -200,7 +91,6 @@ const sections = [
   .sidebar a { font-size: 0.9rem; }
   .sidebar a:focus-visible,
   .next-prev a:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
-  .sidebar a.active { background: #fff; box-shadow: inset 2px 0 0 var(--accent-strong); font-weight: 600; }
 
   .doc-content .doc-category {
     margin: 0 0 0.6rem;

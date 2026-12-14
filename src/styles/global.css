@@ -14,8 +14,8 @@
   --border: #dfe4de;
   --code-bg: #111316;
   --code-fg: #f6f7f5;
-  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   /* Shared page container: content edges, nav and footer all use these. */
   --page-max: 1180px;
   --page-gutter: 1.5rem;
@@ -145,7 +145,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
 }
 
 .sidebar a:hover { background: var(--bg-card); color: var(--fg); text-decoration: none; }
-.sidebar a.active { background: var(--bg-card); color: var(--accent-strong); }
+.sidebar a[aria-current="page"] { color: var(--fg); font-weight: 700; }
 .docs-navigation > summary { display: none; }
 
 .doc-content { min-width: 0; max-width: 790px; }
@@ -376,8 +376,8 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
 }
 
 .changelog-switch a[aria-current="page"] {
-  background: var(--border);
-  color: inherit;
+  font-weight: 700;
+  color: var(--fg);
 }
 
 .changelog-release-card {

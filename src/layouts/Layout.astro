@@ -1,4 +1,8 @@
 ---
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import { structuredData, type Application } from "../lib/structuredData";
 import "../styles/global.css";
 import "../styles/nav.css";
 import "../styles/product-navigation.css";
@@ -17,11 +21,13 @@ export interface Props {
   modifiedTime?: Date | string;
   tags?: string[];
   noindex?: boolean;
+  application?: Application;
+  articleSection?: string;
 }
 
 const {
   title,
-  description = "Roder is an open Rust harness for coding agents, with desktop and terminal clients for real project work.",
+  description,
   canonicalPath,
   image,
   imageAlt,
@@ -44,7 +50,8 @@ const seo = buildSeo({
   noindex,
 });
 
-const flashPage = canonicalPath === "/flash/";
+const schema = structuredData(seo, Astro.props.application, Astro.props.articleSection);
+const flashPage = seo.pathname === "/flash/";
 const DOWNLOAD_HREF = flashPage ? "#download" : "/desktop/#download";
 const navItems = [
   { href: "/flash/", label: "Flash" },
@@ -103,11 +110,12 @@ const navCurrent = (href: string) =>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={seo.description} />
-    {seo.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="robots" content={seo.noindex ? "noindex, nofollow" : "max-image-preview:large"} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={seo.canonicalUrl} />
     <link rel="alternate" type="application/rss+xml" title="Roder Blog" href="/blog/rss.xml" />
     <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content={seo.type} />
     <meta property="og:title" content={seo.title} />
     <meta property="og:description" content={seo.description} />
@@ -131,20 +139,18 @@ const navCurrent = (href: string) =>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600;700&display=swap"
-    />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
     <title>{seo.title}</title>
+    {!seo.noindex && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
+    )}
     <slot name="head" />
     <PostHog />
   </head>
   <body class:list={{ "flash-site": flashPage }}>
     <header class="site-header" data-site-header>
       <div class="nav-island">
-        <a class="brand" href="/"><img src="/roder-icon.png" alt="" /> <span>Roder</span></a>
+        <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" /> <span>Roder</span></a>
         <nav class="nav-links" aria-label="Primary">
           {navItems.map((item) => (
             <a href={item.href} aria-current={navCurrent(item.href)} rel={item.external ? "noopener noreferrer" : undefined}>{item.label}</a>
