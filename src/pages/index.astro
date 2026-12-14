@@ -1,4 +1,5 @@
 ---
+import Express from "../components/flash/Express.astro";
 import Layout from "../layouts/Layout.astro";
 import HarnessStack from "../components/HarnessStack.astro";
 import DownloadButton from "../components/ui/DownloadButton.astro";
@@ -175,7 +176,7 @@ const choices = [
     <section class="product-container home-section" aria-labelledby="home-ways-heading">
       <h2 id="home-ways-heading">Choose how you work</h2>
       <a class="flash-launch" href="/flash/">
-        <img src="/product/flash/express.webp" width="1920" height="819" loading="lazy" alt="" />
+        <Express teaser />
         <span>
           <strong>Roder <i>Flash</i></strong>
           A lightweight Mac app for coding agents.

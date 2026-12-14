@@ -1,0 +1,108 @@
+---
+import { flashResults, flashResultsPath } from "../../lib/flash-benchmarks";
+import "../../styles/flash-benchmarks.css";
+
+const results = flashResults;
+const { control, optimized } = results;
+const metric = (name: string, before: number, after: number, digits = 1) => ({
+  name, before, after, digits, change: (after / before - 1) * 100,
+});
+
+const idle = (size: "five" | "twenty") => [
+  metric("Median memory (MiB)", control[size].app_median_mb, optimized[size].app_median_mb),
+  metric("CPU wakeups/s", control[size].wakeups_per_s, optimized[size].wakeups_per_s),
+  metric("CPU (% of one core)", control[size].cpu_percent, optimized[size].cpu_percent, 2),
+];
+const five = idle("five");
+const twenty = idle("twenty");
+const streams = [
+  metric("Memory, p95 (MiB)", control.stream.app_p95_mb, optimized.stream.app_p95_mb),
+  metric("With agents, p95 (MiB)", control.stream.total_p95_mb, optimized.stream.total_p95_mb),
+  metric("CPU (% of one core)", control.stream.cpu_percent, optimized.stream.cpu_percent, 2),
+  metric("CPU wakeups/s", control.stream.wakeups_per_s, optimized.stream.wakeups_per_s),
+];
+const groups = [
+  { name: "5 idle threads", rows: five },
+  { name: "20 idle threads", rows: [...twenty,
+    metric("MiB per extra thread", control.mib_per_extra_thread, optimized.mib_per_extra_thread, 2),
+  ] },
+  { name: "5 simultaneous streams and 5 idle threads", rows: streams },
+  { name: "Background server after quitting Flash", rows: [
+    metric("Memory after 60 s (MiB)", control.quit_median_mib, optimized.quit_median_mib),
+  ] },
+  { name: "Median timings (ms)", rows: [
+    metric("⌘T to saved tab", control.ms.cmd_t_to_tabs_saved_ms, optimized.ms.cmd_t_to_tabs_saved_ms),
+    metric("Enter to local request", control.ms.enter_to_request_ms, optimized.ms.enter_to_request_ms),
+    metric("Enter to first saved text", control.ms.enter_to_delta_timestamp_ms, optimized.ms.enter_to_delta_timestamp_ms),
+  ] },
+];
+const chart = [
+  { title: "5 idle threads", summary: "Median", stat: five[0] },
+  { title: "20 idle threads", summary: "Median", stat: twenty[0] },
+  { title: "5 simultaneous streams", summary: "95th percentile", stat: streams[0] },
+];
+const scale = Math.max(...chart.flatMap(({ stat }) => [stat.before, stat.after]));
+---
+
+<section id="benchmarks" class="flash-width flash-bench" aria-labelledby="flash-bench-title">
+  <div class="bench-intro">
+    <div>
+      <p class="bench-label">ADEMark · Track A</p>
+      <h2 id="flash-bench-title">20 idle threads.<br /><em>{Math.round(twenty[0].after)} MiB.</em></h2>
+      <p class="bench-lead">
+        With 20 threads open, Flash and its background server used {Math.round(-twenty[0].change)}% less memory
+        and woke the CPU {Math.round(-twenty[1].change)}% less often. With five agents streaming at once, CPU use fell {Math.round(-streams[2].change)}%.
+      </p>
+      <p class="bench-context">We compared two local development builds of Flash 0.1.18 on an Apple M5 Pro with 64 GiB of memory. This run covers part of Track A and carries no official ranking.</p>
+    </div>
+    <div class="bench-chart" role="group" aria-label="Memory before and after optimization">
+      {chart.map(({ title, summary, stat }) => (
+        <div>
+          <h3>{title} <span>{summary}</span></h3>
+          {[stat.before, stat.after].map((value, index) => (
+            <div class="bench-bar">
+              <span>{index === 0 ? "Before" : "After"}</span>
+              <div aria-hidden="true"><i style={{ width: `${100 * value / scale}%` }}></i></div>
+              <span>{value.toFixed(1)} MiB</span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <details>
+    <summary>All measurements and methodology</summary>
+    <div class="bench-report">
+      <table aria-label="Roder Flash before and after optimization">
+        <thead>
+          <tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr>
+        </thead>
+        {groups.map(({ name, rows }) => (
+          <tbody>
+            <tr><th scope="rowgroup" colspan="4">{name}</th></tr>
+            {rows.map(({ name, before, after, digits, change }) => (
+              <tr>
+                <th scope="row">{name}</th>
+                <td>{before.toFixed(digits)}</td>
+                <td>{after.toFixed(digits)}</td>
+                <td>{change > 0 ? "+" : "−"}{Math.abs(change).toFixed(1)}%</td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+      <div class="bench-method">
+        <h3>How we tested</h3>
+        <p>On <time datetime={results.date}>14 December 2026</time>, we ran the same <a href={`https://github.com/zqkra/ademark/blob/${results.ademark}/TESTS.md`}>ADEMark replay workloads</a> on macOS 27.2.1 before (<code>{control.commit}</code>) and after (<code>{optimized.commit}</code>) the optimizations. Both builds used the release profile.</p>
+        <p>We sampled Flash and its server four times a second for 60 seconds at each idle thread count. The per-thread figure includes caches. We measured server memory one minute after quitting and took the median of three trials.</p>
+        <p>We replayed five streams for three minutes. Both builds completed all five file reads and returned the expected answers. We counted agent memory separately. In another run, we closed Flash midstream, reopened the same thread and received the complete response.</p>
+        <p>The Mac was locked and other work ran during sampling. CPU and timing results are approximate. We measured ten new threads per build in separate timing runs. These timings track local requests and saved data, so they exclude screen rendering.</p>
+        <a class="bench-download" href={`${flashResultsPath}/roder-flash-ademark.zip`} download>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg>
+          Download JSON and CSV data (ZIP)
+        </a>
+      </div>
+    </div>
+  </details>
+</section>

@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { flashResults } from "../../lib/flash-benchmarks";
 import BenchmarksNav from "../../components/benchmarks/BenchmarksNav.astro";
 import {
   ADEMARK_RAW_STANDINGS,
@@ -13,12 +14,13 @@ import { applyPatchBenchmark, ms, warmSpeedup } from "../../data/applyPatchBench
 import "../../styles/benchmarks.css";
 
 const roderRaw = ADEMARK_RAW_STANDINGS.find((s) => s.id === "roder-desktop")!;
+const { control, optimized } = flashResults;
 const lf100k = applyPatchBenchmark.workloads[1];
 ---
 
 <Layout
   title="Roder Benchmarks"
-  description="Current benchmark results for Roder Desktop (ADEMark v2), Roder CLI (Terminal-Bench 4.1), and Roder's Rust filesystem apply_patch executor."
+  description="Current benchmark results for Roder Flash, Roder Desktop (ADEMark v2), Roder CLI (Terminal-Bench 4.1), and Roder's Rust filesystem apply_patch executor."
   canonicalPath="/benchmarks/"
   image="/og/benchmarks.png"
 >
@@ -28,7 +30,7 @@ const lf100k = applyPatchBenchmark.workloads[1];
     <header class="bench-heading">
       <h1 id="benchmarks-title">Benchmarks</h1>
       <p class="bench-dek">
-        Current measurements across three layers of Roder: desktop responsiveness, memory, and token efficiency on ADEMark v2; autonomous coding capability on Terminal-Bench 4.1; and real-file disk execution on <code>apply_patch</code>.
+        Explore responsiveness and memory in Flash and Desktop, coding performance in the CLI, and the time it takes <code>apply_patch</code> to edit real files.
       </p>
     </header>
 
@@ -58,6 +60,25 @@ const lf100k = applyPatchBenchmark.workloads[1];
           <div class="bench-mini mint">
             <strong>{formatMetric("A5/total", roderRaw.cells["A5/total"]!.value)}</strong>
             <span>At rest (0 MB agents)</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="bench-suite-card" href="/flash/#benchmarks">
+        <div>
+          <h2>Roder Flash with 20 threads open</h2>
+          <p class="bench-suite-meta">Mac · Flash 0.1.18 development builds · Local ADEMark Track A subset</p>
+          <p>We replayed the same workloads before and after optimizing Flash. See how much memory the app and its background server used with idle threads, five agents streaming at once and the window closed.</p>
+          <span class="bench-suite-cta">Compare builds and download the data <span aria-hidden="true">→</span></span>
+        </div>
+        <div class="bench-suite-metrics">
+          <div class="bench-mini">
+            <strong>{control.twenty.app_median_mb.toFixed(1)} MiB</strong>
+            <span>Before · 20 idle threads</span>
+          </div>
+          <div class="bench-mini mint">
+            <strong>{optimized.twenty.app_median_mb.toFixed(1)} MiB</strong>
+            <span>After · 20 idle threads</span>
           </div>
         </div>
       </a>

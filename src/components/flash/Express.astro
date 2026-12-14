@@ -1,0 +1,71 @@
+---
+import Icon from "./FlashIcon.astro";
+import "../../styles/flash-express.css";
+
+interface Props { teaser?: boolean }
+const { teaser = false } = Astro.props;
+const print = "/product/flash/express.webp";
+---
+<flash-express class="flash-art">
+  <img src={print} width="1920" height="819" loading={teaser ? "lazy" : "eager"}
+    fetchpriority={teaser ? "low" : "high"}
+    alt={teaser ? "" : "An orange high-speed train crosses a mountain viaduct at sunrise."} />
+
+  <!-- Only instantiate the second image when the scene comes into view. -->
+  <template>
+    <svg class="express-scene" aria-hidden="true" viewBox="0 0 1920 819" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- The contour of the mountain ridge keeps the rising sun behind the snow. -->
+        <clipPath id="express-sky">
+          <path d="M970 0H1920V230L1895 222L1874 213L1851 216L1815 196L1805 184L1780 177L1759 167L1741 181L1710 199L1687 203L1667 225L1647 227L1621 247L1605 243L1564 270L1540 269L1501 293L1474 298L1465 294L1451 296L1409 281L1372 301L1344 310L1304 335L1282 332L1250 348L1215 341L1202 345L1162 330L1121 356L1108 355L1077 380L1024 365L970 394Z" />
+        </clipPath>
+        <!-- The train is clipped directly from the final print at its native scale. -->
+        <clipPath id="express-body">
+          <path d="M768 653C774 602 868 546 978 491Q1032 444 1085 417C1161 372 1274 360 1383 387L1921 534V585L920 721C835 728 763 709 768 653Z" />
+        </clipPath>
+        <linearGradient id="express-reflection">
+          <stop stop-color="#fff5cf" stop-opacity="0" />
+          <stop offset=".6" stop-color="#fff5cf" stop-opacity=".64" />
+          <stop offset="1" stop-color="#fff5cf" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="express-lamp">
+          <stop stop-color="white" />
+          <stop offset=".24" stop-color="#ffecab" stop-opacity=".8" />
+          <stop offset="1" stop-color="#ffba44" stop-opacity="0" />
+        </radialGradient>
+        <path id="express-swift" d="M-15 -3Q-5 -4 0 0Q6 -4 14 -2Q5 -1 0 4Q-6 -1 -15 -3Z" />
+      </defs>
+      <g class="express-land">
+        <image href="/product/flash/valley.webp" width="1920" height="819" preserveAspectRatio="none" />
+        <g clip-path="url(#express-sky)">
+          <circle class="express-sun" cx="1523" cy="286" r="280" fill="#ff6607" style="mix-blend-mode:multiply" />
+          <g class="express-clouds">
+            <path fill="#fff0d4" d="M1165 224L1248 213L1279 216L1328 205L1354 211L1441 212L1300 223L1346 225L1221 234L1270 226ZM1342 265L1419 254L1430 257L1460 247L1486 254L1532 257ZM1663 158L1742 146L1752 148L1791 139L1870 145Z" />
+            <path fill="#514436" opacity=".28" d="M1031 261L1112 241L1158 239L1190 226L1220 228L1284 220L1163 242L1201 241ZM1091 242L1178 217L1193 220L1250 210L1158 229ZM1762 146L1817 125L1842 125L1860 116L1918 125L1850 131L1891 134Z" />
+          </g>
+          <g class="express-birds" fill="#322620">
+            <use href="#express-swift" x="1537" y="165" />
+            <use href="#express-swift" x="1572" y="143" />
+            <use href="#express-swift" x="1610" y="127" />
+          </g>
+        </g>
+        <g class="express-train">
+          <path d="M767 737L1920 585L1920 591L900 728Z" fill="#191612" opacity=".66" />
+          <g clip-path="url(#express-body)">
+            <image href={print} width="1920" height="819" />
+            <path class="express-glint" d="M556 735L734 362H964L786 735Z" fill="url(#express-reflection)" />
+          </g>
+          <ellipse class="express-light" cx="1114" cy="537" rx="120" ry="33" fill="url(#express-lamp)" transform="rotate(-14 1114 537)" />
+        </g>
+      </g>
+    </svg>
+  </template>
+</flash-express>
+{!teaser && (
+  <button type="button" class="express-control" aria-label="Replay train animation" hidden>
+    <Icon name="resume" /><Icon name="pause" /><Icon name="play" />
+  </button>
+)}
+<script>
+  import "../../scripts/flash-express";
+</script>

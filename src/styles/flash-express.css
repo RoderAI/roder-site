@@ -1,0 +1,82 @@
+flash-express {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1920 / 819;
+  pointer-events: none;
+}
+flash-express img, .express-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Avoid briefly showing the parked train on first paint. If the module
+     cannot start, reveal the static print automatically. */
+  flash-express:not([data-ready]) img { animation: express-fallback 2s step-end; }
+}
+@keyframes express-fallback { from { opacity: 0; } to { opacity: 1; } }
+
+.express-scene {
+  isolation: isolate;
+  background: #ffe6c4;
+  animation: express-print 4.25s both;
+}
+.express-land {
+  transform-origin: 1380px 535px;
+  animation: express-camera 3.75s cubic-bezier(.22,.1,.3,1) both;
+}
+.express-sun { animation: express-sunrise 2.85s cubic-bezier(.22,.6,.21,1) both; }
+.express-birds { animation: express-flight 3.65s ease-out both; }
+.express-clouds { animation: express-drift 3.75s ease-out both; }
+/* The rail runs to a vanishing point beyond the right edge of the print.
+   Scaling about that point keeps the train on the rails along the approach. */
+.express-train {
+  transform-origin: 2200px 548px;
+  animation: express-arrive 2.9s .62s cubic-bezier(.42,.04,.28,1) both;
+}
+.express-glint { animation: express-glint 1.14s 2.18s ease-in-out both; }
+.express-light { animation: express-light 1.9s 1.18s both; }
+.express-paused, .express-paused * { animation-play-state: paused; }
+@keyframes express-print {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes express-camera { from { transform: scale(1.055); } to { transform: none; } }
+@keyframes express-sunrise { from { transform: translateY(352px); } to { transform: none; } }
+@keyframes express-drift { from { transform: translateX(85px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes express-flight {
+  from { transform: translate(227px, 38px); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: none; }
+}
+@keyframes express-arrive { from { transform: scale(.17); } to { transform: scale(1); } }
+@keyframes express-glint { from { transform: translateX(-170px); } to { transform: translateX(1400px); } }
+@keyframes express-light { 0%, 100% { opacity: 0; } 53% { opacity: .85; } }
+
+.flash-hero .express-control {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(1rem, 2.2vw, 2.5rem);
+  right: clamp(1rem, 3vw, 3.5rem);
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgb(26 24 22 / 78%);
+  border: 1px solid #fff9e766;
+  color: var(--paper);
+  cursor: pointer;
+  font-size: 19px;
+}
+.express-control:not([hidden]) { display: grid; place-items: center; }
+.flash-hero .express-control:hover { background: var(--ink); border-color: var(--paper); }
+.express-control svg { display: none; }
+.express-control[data-action="Replay"] svg:first-child,
+.express-control[data-action="Pause"] svg:nth-child(2),
+.express-control[data-action="Resume"] svg:last-child { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .express-scene, .express-control:not([hidden]) { display: none; }
+}

@@ -1,0 +1,656 @@
+{
+  "benchmark": "Independent local ADEMark Track A subset",
+  "date": "2026-12-14",
+  "version": "Roder Flash 0.1.18",
+  "ademark": "eb03592b4bd622a1a50d0f75c0cb9a7fd17ea2e6",
+  "hardware": "Apple M5 Pro, 18 cores, 64 GiB, macOS 27.2.1 arm64",
+  "environment": "Screen locked. Standard activation. Separate disposable app data. CLI agents used a local replay server. Background machine load and other disjoint trials present. No optical timing, deduplication, power ranking or overall score.",
+  "units": "All memory values in MiB. CPU is percentage of one core. roots_median_mb in GUI, daemon order.",
+  "control": {
+    "sha256": "105acfc51fc89fe8c0f906e6741be3d21e6f909e0a3c081804edf6327ad31300",
+    "five": {
+      "ticks": 240,
+      "app_median_mb": 94.7060317993164,
+      "main_median_mb": 53.142112731933594,
+      "roots_median_mb": [
+        53.142112731933594,
+        41.56391906738281
+      ],
+      "app_p95_mb": 94.7060317993164,
+      "app_peak_mb": 188.37799835205078,
+      "agents_median_mb": 0,
+      "agents_p95_mb": null,
+      "total_median_mb": 94.7060317993164,
+      "total_p95_mb": 94.7060317993164,
+      "agent_count_median": 0,
+      "per_agent_p95_mb": null,
+      "five_agent_ticks": 0,
+      "cpu_percent": 0.3514457910943097,
+      "wakeups_per_s": 24.63390899940745,
+      "app_rates": {
+        "pids": 2,
+        "dt_ns": 59755031166,
+        "cpu_percent": 0.3514457910943097,
+        "wakeups_per_s": 24.63390899940745,
+        "energy_mw": 0.6322377758459957,
+        "skipped": {
+          "cpu": 0,
+          "wakeups": 0,
+          "energy": 0
+        }
+      },
+      "slope_mb_per_min": 0.034200003809664016,
+      "settled": true,
+      "seconds": 60,
+      "hz": 4,
+      "dedup_mb": null,
+      "dedup_note": "footprint --unmapped requires root on this Mac",
+      "ui_cpu_pct": 0.20632760554922341,
+      "daemon_cpu_pct": 0.14511818554508626
+    },
+    "twenty": {
+      "ticks": 240,
+      "app_median_mb": 131.0189208984375,
+      "main_median_mb": 82.70500183105469,
+      "roots_median_mb": [
+        82.70500183105469,
+        48.31391906738281
+      ],
+      "app_p95_mb": 131.53466033935547,
+      "app_peak_mb": 195.15927124023438,
+      "agents_median_mb": 0,
+      "agents_p95_mb": null,
+      "total_median_mb": 131.0189208984375,
+      "total_p95_mb": 131.53466033935547,
+      "agent_count_median": 0,
+      "per_agent_p95_mb": null,
+      "five_agent_ticks": 0,
+      "cpu_percent": 1.0521879654876567,
+      "wakeups_per_s": 101.30030607528502,
+      "app_rates": {
+        "pids": 2,
+        "dt_ns": 59753027750,
+        "cpu_percent": 1.0521879654876567,
+        "wakeups_per_s": 101.30030607528502,
+        "energy_mw": 3.716011026738306,
+        "skipped": {
+          "cpu": 0,
+          "wakeups": 0,
+          "energy": 0
+        }
+      },
+      "slope_mb_per_min": -0.6088896064445792,
+      "settled": true,
+      "seconds": 60,
+      "hz": 4,
+      "dedup_mb": null,
+      "dedup_note": "footprint --unmapped requires root on this Mac",
+      "ui_cpu_pct": 0.6091115324277439,
+      "daemon_cpu_pct": 0.443076433059913
+    },
+    "mib_per_extra_thread": 2.4208592732747394,
+    "stream": {
+      "ticks": 720,
+      "app_median_mb": 138.99559783935547,
+      "main_median_mb": 68.22039794921875,
+      "roots_median_mb": [
+        68.22039794921875,
+        70.77519989013672
+      ],
+      "app_p95_mb": 163.51986236572264,
+      "app_peak_mb": 250.8783416748047,
+      "agents_median_mb": 208.0296401977539,
+      "agents_p95_mb": 208.7718276977539,
+      "total_median_mb": 346.2908630371094,
+      "total_p95_mb": 370.9182525634766,
+      "agent_count_median": 5,
+      "per_agent_p95_mb": 41.75436553955078,
+      "five_agent_ticks": 706,
+      "cpu_percent": 27.55287199377414,
+      "wakeups_per_s": 119.42364755262665,
+      "app_rates": {
+        "pids": 2,
+        "dt_ns": 179755018708,
+        "cpu_percent": 27.55287199377414,
+        "wakeups_per_s": 119.42364755262665,
+        "energy_mw": 249.96306100910158,
+        "skipped": {
+          "cpu": 0,
+          "wakeups": 0,
+          "energy": 0
+        }
+      },
+      "slope_mb_per_min": 11.079156945815553,
+      "settled": false,
+      "seconds": 180,
+      "hz": 4,
+      "dedup_mb": null,
+      "dedup_note": "footprint --unmapped requires root on this Mac",
+      "ui_cpu_pct": 6.021147115553836,
+      "daemon_cpu_pct": 21.531724878220306
+    },
+    "replay": {
+      "streams": [
+        {
+          "name": "stream-2",
+          "read_success": true,
+          "matched_final": true,
+          "requests": 2,
+          "start_s": 0.0
+        },
+        {
+          "name": "stream-3",
+          "read_success": true,
+          "matched_final": true,
+          "requests": 2,
+          "start_s": 2.001458042
+        },
+        {
+          "name": "stream-4",
+          "read_success": true,
+          "matched_final": true,
+          "requests": 2,
+          "start_s": 4.010424375
+        },
+        {
+          "name": "stream-5",
+          "read_success": true,
+          "matched_final": true,
+          "requests": 2,
+          "start_s": 5.985178959
+        },
+        {
+          "name": "stream-1",
+          "read_success": true,
+          "matched_final": true,
+          "requests": 2,
+          "start_s": 8.0102845
+        }
+      ],
+      "nominal_overlap_s": 171.9897155,
+      "observed_overlap_s": 177.10350108146667
+    },
+    "quit": [
+      {
+        "after_s": 60.000289875,
+        "daemon_mib": 41.829566955566406,
+        "app_status": 0
+      },
+      {
+        "after_s": 60.00501475,
+        "daemon_mib": 41.985816955566406,
+        "app_status": 0
+      },
+      {
+        "after_s": 60.005010417,
+        "daemon_mib": 41.282691955566406,
+        "app_status": 0
+      }
+    ],
+    "quit_median_mib": 41.829566955566406,
+    "overlapping_timings": [
+      {
+        "rep": 1,
+        "cmd_t_to_tabs_saved_ms": 33.075834,
+        "enter_to_request_ms": 147.946,
+        "enter_to_delta_timestamp_ms": 149.877232
+      },
+      {
+        "rep": 2,
+        "cmd_t_to_tabs_saved_ms": 26.934333,
+        "enter_to_request_ms": 127.033875,
+        "enter_to_delta_timestamp_ms": 128.073984
+      },
+      {
+        "rep": 3,
+        "cmd_t_to_tabs_saved_ms": 23.352125,
+        "enter_to_request_ms": 133.771958,
+        "enter_to_delta_timestamp_ms": 135.116872
+      },
+      {
+        "rep": 4,
+        "cmd_t_to_tabs_saved_ms": 24.369042,
+        "enter_to_request_ms": 138.989792,
+        "enter_to_delta_timestamp_ms": 140.277848
+      },
+      {
+        "rep": 5,
+        "cmd_t_to_tabs_saved_ms": 24.166209,
+        "enter_to_request_ms": 134.794375,
+        "enter_to_delta_timestamp_ms": 136.003168
+      },
+      {
+        "rep": 6,
+        "cmd_t_to_tabs_saved_ms": 27.892583,
+        "enter_to_request_ms": 144.357375,
+        "enter_to_delta_timestamp_ms": 146.035024
+      },
+      {
+        "rep": 7,
+        "cmd_t_to_tabs_saved_ms": 25.097042,
+        "enter_to_request_ms": 137.59775,
+        "enter_to_delta_timestamp_ms": 138.734
+      },
+      {
+        "rep": 8,
+        "cmd_t_to_tabs_saved_ms": 24.674041,
+        "enter_to_request_ms": 139.034792,
+        "enter_to_delta_timestamp_ms": 140.091056
+      },
+      {
+        "rep": 9,
+        "cmd_t_to_tabs_saved_ms": 24.231333,
+        "enter_to_request_ms": 146.302708,
+        "enter_to_delta_timestamp_ms": 147.420008
+      },
+      {
+        "rep": 10,
+        "cmd_t_to_tabs_saved_ms": 24.230625,
+        "enter_to_request_ms": 99.249125,
+        "enter_to_delta_timestamp_ms": 100.300112
+      }
+    ],
+    "timings": [
+      {
+        "rep": 1,
+        "cmd_t_to_tabs_saved_ms": 44.365958,
+        "enter_to_request_ms": 107.547792,
+        "enter_to_delta_timestamp_ms": 108.746232
+      },
+      {
+        "rep": 2,
+        "cmd_t_to_tabs_saved_ms": 21.511041,
+        "enter_to_request_ms": 118.212584,
+        "enter_to_delta_timestamp_ms": 119.01504
+      },
+      {
+        "rep": 3,
+        "cmd_t_to_tabs_saved_ms": 35.725167,
+        "enter_to_request_ms": 115.936875,
+        "enter_to_delta_timestamp_ms": 116.663232
+      },
+      {
+        "rep": 4,
+        "cmd_t_to_tabs_saved_ms": 33.1115,
+        "enter_to_request_ms": 114.606291,
+        "enter_to_delta_timestamp_ms": 115.339208
+      },
+      {
+        "rep": 5,
+        "cmd_t_to_tabs_saved_ms": 30.354625,
+        "enter_to_request_ms": 107.933916,
+        "enter_to_delta_timestamp_ms": 108.539008
+      },
+      {
+        "rep": 6,
+        "cmd_t_to_tabs_saved_ms": 32.877417,
+        "enter_to_request_ms": 115.91575,
+        "enter_to_delta_timestamp_ms": 116.60904
+      },
+      {
+        "rep": 7,
+        "cmd_t_to_tabs_saved_ms": 18.868583,
+        "enter_to_request_ms": 118.626292,
+        "enter_to_delta_timestamp_ms": 119.398872
+      },
+      {
+        "rep": 8,
+        "cmd_t_to_tabs_saved_ms": 33.533375,
+        "enter_to_request_ms": 117.875167,
+        "enter_to_delta_timestamp_ms": 118.789832
+      },
+      {
+        "rep": 9,
+        "cmd_t_to_tabs_saved_ms": 35.480917,
+        "enter_to_request_ms": 117.23,
+        "enter_to_delta_timestamp_ms": 118.298944
+      },
+      {
+        "rep": 10,
+        "cmd_t_to_tabs_saved_ms": 33.294375,
+        "enter_to_request_ms": 94.994333,
+        "enter_to_delta_timestamp_ms": 95.694984
+      }
+    ],
+    "ms": {
+      "cmd_t_to_tabs_saved_ms": 33.202937500000004,
+      "enter_to_request_ms": 115.9263125,
+      "enter_to_delta_timestamp_ms": 116.636136
+    },
+    "commit": "95a7a3f8"
+  },
+  "optimized": {
+    "sha256": "f950e686882e8accc7d5a1ce4b9e9776265f8fcc57f92c496d8d86c4c16e5a7f",
+    "five": {
+      "ticks": 240,
+      "app_median_mb": 68.2217025756836,
+      "main_median_mb": 46.78278350830078,
+      "roots_median_mb": [
+        46.78278350830078,
+        21.485794067382812
+      ],
+      "app_p95_mb": 69.1123275756836,
+      "app_peak_mb": 162.72183990478516,
+      "agents_median_mb": 0,
+      "agents_p95_mb": null,
+      "total_median_mb": 68.2217025756836,
+      "total_p95_mb": 69.1123275756836,
+      "agent_count_median": 0,
+      "per_agent_p95_mb": null,
+      "five_agent_ticks": 0,
+      "cpu_percent": 0.14322450750555657,
+      "wakeups_per_s": 3.4474090686501206,
+      "app_rates": {
+        "pids": 2,
+        "dt_ns": 59755020625,
+        "cpu_percent": 0.14322450750555657,
+        "wakeups_per_s": 3.4474090686501206,
+        "energy_mw": 1.8537710110613823,
+        "skipped": {
+          "cpu": 0,
+          "wakeups": 0,
+          "energy": 0
+        }
+      },
+      "slope_mb_per_min": -0.9376077131209166,
+      "settled": true,
+      "seconds": 60,
+      "hz": 4,
+      "dedup_mb": null,
+      "dedup_note": "footprint --unmapped requires root on this Mac",
+      "ui_cpu_pct": 0.0857914673341308,
+      "daemon_cpu_pct": 0.05743304017142576
+    },
+    "twenty": {
+      "ticks": 240,
+      "app_median_mb": 85.0345458984375,
+      "main_median_mb": 57.89250183105469,
+      "roots_median_mb": [
+        57.89250183105469,
+        27.142044067382812
+      ],
+      "app_p95_mb": 85.20653533935547,
+      "app_peak_mb": 167.39369201660156,
+      "agents_median_mb": 0,
+      "agents_p95_mb": null,
+      "total_median_mb": 85.0345458984375,
+      "total_p95_mb": 85.20653533935547,
+      "agent_count_median": 0,
+      "per_agent_p95_mb": null,
+      "five_agent_ticks": 0,
+      "cpu_percent": 0.5336149133835635,
+      "wakeups_per_s": 4.869947854280266,
+      "app_rates": {
+        "pids": 2,
+        "dt_ns": 59754233250,
+        "cpu_percent": 0.5336149133835635,
+        "wakeups_per_s": 4.869947854280266,
+        "energy_mw": 3.4777636779399224,
+        "skipped": {
+          "cpu": 0,
+          "wakeups": 0,
+          "energy": 0
+        }
+      },
+      "slope_mb_per_min": -0.09508834238305643,
+      "settled": true,
+      "seconds": 60,
+      "hz": 4,
+      "dedup_mb": null,
+      "dedup_note": "footprint --unmapped requires root on this Mac",
+      "ui_cpu_pct": 0.28013893894287395,
+      "daemon_cpu_pct": 0.25347597444068953
+    },
+    "mib_per_extra_thread": 1.120856221516927,
+    "stream": {
+      "ticks": 720,
+      "app_median_mb": 108.71434783935547,
+      "main_median_mb": 57.298500061035156,
+      "roots_median_mb": [
+        57.298500061035156,
+        51.41584777832031
+      ],
+      "app_p95_mb": 126.78700408935546,
+      "app_peak_mb": 216.98773956298828,
+      "agents_median_mb": 207.81865692138672,
+      "agents_p95_mb": 209.22490692138672,
+      "total_median_mb": 315.7439422607422,
+      "total_p95_mb": 333.94862976074216,
+      "agent_count_median": 5,
+      "per_agent_p95_mb": 41.84498138427735,
+      "five_agent_ticks": 706,
+      "cpu_percent": 13.157588786839666,
+      "wakeups_per_s": 61.92872513875238,
+      "app_rates": {
+        "pids": 2,
+        "dt_ns": 179755032500,
+        "cpu_percent": 13.157588786839666,
+        "wakeups_per_s": 61.92872513875238,
+        "energy_mw": 152.96453153821992,
+        "skipped": {
+          "cpu": 0,
+          "wakeups": 0,
+          "energy": 0
+        }
+      },
+      "slope_mb_per_min": 0.45660277238428215,
+      "settled": true,
+      "seconds": 180,
+      "hz": 4,
+      "dedup_mb": null,
+      "dedup_note": "footprint --unmapped requires root on this Mac",
+      "ui_cpu_pct": 4.942906326697696,
+      "daemon_cpu_pct": 8.21468246014197
+    },
+    "replay": {
+      "streams": [
+        {
+          "name": "stream-2",
+          "read_success": true,
+          "matched_final": true,
+          "requests": 2,
+          "start_s": 0.0
+        },
+        {
+          "name": "stream-3",
+          "read_success": true,
+          "matched_final": true,
+          "requests": 2,
+          "start_s": 1.941304875
+        },
+        {
+          "name": "stream-4",
+          "read_success": true,
+          "matched_final": true,
+          "requests": 2,
+          "start_s": 3.941682083
+        },
+        {
+          "name": "stream-5",
+          "read_success": true,
+          "matched_final": true,
+          "requests": 2,
+          "start_s": 5.936152875
+        },
+        {
+          "name": "stream-1",
+          "read_success": true,
+          "matched_final": true,
+          "requests": 2,
+          "start_s": 7.945630958
+        }
+      ],
+      "nominal_overlap_s": 172.054369042,
+      "observed_overlap_s": 177.17809391021729
+    },
+    "quit": [
+      {
+        "after_s": 60.005017625,
+        "daemon_mib": 20.157669067382812,
+        "app_status": 0
+      },
+      {
+        "after_s": 60.0001975,
+        "daemon_mib": 20.376419067382812,
+        "app_status": 0
+      },
+      {
+        "after_s": 60.005036208,
+        "daemon_mib": 20.720169067382812,
+        "app_status": 0
+      }
+    ],
+    "quit_median_mib": 20.376419067382812,
+    "overlapping_timings": [
+      {
+        "rep": 1,
+        "cmd_t_to_tabs_saved_ms": 24.002083,
+        "enter_to_request_ms": 91.673833,
+        "enter_to_delta_timestamp_ms": 92.513008
+      },
+      {
+        "rep": 2,
+        "cmd_t_to_tabs_saved_ms": 18.737417,
+        "enter_to_request_ms": 92.50425,
+        "enter_to_delta_timestamp_ms": 93.240896
+      },
+      {
+        "rep": 3,
+        "cmd_t_to_tabs_saved_ms": 16.194875,
+        "enter_to_request_ms": 95.726833,
+        "enter_to_delta_timestamp_ms": 96.52784
+      },
+      {
+        "rep": 4,
+        "cmd_t_to_tabs_saved_ms": 19.058208,
+        "enter_to_request_ms": 93.9835,
+        "enter_to_delta_timestamp_ms": 94.725112
+      },
+      {
+        "rep": 5,
+        "cmd_t_to_tabs_saved_ms": 18.420958,
+        "enter_to_request_ms": 91.288958,
+        "enter_to_delta_timestamp_ms": 91.985112
+      },
+      {
+        "rep": 6,
+        "cmd_t_to_tabs_saved_ms": 16.002625,
+        "enter_to_request_ms": 92.269417,
+        "enter_to_delta_timestamp_ms": 93.129
+      },
+      {
+        "rep": 7,
+        "cmd_t_to_tabs_saved_ms": 18.715541,
+        "enter_to_request_ms": 93.371667,
+        "enter_to_delta_timestamp_ms": 94.640912
+      },
+      {
+        "rep": 8,
+        "cmd_t_to_tabs_saved_ms": 16.02125,
+        "enter_to_request_ms": 205.81475,
+        "enter_to_delta_timestamp_ms": 208.273016
+      },
+      {
+        "rep": 9,
+        "cmd_t_to_tabs_saved_ms": 16.011375,
+        "enter_to_request_ms": 201.028167,
+        "enter_to_delta_timestamp_ms": 202.186952
+      },
+      {
+        "rep": 10,
+        "cmd_t_to_tabs_saved_ms": 18.999958,
+        "enter_to_request_ms": 90.34875,
+        "enter_to_delta_timestamp_ms": 90.990896
+      }
+    ],
+    "timings": [
+      {
+        "rep": 1,
+        "cmd_t_to_tabs_saved_ms": 46.327417,
+        "enter_to_request_ms": 117.99675,
+        "enter_to_delta_timestamp_ms": 119.078976
+      },
+      {
+        "rep": 2,
+        "cmd_t_to_tabs_saved_ms": 30.508542,
+        "enter_to_request_ms": 107.667791,
+        "enter_to_delta_timestamp_ms": 108.236816
+      },
+      {
+        "rep": 3,
+        "cmd_t_to_tabs_saved_ms": 30.22375,
+        "enter_to_request_ms": 115.911042,
+        "enter_to_delta_timestamp_ms": 116.523208
+      },
+      {
+        "rep": 4,
+        "cmd_t_to_tabs_saved_ms": 18.869583,
+        "enter_to_request_ms": 123.006584,
+        "enter_to_delta_timestamp_ms": 123.64004
+      },
+      {
+        "rep": 5,
+        "cmd_t_to_tabs_saved_ms": 32.661375,
+        "enter_to_request_ms": 117.251084,
+        "enter_to_delta_timestamp_ms": 118.328016
+      },
+      {
+        "rep": 6,
+        "cmd_t_to_tabs_saved_ms": 30.266708,
+        "enter_to_request_ms": 96.755209,
+        "enter_to_delta_timestamp_ms": 97.468072
+      },
+      {
+        "rep": 7,
+        "cmd_t_to_tabs_saved_ms": 30.288375,
+        "enter_to_request_ms": 109.520084,
+        "enter_to_delta_timestamp_ms": 110.53392
+      },
+      {
+        "rep": 8,
+        "cmd_t_to_tabs_saved_ms": 31.126583,
+        "enter_to_request_ms": 117.037125,
+        "enter_to_delta_timestamp_ms": 117.763864
+      },
+      {
+        "rep": 9,
+        "cmd_t_to_tabs_saved_ms": 18.971709,
+        "enter_to_request_ms": 109.537042,
+        "enter_to_delta_timestamp_ms": 110.21
+      },
+      {
+        "rep": 10,
+        "cmd_t_to_tabs_saved_ms": 30.438,
+        "enter_to_request_ms": 117.699625,
+        "enter_to_delta_timestamp_ms": 118.43304
+      }
+    ],
+    "ms": {
+      "cmd_t_to_tabs_saved_ms": 30.3631875,
+      "enter_to_request_ms": 116.4740835,
+      "enter_to_delta_timestamp_ms": 117.143536
+    },
+    "commit": "9d92b60c",
+    "resume": {
+      "elapsed_s": 60.002994125,
+      "at_quit": 44,
+      "at_relaunch": 1241,
+      "app_mib": 23.095237731933594,
+      "agents_mib": 41.876258850097656,
+      "after_relaunch": 1344,
+      "same_daemon": true,
+      "same_thread": true,
+      "at_completion": 3629,
+      "stats": {
+        "requests": 7,
+        "by_session": {
+          "seed": 5,
+          "stream-1": 2
+        },
+        "unknown": 0,
+        "rewrite_misses": 0
+      },
+      "completed": true
+    }
+  }
+}

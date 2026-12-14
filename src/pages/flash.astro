@@ -1,6 +1,8 @@
 ---
+import Express from "../components/flash/Express.astro";
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/flash/FlashIcon.astro";
+import Benchmarks from "../components/flash/Benchmarks.astro";
 import Demos from "../components/flash/Demos.astro";
 import { flashDownload } from "../lib/flash-download";
 import "../styles/flash.css";
@@ -43,8 +45,7 @@ const features = [
 >
   <div class="flash">
     <section class="flash-hero" aria-labelledby="flash-title">
-      <img class="flash-art" src="/product/flash/express.webp" width="1920" height="819"
-        fetchpriority="high" alt="A streamlined train in Flash orange races across a mountain viaduct." />
+      <Express />
       <div class="flash-width">
         <h1 id="flash-title">Roder <i>Flash</i></h1>
         <p class="flash-lead">A lightweight Mac app for coding agents. Jump between projects at keyboard speed.</p>
@@ -53,10 +54,12 @@ const features = [
           <a class="flash-watch" href="#demos"><Icon name="play" /> Watch demos</a>
         </div>
         <p class="flash-meta">Apple silicon <span>·</span> <a href={release.notes}>v{release.version}</a> <span>·</span> Free and open source</p>
+        <a class="flash-results" href="#benchmarks">See performance results <Icon name="arrow" /></a>
       </div>
     </section>
 
     <Demos />
+    <Benchmarks />
 
     <section class="flash-width flash-details" aria-labelledby="why-flash">
       <div class="flash-intro">
