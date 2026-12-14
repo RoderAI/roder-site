@@ -114,14 +114,15 @@ const features = [
             <h4>Install from the terminal without sudo</h4>
             <p>Requires glibc 2.39+, X11 or Wayland, and Vulkan drivers. The script detects your CPU and verifies the download.</p>
             <InstallCommand command="curl -fsSL https://roder.sh/flash/install.sh | sh" label="Install Roder Flash on Linux" />
-            <p>From your project folder, run <code>~/.local/bin/roder-gpui</code>.</p>
+            <p>Launch from your project folder. If <code>~/.local/bin</code> is on your PATH, just type <code>roder-flash</code>.</p>
+            <InstallCommand command="~/.local/bin/roder-flash" label="Launch Roder Flash" />
             <details>
               <summary>Download portable archives (.tar.gz)</summary>
               <div class="flash-archives">
                 <a href={x64.href}>x86-64 · v{x64.version}</a>
                 <a href={arm.href}>ARM64 · v{arm.version}</a>
               </div>
-              <p>Extract the archive and keep <code>bin</code> and <code>Resources</code> together. Launch <code>Roder-Flash/bin/roder-gpui</code>. On older systems, <a href="https://github.com/RoderAI/roder/tree/master/crates/roder-gpui#linux">build from source</a>.</p>
+              <p>Extract the archive and keep <code>bin</code> and <code>Resources</code> together. Run the executable inside <code>Roder-Flash/bin</code>. On older systems, <a href="https://github.com/RoderAI/roder/tree/master/crates/roder-gpui#linux">build from source</a>.</p>
             </details>
             <a class="flash-source" href="/flash/install.sh">View install script <Icon name="arrow" /></a>
           </section>

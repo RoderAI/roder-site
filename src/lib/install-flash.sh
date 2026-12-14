@@ -15,10 +15,10 @@ install_flash() {
   fi
 
   root="$HOME/.local/share/roder-flash"
-  launcher="$HOME/.local/bin/roder-gpui"
+  launcher="$HOME/.local/bin/roder-flash"
   if [ -L "$launcher" ]; then
     case "$(readlink "$launcher")" in
-      "$root"/*/bin/roder-gpui) ;;
+      "$root"/*/bin/*) ;;
       *) echo "A different link exists at $launcher." >&2; exit 1 ;;
     esac
   elif [ -e "$launcher" ]; then
@@ -29,21 +29,27 @@ install_flash() {
   mkdir -p "$root" "$HOME/.local/bin"
   tmp=$(mktemp -d "$root/.install.XXXXXXXX")
   trap 'rm -rf "$tmp"' EXIT
-  if [ ! -x "$root/$hash/bin/roder-gpui" ]; then
+  if [ ! -d "$root/$hash/bin" ]; then
     echo "Downloading Roder Flash…"
     curl -fLSs --proto '=https' "$url" -o "$tmp/flash.tar.gz"
     (cd "$tmp" && printf '%s  flash.tar.gz\n' "$hash" | sha256sum -c -)
     tar -xzf "$tmp/flash.tar.gz" -C "$tmp"
-    test -x "$tmp/Roder-Flash/bin/roder-gpui"
+    test -d "$tmp/Roder-Flash/bin"
     mv -T "$tmp/Roder-Flash" "$root/$hash"
   fi
-  if ! libraries=$(ldd "$root/$hash/bin/roder-gpui" 2>&1) || printf '%s\n' "$libraries" | grep -q 'not found'; then
+  # Each verified portable archive contains exactly one application executable.
+  set -- "$root/$hash/bin/"*
+  if [ "$#" -ne 1 ] || [ ! -f "$1" ] || [ ! -x "$1" ]; then
+    echo "Expected one Flash executable in the archive." >&2
+    exit 1
+  fi
+  if ! libraries=$(ldd "$1" 2>&1) || printf '%s\n' "$libraries" | grep -q 'not found'; then
     echo "Flash needs desktop libraries. On Ubuntu install libxcb1 libxkbcommon0 libxkbcommon-x11-0." >&2
     printf '%s\n' "$libraries" >&2
     exit 1
   fi
-  ln -s "$root/$hash/bin/roder-gpui" "$tmp/launcher"
+  ln -s "$1" "$tmp/launcher"
   mv -Tf "$tmp/launcher" "$launcher"
-  echo "Installed Roder Flash. Open your project folder and run ~/.local/bin/roder-gpui"
+  echo "Installed Roder Flash. Open your project folder and run ~/.local/bin/roder-flash"
 }
 install_flash
