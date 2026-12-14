@@ -53,4 +53,17 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { changelog, desktopChangelog, blog };
+const flashChangelog = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/flash-changelog" }),
+  schema: z.object({
+    ...releaseFields,
+    tag: z.string().regex(/^roder-gpui\/v\d+\.\d+\.\d+$/),
+    demo: z.object({
+      image: z.string().startsWith("/product/flash/"),
+      alt: z.string().min(1),
+      caption: z.string().min(1),
+    }).optional(),
+  }),
+});
+
+export const collections = { changelog, desktopChangelog, flashChangelog, blog };

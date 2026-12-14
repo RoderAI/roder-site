@@ -32,6 +32,7 @@ const sections: Record<string, string> = {
   "/changelog/": "CLI changelog",
   "/desktop/": "Desktop",
   "/desktop/changelog/": "Desktop changelog",
+  "/flash/changelog/": "Flash changelog",
   "/docs/": "Docs",
 };
 
@@ -58,6 +59,7 @@ const pageTypes: Record<string, string> = {
   "/benchmarks/": "CollectionPage",
   "/changelog/": "CollectionPage",
   "/desktop/changelog/": "CollectionPage",
+  "/flash/changelog/": "CollectionPage",
 };
 
 export function structuredData(seo: SeoMetadata, app?: Application, articleSection?: string) {

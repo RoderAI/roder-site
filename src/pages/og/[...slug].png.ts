@@ -24,8 +24,8 @@ function preview(slug: string, title: string, label: string) {
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const [cli, desktop, posts] = await Promise.all([
-    getCollection("changelog"), getCollection("desktopChangelog"), getBlogPosts(),
+  const [cli, desktop, flash, posts] = await Promise.all([
+    getCollection("changelog"), getCollection("desktopChangelog"), getCollection("flashChangelog"), getBlogPosts(),
   ]);
   return [
     preview("cli", "Roder CLI", "Terminal coding agent"),
@@ -33,6 +33,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
     preview("harness", "The Roder harness", "Open-source Rust runtime"),
     preview("docs", "Roder Docs", "Getting started"),
     preview("changelog", "CLI changelog", "Release notes"),
+    preview("flash/changelog", "Flash changelog", "Release notes"),
+    ...flash.map(entry => preview(`flash/changelog/${entry.data.version}`, entry.data.headline, `Flash v${versionLabel(entry)}`)),
     preview("desktop/changelog", "Desktop changelog", "Release notes"),
     preview("benchmarks", "Benchmarks", "Performance and methodology"),
     preview("blog", "Engineering blog", "Inside Roder"),

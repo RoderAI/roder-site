@@ -1,0 +1,20 @@
+---
+import { getCollection } from "astro:content";
+import ReleaseArticle from "../../../components/ReleaseArticle.astro";
+import { sortChangelog } from "../../../lib/changelog";
+
+export async function getStaticPaths() {
+  const entries = sortChangelog(await getCollection("flashChangelog"));
+  return entries.map((entry, index) => ({
+    params: { version: entry.data.version },
+    props: {
+      entry,
+      newer: entries[index - 1],
+      older: entries[index + 1],
+    },
+  }));
+}
+
+---
+
+<ReleaseArticle {...Astro.props} />

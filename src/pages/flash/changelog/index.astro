@@ -1,0 +1,9 @@
+---
+import { getCollection } from "astro:content";
+import ReleaseIndex from "../../../components/ReleaseIndex.astro";
+const entries = await getCollection("flashChangelog");
+---
+
+<ReleaseIndex entries={entries} product="flash" description="See what’s new in Roder Flash, the lightweight native workspace for coding agents on macOS and Linux.">
+  See what’s new in <a href="/flash/">Roder Flash</a>, the lightweight native workspace for coding agents on macOS and Linux.
+</ReleaseIndex>

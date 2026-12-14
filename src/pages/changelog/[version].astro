@@ -1,8 +1,7 @@
 ---
-import { getCollection, render, type CollectionEntry } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
-import { changelogUrl, formatReleaseDate, sortChangelog, versionLabel } from "../../lib/changelog";
-import "../../styles/changelog.css";
+import { getCollection } from "astro:content";
+import ReleaseArticle from "../../components/ReleaseArticle.astro";
+import { sortChangelog } from "../../lib/changelog";
 
 export async function getStaticPaths() {
   const entries = sortChangelog(await getCollection("changelog"));
@@ -16,73 +15,6 @@ export async function getStaticPaths() {
   }));
 }
 
-interface Props {
-  entry: CollectionEntry<"changelog">;
-  newer?: CollectionEntry<"changelog">;
-  older?: CollectionEntry<"changelog">;
-}
-
-const { entry, newer, older } = Astro.props;
-const { Content } = await render(entry);
 ---
 
-<Layout
-  title={`Roder CLI ${versionLabel(entry)} · ${entry.data.headline}`}
-  description={entry.data.summary}
-  type="article"
-  publishedTime={entry.data.releaseDate}
-  tags={["Roder CLI", "changelog", entry.data.tag]}
->
-  <article class="container changelog-article">
-    <a class="breadcrumb-link" href="/changelog/">Changelog</a>
-
-    <header class="changelog-article__header">
-      <div class="release-meta">
-        <span>{formatReleaseDate(entry.data.releaseDate)}</span>
-        <span>{entry.data.sinceVersion ? `Releases ${versionLabel(entry)}` : `${entry.data.tag}`}</span>
-      </div>
-      <h1>{entry.data.headline}</h1>
-      <p>{entry.data.summary}</p>
-    </header>
-
-    {
-      entry.data.demo && (
-        <figure class="terminal-demo">
-          <img src={entry.data.demo.image} alt={entry.data.demo.alt} />
-          <figcaption>{entry.data.demo.caption}</figcaption>
-        </figure>
-      )
-    }
-
-    <div class="changelog-article__body">
-      <Content />
-    </div>
-
-    <footer class="changelog-article__footer">
-      <a href={entry.data.githubUrl} rel="noopener">{entry.data.sinceVersion ? "View GitHub releases" : "View GitHub release"}</a>
-
-      <nav class="changelog-pagination" aria-label="Release navigation">
-        {
-          newer ? (
-            <a href={changelogUrl(newer)}>
-              <span>Newer</span>
-              {versionLabel(newer)}: {newer.data.headline}
-            </a>
-          ) : (
-            <span></span>
-          )
-        }
-        {
-          older ? (
-            <a href={changelogUrl(older)}>
-              <span>Older</span>
-              {versionLabel(older)}: {older.data.headline}
-            </a>
-          ) : (
-            <span></span>
-          )
-        }
-      </nav>
-    </footer>
-  </article>
-</Layout>
+<ReleaseArticle {...Astro.props} />
