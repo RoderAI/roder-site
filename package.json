@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && npm run check:seo",
+    "build": "astro build && npm run check:seo && node scripts/check-flash.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check:seo": "node scripts/check-seo.mjs"

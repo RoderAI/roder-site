@@ -4,10 +4,11 @@ import Layout from "../layouts/Layout.astro";
 import Icon from "../components/flash/FlashIcon.astro";
 import Benchmarks from "../components/flash/Benchmarks.astro";
 import Demos from "../components/flash/Demos.astro";
-import { flashDownload } from "../lib/flash-download";
+import InstallCommand from "../components/ui/InstallCommand.astro";
+import { flashDownloads } from "../lib/flash-download";
 import "../styles/flash.css";
 
-const release = await flashDownload();
+const { mac, x64, arm } = await flashDownloads();
 const features = [
   {
     icon: "resume",
@@ -30,35 +31,38 @@ const features = [
   {
     icon: "terminal",
     title: "Keep remote work close",
-    body: "Choose an SSH host from ⌘K. Flash sets up the matching server on the remote machine and opens that project in a tab alongside your local work.",
+    body: "Open Sandboxes with ⌘K or Ctrl+K and choose SSH. Flash sets up the matching server on the remote machine and opens that project in a tab alongside your local work.",
     link: "https://github.com/RoderAI/roder/tree/master/crates/roder-gpui#projects-and-threads", label: "SSH setup",
   },
 ] as const;
 ---
 
 <Layout
-  title="Roder Flash · A lightweight Mac app for coding agents"
-  description="Run coding agents alongside your editor. Switch projects, steer tasks and reconnect to remote sessions with Roder Flash, a native Mac app built in Rust and GPUI."
+  title="Roder Flash · A lightweight coding agent app for Mac and Linux"
+  description="Run coding agents alongside your editor. Switch projects, steer tasks and reconnect to remote sessions with Roder Flash, a native app for Mac and Linux."
   canonicalPath="/flash/"
   application={{
-    name: "Roder Flash", operatingSystem: ["macOS"], downloadUrl: release.href,
-    softwareVersion: release.version, isAccessibleForFree: true,
+    name: "Roder Flash", operatingSystem: ["macOS", "Linux"],
+    downloadUrl: [mac.href, x64.href, arm.href], isAccessibleForFree: true,
   }}
   image="/product/flash/share.png"
-  imageAlt="Roder Flash, a lightweight Mac app for coding agents. An orange high-speed train crosses the mountains at sunset."
+  imageAlt="Roder Flash, a lightweight coding agent app for Mac and Linux. An orange high-speed train crosses the mountains at sunset."
 >
   <div class="flash">
     <section class="flash-hero" aria-labelledby="flash-title">
       <Express />
       <div class="flash-width">
         <h1 id="flash-title">Roder <i>Flash</i></h1>
-        <p class="flash-lead">A lightweight Mac app for coding agents. Jump between projects at keyboard speed.</p>
+        <p class="flash-lead">A lightweight coding agent app for Mac and Linux. Jump between projects at keyboard speed.</p>
         <div class="flash-actions">
-          <a class="flash-button" href={release.href}><Icon name="mac" /> Download for Mac</a>
-          <a class="flash-watch" href="#demos"><Icon name="play" /> Watch demos</a>
+          <a class="flash-button" href={mac.href}><Icon name="mac" /> Download for Mac</a>
+          <a class="flash-button flash-linux" href="#linux"><Icon name="terminal" /> Install on Linux</a>
         </div>
-        <p class="flash-meta">Apple silicon <span>·</span> <a href={release.notes}>v{release.version}</a> <span>·</span> Free and open source</p>
-        <a class="flash-results" href="#benchmarks">See performance results <Icon name="arrow" /></a>
+        <div class="flash-meta">
+          <a class="flash-watch" href="#demos"><Icon name="play" /> Watch demos</a>
+          <span>·</span>
+          <a class="flash-results" href="#benchmarks">See performance results <Icon name="arrow" /></a>
+        </div>
       </div>
     </section>
 
@@ -69,7 +73,7 @@ const features = [
       <div class="flash-intro">
         <h2 id="why-flash">Keep your editor.<br />Add Flash.</h2>
         <div>
-          <p>If you love how quickly you can get to work in Sublime Text or Neovim, Flash will feel familiar. Hit <kbd>⌘T</kbd> for a new thread, <kbd>⌘K</kbd> to find one, and <kbd>⌘B</kbd> to tuck the sidebar away.</p>
+          <p>If you love how quickly you can get to work in Sublime Text or Neovim, Flash will feel familiar. Hit <kbd>⌘T</kbd> for a new thread, <kbd>⌘K</kbd> to find one, and <kbd>⌘B</kbd> to tuck the sidebar away. On Linux, use <kbd>Ctrl</kbd> in place of <kbd>⌘</kbd>.</p>
           <p>Flash draws its interface natively with Rust and GPUI. There’s no bundled browser or second IDE to set up. You get the same <a href="/harness/">Roder harness</a> as the CLI, with your choice of models, tools and permissions.</p>
         </div>
       </div>
@@ -91,9 +95,30 @@ const features = [
       <div class="flash-width">
         <img src="/product/flash/icon.webp" alt="" width="104" height="104" />
         <h2 id="get-flash">Get Roder Flash</h2>
-        <p>Unzip the app, drag it to Applications, then open Flash and press <kbd>⌘O</kbd> to choose a folder. Already use the CLI? Run <code>roder flash</code> from your repo.</p>
-        <a class="flash-button" href={release.href}><Icon name="mac" /> Download for Mac</a>
-        <p class="flash-meta">Apple silicon <span>·</span> <a href={release.notes}>Release notes for v{release.version}</a></p>
+        <div class="flash-platforms">
+          <section id="linux" aria-labelledby="linux-title">
+            <h3 id="linux-title"><Icon name="terminal" /> Linux</h3>
+            <p>Use Ubuntu 24.04 or another Linux desktop with glibc 2.39+, X11 or Wayland, and Vulkan drivers. The installer detects your CPU and verifies the download.</p>
+            <InstallCommand command="curl -fsSL https://roder.sh/flash/install.sh | sh" label="Install Roder Flash on Linux" />
+            <p>From your project folder, run <code>~/.local/bin/roder-gpui</code>.</p>
+            <details>
+              <summary>Download manually</summary>
+              <div class="flash-archives">
+                <a href={x64.href}>x86-64 · v{x64.version}</a>
+                <a href={arm.href}>ARM64 · v{arm.version}</a>
+              </div>
+              <p>Extract the archive and keep <code>bin</code> and <code>Resources</code> together. Launch <code>Roder-Flash/bin/roder-gpui</code>. On older systems, <a href="https://github.com/RoderAI/roder/tree/master/crates/roder-gpui#linux">build from source</a>.</p>
+            </details>
+            <a class="flash-source" href="/flash/install.sh">View install script <Icon name="arrow" /></a>
+          </section>
+          <section aria-labelledby="mac-title">
+            <h3 id="mac-title"><Icon name="mac" /> Mac</h3>
+            <p>For Macs with Apple silicon. Unzip the app, drag it to Applications, then open Flash and press <kbd>⌘O</kbd> to choose a folder.</p>
+            <a class="flash-button" href={mac.href}><Icon name="mac" /> Download for Mac</a>
+            <p>Already use the CLI? Run <code>roder flash</code> from your repo.</p>
+            <a class="flash-source" href={mac.notes}>Release notes for v{mac.version} <Icon name="arrow" /></a>
+          </section>
+        </div>
         <p class="flash-note">Flash is free. Model usage is billed by <a href="/docs/providers/">your provider</a>.</p>
       </div>
     </section>

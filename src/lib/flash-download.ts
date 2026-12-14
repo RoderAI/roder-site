@@ -1,39 +1,56 @@
 const releases = "https://github.com/RoderAI/roder/releases";
-const archive = "Roder-Flash-aarch64-apple-darwin.zip";
-
 type Release = {
   tag_name: string;
   draft: boolean;
   prerelease: boolean;
-  assets: Array<{ name: string; state: string; size: number }>;
+  assets: Array<{ name: string; state: string; size: number; digest?: string }>;
 };
 
-function download(tag: string) {
+// The CLI and Flash share a release feed. Platform uploads finish independently.
+export function resolveFlashDownloads(entries: Release[]) {
+  const stable = entries.filter(entry => !entry.draft && !entry.prerelease
+    && /^roder-gpui\/v\d+\.\d+\.\d+$/.test(entry.tag_name));
+
+  function archive(name: string, fallback: string, checksum = "") {
+    let tag = "roder-gpui/v" + fallback;
+    for (const entry of stable) {
+      const asset = entry.assets.find(a => a.name === name && a.state === "uploaded" && a.size > 0);
+      if (!asset) continue;
+      if (checksum) {
+        const hash = /^sha256:([a-f0-9]{64})$/.exec(asset.digest ?? "");
+        if (!hash) continue;
+        checksum = hash[1];
+      }
+      tag = entry.tag_name;
+      break;
+    }
+    return { version: tag.split("/v")[1], href: `${releases}/download/${tag}/${name}`,
+      notes: `${releases}/tag/${tag}`, checksum };
+  }
+
   return {
-    version: tag.split("/v")[1],
-    href: `${releases}/download/${tag}/${archive}`,
-    notes: `${releases}/tag/${tag}`,
+    mac: archive("Roder-Flash-aarch64-apple-darwin.zip", "0.1.23"),
+    x64: archive("Roder-Flash-x86_64-unknown-linux-gnu.tar.gz", "0.1.21",
+      "db3acabbf739fbef21fc7b8ae29a5b42fd46891bb4f0b2c8d4970270381479a0"),
+    arm: archive("Roder-Flash-aarch64-unknown-linux-gnu.tar.gz", "0.1.21",
+      "c2dc4777600f6b7bc9f1f4dbe98772ab0acc055133aa9003dea1739111b2818e"),
   };
 }
 
-// Flash shares a release feed with the CLI. The tag may appear before the
-// signed archive finishes building, so only promote an uploaded Mac build.
-export async function flashDownload(fetchImpl = fetch) {
+async function fetchDownloads() {
   try {
-    const response = await fetchImpl("https://api.github.com/repos/RoderAI/roder/releases?per_page=100", {
+    const response = await fetch("https://api.github.com/repos/RoderAI/roder/releases?per_page=100", {
       headers: { Accept: "application/vnd.github+json", "User-Agent": "roder-site" },
       signal: AbortSignal.timeout(5000),
     });
-    if (response.ok) {
-      const entries: Release[] = await response.json();
-      const release = entries.find((entry) =>
-        !entry.draft && !entry.prerelease && /^roder-gpui\/v\d+\.\d+\.\d+$/.test(entry.tag_name)
-        && entry.assets.some((asset) => asset.name === archive && asset.state === "uploaded" && asset.size > 0)
-      );
-      if (release) return download(release.tag_name);
-    }
+    if (response.ok) return resolveFlashDownloads(await response.json());
   } catch {
     // Static builds can run offline or hit GitHub's anonymous rate limit.
   }
-  return download("roder-gpui/v0.1.17");
+  return resolveFlashDownloads([]);
+}
+
+let downloads: ReturnType<typeof fetchDownloads> | undefined;
+export function flashDownloads() {
+  return downloads ??= fetchDownloads();
 }

@@ -3,7 +3,7 @@ import { absoluteUrl, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_NAME, type SeoMetada
 export type Application = {
   name: string;
   operatingSystem: string[];
-  downloadUrl?: string;
+  downloadUrl?: string | string[];
   softwareVersion?: string;
   isAccessibleForFree?: boolean;
 };
