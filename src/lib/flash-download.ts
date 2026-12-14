@@ -12,9 +12,10 @@ export function resolveFlashDownloads(entries: Release[]) {
     && /^roder-gpui\/v\d+\.\d+\.\d+$/.test(entry.tag_name));
 
   function archive(name: string, fallback: string, checksum = "") {
+    const filename = (tag: string) => name.replace("{version}", tag.split("/v")[1]);
     let tag = "roder-gpui/v" + fallback;
     for (const entry of stable) {
-      const asset = entry.assets.find(a => a.name === name && a.state === "uploaded" && a.size > 0);
+      const asset = entry.assets.find(a => a.name === filename(entry.tag_name) && a.state === "uploaded" && a.size > 0);
       if (!asset) continue;
       if (checksum) {
         const hash = /^sha256:([a-f0-9]{64})$/.exec(asset.digest ?? "");
@@ -24,16 +25,18 @@ export function resolveFlashDownloads(entries: Release[]) {
       tag = entry.tag_name;
       break;
     }
-    return { version: tag.split("/v")[1], href: `${releases}/download/${tag}/${name}`,
+    return { version: tag.split("/v")[1], href: `${releases}/download/${tag}/${filename(tag)}`,
       notes: `${releases}/tag/${tag}`, checksum };
   }
 
   return {
     mac: archive("Roder-Flash-aarch64-apple-darwin.zip", "0.1.23"),
-    x64: archive("Roder-Flash-x86_64-unknown-linux-gnu.tar.gz", "0.1.21",
-      "db3acabbf739fbef21fc7b8ae29a5b42fd46891bb4f0b2c8d4970270381479a0"),
-    arm: archive("Roder-Flash-aarch64-unknown-linux-gnu.tar.gz", "0.1.21",
-      "c2dc4777600f6b7bc9f1f4dbe98772ab0acc055133aa9003dea1739111b2818e"),
+    debX64: archive("roder-flash_{version}_amd64.deb", "0.1.23"),
+    debArm: archive("roder-flash_{version}_arm64.deb", "0.1.23"),
+    x64: archive("Roder-Flash-x86_64-unknown-linux-gnu.tar.gz", "0.1.23",
+      "442253cbd455563395fdbbd30937e6ffdea33227d58705b2266392e87b588e2a"),
+    arm: archive("Roder-Flash-aarch64-unknown-linux-gnu.tar.gz", "0.1.23",
+      "94d340401e902555baea5dc56262508810ee691ba0482d5fecf7b365d6a8de0e"),
   };
 }
 
