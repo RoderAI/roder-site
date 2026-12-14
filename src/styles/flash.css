@@ -273,6 +273,9 @@
 }
 .flash-platforms section { min-width: 0; border-top: 1px solid #c9bfad; padding-top: 1.6rem; scroll-margin-top: 2rem; }
 .flash-platforms h3 { display: flex; align-items: center; gap: .5em; font-size: 1.65rem; }
+.flash-platforms h4 { margin-block: 1.5rem .8rem; font-size: 1.08rem; }
+.flash-debs { display: flex; flex-wrap: wrap; gap: .6rem; }
+.flash-platforms details .install-command { margin-block: .6rem; }
 .flash-platforms p { color: #534d45; margin-block: 1rem; line-height: 1.55; }
 .flash-platforms code { overflow-wrap: anywhere; }
 .flash-platforms .install-command-text { white-space: pre-wrap; font-size: .84rem; }

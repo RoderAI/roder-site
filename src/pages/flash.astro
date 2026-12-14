@@ -8,7 +8,7 @@ import InstallCommand from "../components/ui/InstallCommand.astro";
 import { flashDownloads } from "../lib/flash-download";
 import "../styles/flash.css";
 
-const { mac, x64, arm } = await flashDownloads();
+const { mac, x64, arm, debX64, debArm } = await flashDownloads();
 const features = [
   {
     icon: "resume",
@@ -43,7 +43,7 @@ const features = [
   canonicalPath="/flash/"
   application={{
     name: "Roder Flash", operatingSystem: ["macOS", "Linux"],
-    downloadUrl: [mac.href, x64.href, arm.href], isAccessibleForFree: true,
+    downloadUrl: [mac.href, debX64.href, debArm.href, x64.href, arm.href], isAccessibleForFree: true,
   }}
   image="/product/flash/share.png"
   imageAlt="Roder Flash, a lightweight coding agent app for Mac and Linux. An orange high-speed train crosses the mountains at sunset."
@@ -98,11 +98,25 @@ const features = [
         <div class="flash-platforms">
           <section id="linux" aria-labelledby="linux-title">
             <h3 id="linux-title"><Icon name="terminal" /> Linux</h3>
-            <p>Use Ubuntu 24.04 or another Linux desktop with glibc 2.39+, X11 or Wayland, and Vulkan drivers. The installer detects your CPU and verifies the download.</p>
+            <h4>Ubuntu 24.04+ and Debian 13+</h4>
+            <div class="flash-debs">
+              <a class="flash-button" href={debX64.href}>Intel / AMD · .deb</a>
+              <a class="flash-button" href={debArm.href}>ARM64 · .deb</a>
+            </div>
+            <p>Open the package in your software installer, then launch <strong>Roder Flash</strong> from the app menu.</p>
+            <details>
+              <summary>Install the .deb with APT</summary>
+              <p>In the download folder, run the command for your CPU.</p>
+              {[{build: debX64, cpu: "Intel / AMD"}, {build: debArm, cpu: "ARM64"}].map(({build, cpu}) => (
+                <InstallCommand command={`sudo apt install ./${build.href.split("/").at(-1)}`} label={`Install Roder Flash for ${cpu}`} />
+              ))}
+            </details>
+            <h4>Install from the terminal without sudo</h4>
+            <p>Requires glibc 2.39+, X11 or Wayland, and Vulkan drivers. The script detects your CPU and verifies the download.</p>
             <InstallCommand command="curl -fsSL https://roder.sh/flash/install.sh | sh" label="Install Roder Flash on Linux" />
             <p>From your project folder, run <code>~/.local/bin/roder-gpui</code>.</p>
             <details>
-              <summary>Download manually</summary>
+              <summary>Download portable archives (.tar.gz)</summary>
               <div class="flash-archives">
                 <a href={x64.href}>x86-64 · v{x64.version}</a>
                 <a href={arm.href}>ARM64 · v{arm.version}</a>
