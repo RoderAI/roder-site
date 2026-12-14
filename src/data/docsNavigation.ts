@@ -6,6 +6,7 @@ export const docsSections = [
       { href: "/docs/install/", title: "Install & run" },
       { href: "/docs/distributions/", title: "Builds & features" },
       { href: "/changelog/", title: "CLI changelog" },
+      { href: "/flash/changelog/", title: "Flash changelog" },
       { href: "/desktop/changelog/", title: "Desktop changelog" },
       { href: "/docs/use-cases/", title: "Use cases" },
       { href: "/docs/evals/", title: "Eval harness" },

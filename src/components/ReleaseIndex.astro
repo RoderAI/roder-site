@@ -1,0 +1,91 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ChangelogSwitch from "./ChangelogSwitch.astro";
+import Layout from "../layouts/Layout.astro";
+import { changelogUrl, formatReleaseDate, sortChangelog, versionLabel } from "../lib/changelog";
+import "../styles/changelog.css";
+
+interface Props {
+  entries: (CollectionEntry<"changelog"> | CollectionEntry<"flashChangelog">)[];
+  product: "cli" | "flash";
+  description: string;
+}
+const { entries, product, description } = Astro.props;
+const label = product === "flash" ? "Flash" : "CLI";
+const [latest, ...olderEntries] = sortChangelog(entries);
+---
+<Layout
+  title={`Roder ${label} changelog`}
+  description={description}
+>
+  <section class="changelog-hero">
+    <div class="container changelog-hero__inner">
+      <div>
+        <h1>Changelog</h1>
+        <ChangelogSwitch current={product} />
+        <p><slot /></p>
+      </div>
+      {
+        latest && (
+          <div class="changelog-release-card" aria-label={`Latest Roder ${label} release`}>
+            <span>Latest</span>
+            <strong>{latest.data.version}</strong>
+            <a href={changelogUrl(latest)}>Read release</a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="container changelog-page">
+    {
+      latest ? (
+        <>
+          <article class="changelog-feature">
+            <div class="release-meta">
+              <span>{formatReleaseDate(latest.data.releaseDate)}</span>
+              <span>{latest.data.sinceVersion ? `Releases ${versionLabel(latest)}` : `${latest.data.tag}`}</span>
+            </div>
+            <h2>
+              <a href={changelogUrl(latest)}>{latest.data.headline}</a>
+            </h2>
+            <p>{latest.data.summary}</p>
+
+            {latest.data.demo && (
+              <figure class="terminal-demo">
+                <img src={latest.data.demo.image} alt={latest.data.demo.alt} />
+                <figcaption>{latest.data.demo.caption}</figcaption>
+              </figure>
+            )}
+
+            <div class="release-actions">
+              <a href={changelogUrl(latest)}>Read release notes</a>
+              <a href={latest.data.githubUrl} rel="noopener">{latest.data.sinceVersion ? "GitHub releases" : "GitHub release"}</a>
+            </div>
+          </article>
+
+          <div class="changelog-list" aria-label={`Older Roder ${label} releases`}>
+            {olderEntries.map((entry) => (
+              <article class="changelog-entry">
+                <div class="release-meta">
+                  <span>{formatReleaseDate(entry.data.releaseDate)}</span>
+                  <span>{entry.data.sinceVersion ? `Releases ${versionLabel(entry)}` : `${entry.data.tag}`}</span>
+                </div>
+                <h2>
+                  <a href={changelogUrl(entry)}>{versionLabel(entry)}: {entry.data.headline}</a>
+                </h2>
+                <p>{entry.data.summary}</p>
+                <div class="release-actions">
+                  <a href={changelogUrl(entry)}>Read release notes</a>
+                  <a href={entry.data.githubUrl} rel="noopener">{entry.data.sinceVersion ? "GitHub releases" : "GitHub release"}</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </>
+      ) : (
+        <p class="empty-state">No Roder {label} release notes have been published yet.</p>
+      )
+    }
+  </section>
+</Layout>

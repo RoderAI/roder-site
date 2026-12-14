@@ -1,12 +1,13 @@
 ---
 interface Props {
-  current: "cli" | "desktop";
+  current: "cli" | "desktop" | "flash";
 }
 
 const { current } = Astro.props;
 const options = [
   { id: "cli", href: "/changelog/", label: "CLI" },
   { id: "desktop", href: "/desktop/changelog/", label: "Desktop" },
+  { id: "flash", href: "/flash/changelog/", label: "Flash" },
 ] as const;
 ---
 

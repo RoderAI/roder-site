@@ -18,7 +18,8 @@ export function versionLabel(entry: ReleaseEntry): string {
   return sinceVersion ? `${sinceVersion}–${version}` : version;
 }
 
-export function changelogUrl(entry: ChangelogEntry): string {
+export function changelogUrl(entry: ChangelogEntry | CollectionEntry<"flashChangelog">): string {
+  if (entry.collection === "flashChangelog") return `/flash/changelog/${entry.data.version}/`;
   return `/changelog/${entry.data.version}/`;
 }
 
