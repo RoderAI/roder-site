@@ -1,168 +1,206 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
----
+import DocFigure from "../../components/DocFigure.astro";
+import DocCode from "../../components/docs/DocCode.astro";
+import ToolsPolicyPipelineDiagram from "../../components/diagrams/ToolsPolicyPipelineDiagram.astro";
 
-<DocsLayout
-  title="Tools & policy"
-  eyebrow="Capabilities"
-  description="The built-in tool surface, tool contributors, and policy modes."
-  prev={{ href: "/docs/openrouter/", title: "OpenRouter" }}
-  next={{ href: "/docs/local-hooks/", title: "Local hooks" }}
->
-  <p>
-    Tools are registered through <code>ToolContributor</code> and executed through <code>ToolExecutor</code>. Providers only see <code>ToolSpec</code> schemas; the runtime
-    owns policy checks, approval events, execution context, and result routing.
-  </p>
+const policyConfigToml = `# ~/.roder/config.toml — require approval by default in the TUI
+[policy_modes]
+default = "default"
+warn_on_bypass = true`;
 
-  <h2>Built-in coding tools</h2>
-  <ul>
-    <li><code>read_file</code> and <code>list_files</code> for scoped filesystem reads. Relative paths resolve from the workspace root; <code>user://</code> maps to <code>$HOME</code> and <code>workspace://</code> maps to the workspace root.</li>
-    <li><code>grep</code> and <code>glob</code> for workspace discovery. With unrestricted filesystem access, <code>glob</code> also accepts absolute patterns outside the workspace. Both tools understand <code>user://...</code> and <code>workspace://...</code> paths.</li>
-    <li><code>write_file</code>, <code>edit</code>, and <code>multi_edit</code> for edit-oriented models, using the same relative, absolute, home, <code>user://</code>, and <code>workspace://</code> path handling as the read tools.</li>
-    <li><code>apply_patch</code> for patch-oriented models, including the Responses freeform custom-tool channel for GPT-5.5.</li>
-    <li><code>view_image</code> for validated local or remote-runner image inspection by vision-capable models, including canonical skill and workspace image paths.</li>
-    <li><code>echo</code> for deterministic tests and simple harness checks.</li>
-  </ul>
+const allowlistToml = `[tools]
+allowlist = ["read_file", "grep", "glob", "web_search"]`;
 
-  <h2>Process tools</h2>
-  <ul>
-    <li><code>exec_command</code> starts an interactive command session and returns either output or a session id.</li>
-    <li><code>write_stdin</code> sends input to an existing command session and polls recent output.</li>
-    <li><code>unified_exec</code> exposes the Codex-shaped single-tool session contract over the same persistent process pool.</li>
-    <li><code>shell</code> runs a single shell command and returns aggregated output.</li>
-  </ul>
-
-  <p>
-    Process tools honor the configured command shell and the current turn deadline. In
-    eval-profile runs, long process timeouts are capped before the finalization reserve so
-    the model can still write a final answer or scoreable output.
-  </p>
-
-  <p>
-    Runner-bound workspaces use the same timeout semantics. Remote one-shot
-    {" "}<code>exec_command</code> calls are normalized to a finite effective deadline before
-    the provider request is built, so the outer wait, remote process lease, and returned
-    timeout metadata describe the same bound. Shared remote-runner sessions also serialize
-    workspace tool operations behind the provider's execution fence, preventing two agents
-    from interleaving a multi-step file or shell operation in the same sandbox.
-  </p>
-
-  <h2>Tool allowlists</h2>
-  <p>
-    Canonical path aliases are accepted before tool policy is applied. This lets skills
-    hand a model paths such as <code>user://.codex/skills/review/SKILL.md</code> or
-    {" "}<code>workspace://.agents/skills/roadmap/SKILL.md</code> without hard-coding the
-    current machine's home directory or repo checkout.
-  </p>
-
-  <p>
-    Distributions can narrow the advertised tool set with <code>[tools].allowlist</code>.
-    The runtime filters tool specs before they are sent to the model, which is useful for
-    headless task-specific builds that should not expose generic editing or shell tools.
-  </p>
-
-  <pre><code>{`[tools]
-allowlist = ["zerolang_skills_get", "zerolang_check", "zerolang_edit"]`}</code></pre>
-
-  <h2>Local hooks</h2>
-  <p>
-    Projects can add <a href="/docs/local-hooks/">local hooks</a> in
-    <code>.roder/hooks.json</code>, with <code>.codex/hooks.json</code> as a compatibility
-    fallback. Hooks can observe session start/end, prompts, permission requests, tool
-    calls, compaction, subagents, and stop events. <code>SessionStart</code> setup runs
-    once for the opened thread session, whether the session started fresh or resumed
-    saved state. <code>PreToolUse</code> hooks can deny a tool call or rewrite its input
-    before normal execution continues; hook failures are recorded as diagnostics and
-    fail open.
-  </p>
-
-  <h2>Browser goals and decisions</h2>
-  <p>
-    <a href="/docs/browser-decisions/">Jev and OpenAI Decisions</a> run bounded browser
-    goals in a thread's Chrome session. Results include semantic DOM structure, roles,
-    control states and action evidence. Opt-in DOM profiles can use viewport images
-    and completion audits; approvals, origin restrictions and secret handling remain
-    active. Add observable success conditions and inspect the final page before treating
-    a browser task as complete.
-  </p>
-
-  <h2>Extension tools</h2>
-  <ul>
-    <li><code>web_search</code> from the web-search router extension.</li>
-    <li><code>parallel_search</code> and <code>parallel_extract</code> when Parallel.ai is the selected web-search provider or namespaced web tools are enabled.</li>
-    <li><code>task</code> from the subagent extension, with optional per-agent namespaced tools.</li>
-    <li><a href="/docs/agent-swarm/"><code>agent_swarm</code></a> for bounded fanout of one prompt template across many items.</li>
-    <li><code>knowledge_*</code> tools for markdown-backed project knowledge documents.</li>
-    <li><code>media_generate_image</code>, <code>media_attach</code>, and related media artifact tools.</li>
-    <li><code>zerolang_*</code> graph-inspection and checked-edit tools from the Zerolang extension.</li>
-    <li>MCP tools loaded by <code>roder-ext-mcp</code> from configured streamable HTTP servers.</li>
-    <li>Provider or product-specific tools installed by custom extensions.</li>
-  </ul>
-
-  <h2>Parallel web access</h2>
-  <p>
-    With <code>[web_search]</code> set to provider <code>parallel</code>, the canonical
-    {" "}<code>web_search</code> tool routes through Parallel.ai and Roder also installs
-    {" "}<code>parallel_extract</code>. Search requests send the objective, optional focused
-    keyword queries, max result count, domain include/exclude filters, location, and
-    mode through Parallel's current V1 <code>advanced_settings</code> request shape.
-  </p>
-
-  <pre><code>{`[web_search]
+const parallelToml = `[web_search]
 enabled = true
 mode = "external"
 provider = "parallel"
 
 [web_search.parallel]
 enabled = true
-api_key = "..."`}</code></pre>
+api_key = "..."`;
+---
 
+<DocsLayout
+  title="Tools & policy"
+  eyebrow="Tools & Execution"
+  description="How Roder registers built-in coding, shell, web, and extension tools — and governs every call with policy modes, allowlists, hooks, and execution fences."
+  lead="Providers only ever see JSON tool schemas. roder-core owns path resolution, approval policy, local hooks, execution fences, and structured results for every built-in, MCP, and extension tool."
+  prev={{ href: "/docs/tool-search/", title: "Provider tool search" }}
+  next={{ href: "/docs/code-search/", title: "Code & web search" }}
+>
+  <DocFigure
+    title="How every tool call is governed"
+    tag="Execution pipeline"
+    caption="Before a tool touches disk or spawns a process, Roder resolves path aliases, checks the active policy mode and allowlist, runs PreToolUse local hooks, and dispatches either locally or behind a remote runner's execution fence."
+  >
+    <ToolsPolicyPipelineDiagram />
+  </DocFigure>
+
+  <h2>Built-in coding &amp; process tools</h2>
   <p>
-    <code>parallel_extract</code> fetches clean markdown from known URLs after search has
-    found the best sources. It accepts <code>url</code> or <code>urls</code>, an
-    {" "}<code>objective</code> or <code>query</code>, optional search-query focus, and
-    bounded content limits. When these tools are present, Roder injects short developer
-    guidance telling the model to search first, extract the best sources when snippets are
-    not enough, and cite URLs for factual claims.
+    Every build includes scoped workspace tools. Relative paths resolve from the workspace root,{" "}
+    <code>workspace://</code> maps to the workspace root, and <code>user://</code> maps to{" "}
+    <code>$HOME</code> — letting skills reference portable paths without hard-coding machine directories.
   </p>
 
-  <h2>Workspace and fork controls</h2>
-  <p>
-    Clients can branch agent work without teaching models about provider internals.
-    <a href="/docs/workspace-forks/">Workspace forks</a> expose thread and workspace fork
-    methods, while tool execution still runs through the active policy mode and scoped
-    workspace handles.
-  </p>
-
-  <h2>Policy modes</h2>
-  <ul>
-    <li><code>default</code> - writes, process, and network are allowed subject to approval policy.</li>
-    <li><code>accept_edits</code> - edit tools are auto-approved while other risky operations still pass through policy.</li>
-    <li><code>plan</code> - blocks writes and process execution, requires user approval to exit.</li>
-    <li><code>bypass</code> - auto-approves all tools and emits a bypass warning event.</li>
-  </ul>
-
-  <p>
-    Since CLI 0.4.28 the TUI starts in <code>bypass</code> unless
-    <code>[policy_modes].default</code> or <code>--mode</code> says otherwise. The
-    <code>default</code> mode is labeled <strong>Approve</strong> in the TUI, and the bypass
-    startup warning is opt-in with <code>warn_on_bypass = true</code>.
-  </p>
-  <pre><code>{`[policy_modes]
-default = "default"`}</code></pre>
-
-  <pre><code>cargo run -p roder-cli -- --mode plan
-cargo run -p roder-cli -- --mode accept-edits
-cargo run -p roder-cli -- --yolo</code></pre>
-
-  <div class="callout">
-    <strong>Edit-tool selection.</strong> Roder intentionally exposes either patch-style
-    editing or direct edit tools for a model request, not both, to keep model behavior predictable.
-    See <a href="/docs/edit-tools/">the edit tools package</a> for the reusable
-    JavaScript package boundary.
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Group</th>
+          <th>Tools</th>
+          <th>What they do</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Read &amp; discover</strong></td>
+          <td><code>read_file</code>, <code>list_files</code>, <code>grep</code>, <code>glob</code>, <code>view_image</code></td>
+          <td>Scoped file reading, fast workspace discovery, and validated local or remote-runner image inspection for vision models.</td>
+        </tr>
+        <tr>
+          <td><strong>Edit &amp; patch</strong></td>
+          <td><code>write_file</code>, <code>edit</code>, <code>multi_edit</code>, <code>apply_patch</code></td>
+          <td>Roder advertises either direct edit tools or patch-style editing per model — never both — so model behavior stays predictable.</td>
+        </tr>
+        <tr>
+          <td><strong>Interactive processes</strong></td>
+          <td><code>exec_command</code>, <code>write_stdin</code>, <code>unified_exec</code>, <code>shell</code></td>
+          <td>Single-shot commands and persistent interactive PTY/process sessions with deadline-clamped timeouts.</td>
+        </tr>
+        <tr>
+          <td><strong>Test &amp; check</strong></td>
+          <td><code>echo</code></td>
+          <td>Deterministic harness check tool for offline tests and eval smoke runs.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
+  <p>
+    Process tools share consistent timeout semantics across local and remote workspaces. Remote
+    one-shot <code>exec_command</code> calls normalize to a finite effective deadline before the
+    provider request is built, and shared remote-runner sessions serialize workspace tool calls
+    behind the provider's execution fence so two agents never interleave edits or shell commands in
+    the same sandbox.
+  </p>
+
+  <h2 id="policy-modes">Policy modes</h2>
+  <p>
+    Policy modes govern whether a tool call executes immediately or pauses for interactive approval:
+  </p>
+
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Mode</th>
+          <th>CLI flag</th>
+          <th>Behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>default</code> (labeled <strong>Approve</strong> in TUI)</td>
+          <td><code>--mode default</code></td>
+          <td>Reads run freely; file writes, shell commands, and network actions request approval.</td>
+        </tr>
+        <tr>
+          <td><code>accept_edits</code></td>
+          <td><code>--mode accept-edits</code></td>
+          <td>File edits are auto-approved while shell commands and other risky operations still check policy.</td>
+        </tr>
+        <tr>
+          <td><code>bypass</code></td>
+          <td><code>--yolo</code></td>
+          <td>Auto-approves all tools. Default for the interactive TUI unless configured otherwise; opt-in warning via <code>warn_on_bypass = true</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <DocCode code={policyConfigToml} lang="toml" title="~/.roder/config.toml" />
+
+  <h2>Tool allowlists &amp; local hooks</h2>
+  <p>
+    Narrow the tool schemas advertised to models using <code>[tools].allowlist</code> — useful for
+    focused headless or domain-specific builds that should not expose generic shell or edit tools:
+  </p>
+  <DocCode code={allowlistToml} lang="toml" title="~/.roder/config.toml" />
+
+  <p>
+    For project-specific guardrails, add <a href="/docs/local-hooks/">local hooks</a> in{" "}
+    <code>.roder/hooks.json</code> (with <code>.codex/hooks.json</code> as fallback).{" "}
+    <code>SessionStart</code> runs once per opened session, and <code>PreToolUse</code> hooks can
+    deny a tool call or rewrite its arguments before execution; hook errors are recorded as
+    diagnostics and fail open.
+  </p>
+
+  <h2>Extension &amp; plugin tools</h2>
+  <p>
+    Extensions register additional tools through <code>ToolContributor</code>. Browse build tiers
+    and credentials in the <a href="/extensions/">Plugin &amp; extension directory</a>:
+  </p>
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tool family</th>
+          <th>Provided by</th>
+          <th>Guide</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>web_search</code>, <code>parallel_extract</code></td>
+          <td>Web search router + Tavily, Parallel, Firecrawl, Perplexity, Synthetic</td>
+          <td><a href="/docs/code-search/">Code &amp; web search</a></td>
+        </tr>
+        <tr>
+          <td><code>task</code>, <code>agent_swarm</code></td>
+          <td><code>roder-ext-subagents</code></td>
+          <td><a href="/docs/agent-control/">Agent control</a> · <a href="/docs/agent-swarm/">Agent swarm</a></td>
+        </tr>
+        <tr>
+          <td><code>chrome_*</code>, <code>cua_*</code>, <code>jev</code>, <code>webwright</code>, <code>browser_use_*</code></td>
+          <td>Browser &amp; desktop computer-use extensions</td>
+          <td><a href="/docs/computer-use/">Computer use &amp; browsers</a> · <a href="/docs/browser-decisions/">Browser decisions</a></td>
+        </tr>
+        <tr>
+          <td><code>knowledge_*</code>, memory tools</td>
+          <td><code>roder-ext-knowledge-md</code>, <code>roder-ext-memory</code>, <code>roder-ext-honcho</code></td>
+          <td><a href="/docs/knowledge/">Project knowledge</a> · <a href="/docs/memories/">Memory</a></td>
+        </tr>
+        <tr>
+          <td><code>media_generate_image</code>, <code>media_attach</code></td>
+          <td><code>roder-ext-openai-images</code>, <code>roder-ext-google-images</code></td>
+          <td><a href="/docs/media-generation/">Media generation</a></td>
+        </tr>
+        <tr>
+          <td><code>mcp.&lt;server&gt;.&lt;tool&gt;</code></td>
+          <td><code>roder-ext-mcp</code> (streamable HTTP MCP servers)</td>
+          <td><a href="/docs/mcp/">MCP integration</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="parallel-web-access">Parallel web search &amp; extraction</h2>
+  <p>
+    Setting <code>[web_search].provider = "parallel"</code> routes the canonical{" "}
+    <code>web_search</code> tool through Parallel.ai (supporting domain include/exclude filters,
+    location, and objective queries) and automatically installs <code>parallel_extract</code> to
+    fetch clean markdown from selected URLs.
+  </p>
+
+  <DocCode code={parallelToml} lang="toml" title="~/.roder/config.toml" />
+
   <div class="callout">
-    <strong>Codex-trained tool shapes.</strong> See <a href="/docs/codex-parity-tools/">Codex-parity tools</a> for <code>view_image</code>, <code>unified_exec</code>, freeform <code>apply_patch</code>, and eval-profile persistence knobs.
+    <strong>Related guides.</strong> See <a href="/docs/codex-parity-tools/">Codex-parity tools</a>{" "}
+    for <code>view_image</code>, <code>unified_exec</code>, and freeform <code>apply_patch</code>;{" "}
+    <a href="/docs/edit-tools/">Edit tools package</a> for the standalone JS/WASM editing package;
+    and <a href="/docs/workspace-forks/">Workspace forks</a> for branching writable workspaces.
   </div>
 </DocsLayout>

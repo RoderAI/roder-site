@@ -1,0 +1,91 @@
+---
+// End-to-end execution of a single turn inside roder-core, including the tool loop and eval deadline guard.
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 880 432" role="img" aria-labelledby="dg-turn-lifecycle-title">
+  <title id="dg-turn-lifecycle-title">
+    Turn execution inside roder-core: prompt enters, context is assembled from the latest compaction boundary, the inference engine streams events, tool calls pass through policy and hooks before running locally or in a remote sandbox and looping back, and final events persist to the thread store and stream to clients.
+  </title>
+  <ArrowDefs />
+
+  <text class="dg-title" x="20" y="24">How a single turn runs</text>
+
+  <!-- Step 1: Turn request -->
+  <rect class="dg-box" x="20" y="42" width="166" height="84" rx="8"></rect>
+  <text class="dg-badge-text" x="34" y="62">01 · Start</text>
+  <text class="dg-label--sm" x="34" y="83">Client Turn Request</text>
+  <text class="dg-sub" x="34" y="102">prompt, thread_id,</text>
+  <text class="dg-sub" x="34" y="117">mode &amp; overrides</text>
+
+  <path class="dg-arrow" d="M186 84 L218 84"></path>
+
+  <!-- Step 2: Context assembly -->
+  <rect class="dg-box--teal" x="220" y="42" width="194" height="84" rx="8"></rect>
+  <text class="dg-badge-text" x="234" y="62">02 · Context</text>
+  <text class="dg-label--sm" x="234" y="83">Assemble &amp; Budget</text>
+  <text class="dg-sub" x="234" y="102">skills + memory + index</text>
+  <text class="dg-sub" x="234" y="117">since compaction boundary</text>
+
+  <path class="dg-arrow dg-arrow--teal" d="M414 84 L446 84"></path>
+
+  <!-- Step 3: Inference stream -->
+  <rect class="dg-box--dark" x="448" y="42" width="194" height="84" rx="8"></rect>
+  <text class="dg-mono dg-on-dark-muted" x="462" y="62">03 · Inference</text>
+  <text class="dg-label--sm dg-on-dark" x="462" y="83">InferenceEngine</text>
+  <text class="dg-sub dg-on-dark-muted" x="462" y="102">streams text, reasoning</text>
+  <text class="dg-sub dg-on-dark-muted" x="462" y="117">&amp; canonical tool calls</text>
+
+  <path class="dg-arrow" d="M642 84 L676 84"></path>
+
+  <!-- Step 4: End of turn / persist -->
+  <rect class="dg-box" x="678" y="42" width="182" height="84" rx="8"></rect>
+  <text class="dg-badge-text" x="692" y="62">06 · Complete</text>
+  <text class="dg-label--sm" x="692" y="83">Persist &amp; Stream</text>
+  <text class="dg-sub" x="692" y="102">RoderEvent envelopes -&gt;</text>
+  <text class="dg-sub" x="692" y="117">store, sinks &amp; clients</text>
+
+  <text class="dg-sub" x="659" y="75" text-anchor="middle">done</text>
+
+  <!-- Tool loop branch down from InferenceEngine (left side, clean of return line) -->
+  <path class="dg-arrow dg-arrow--accent" d="M492 126 L492 152 L330 152 L330 208"></path>
+  <text class="dg-badge-text--accent" x="406" y="145" text-anchor="middle">tool call emitted</text>
+
+  <!-- Tool Loop Group -->
+  <rect class="dg-group--accent" x="206" y="180" width="654" height="128" rx="10"></rect>
+  <text class="dg-title" x="224" y="200">Tool execution loop (repeats until end-of-turn)</text>
+
+  <!-- Step 4a: Policy & Hooks -->
+  <rect class="dg-box--accent" x="224" y="212" width="214" height="80" rx="8"></rect>
+  <text class="dg-badge-text--accent" x="238" y="232">04 · Policy + hooks</text>
+  <text class="dg-label--sm" x="238" y="252">Approval &amp; PreToolUse</text>
+  <text class="dg-sub" x="238" y="270">policy mode, allowlist,</text>
+  <text class="dg-sub" x="238" y="284">deny or rewrite input</text>
+
+  <path class="dg-arrow dg-arrow--accent" d="M438 252 L474 252"></path>
+
+  <!-- Step 4b: Tool execution -->
+  <rect class="dg-box" x="476" y="212" width="188" height="80" rx="8"></rect>
+  <text class="dg-badge-text" x="490" y="232">05 · Execute</text>
+  <text class="dg-label--sm" x="490" y="252">ToolExecutor / Runner</text>
+  <text class="dg-sub" x="490" y="270">local workspace or</text>
+  <text class="dg-sub" x="490" y="284">remote sandbox fence</text>
+
+  <path class="dg-arrow" d="M664 252 L698 252"></path>
+
+  <!-- Step 4c: ToolResult -->
+  <rect class="dg-box--soft" x="700" y="212" width="144" height="80" rx="8"></rect>
+  <text class="dg-label--sm" x="714" y="238">Append Result</text>
+  <text class="dg-sub" x="714" y="257">emit ToolCompleted</text>
+  <text class="dg-sub" x="714" y="273">&amp; feed next step</text>
+
+  <!-- Loop-back arrow from ToolResult back to InferenceEngine (right side, no crossing) -->
+  <path class="dg-arrow dg-arrow--teal" d="M772 212 L772 152 L582 152 L582 128"></path>
+  <text class="dg-sub" x="678" y="145" text-anchor="middle">next model step</text>
+
+  <!-- Eval deadline bar -->
+  <rect class="dg-box--muted" x="20" y="330" width="840" height="82" rx="8"></rect>
+  <text class="dg-badge-text" x="38" y="354">Eval &amp; deadline guard</text>
+  <text class="dg-sub" x="38" y="376">Process tools clamp long shell timeouts to the remaining turn deadline so failures return as structured tool results.</text>
+  <text class="dg-sub" x="38" y="396">Near the reserve window, roder-core asks the model to checkpoint outputs, update task_ledger, and finalize without new tools.</text>
+</svg>

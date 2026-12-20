@@ -1,55 +1,105 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocFigure from "../../components/DocFigure.astro";
+import EventSessionFlowDiagram from "../../components/diagrams/EventSessionFlowDiagram.astro";
 ---
 
 <DocsLayout
   title="Sessions & state"
-  eyebrow="Architecture"
-  description="How Roder models threads, turns, snapshots, session stores, and persisted extension state."
+  eyebrow="State & Observability"
+  description="How Roder persists threads, turns, compaction boundaries, and extension-owned state across JSONL, PostgreSQL, and MySQL stores."
+  lead="A Roder session is a durable thread of turns, tool calls, policy decisions, compaction boundaries, and extension state — stored cleanly behind the ThreadStore trait so resumes, forks, and replays read one source of truth."
   prev={{ href: "/docs/event-bus/", title: "Events & replay" }}
   next={{ href: "/docs/lifecycle-recovery/", title: "Lifecycle recovery" }}
 >
-  <p>
-    A Roder session is a thread of turns, messages, tool calls, policy events, and
-    workspace state. Session behavior is defined in <code>roder-api</code> and implemented
-    by installable session-store extensions.
-  </p>
+  <DocFigure
+    title="Durable thread storage & compaction boundaries"
+    tag="Persistence"
+    caption="The thread store preserves complete history for replay and auditing, while compaction boundaries tell future turns where the active model prompt begins."
+  >
+    <EventSessionFlowDiagram />
+  </DocFigure>
 
-  <h2>Storage</h2>
+  <h2>Choosing a session store</h2>
   <p>
-    The default distribution installs <code>roder-ext-jsonl-session</code>. It persists
-    transcripts and snapshots in a JSONL-friendly shape so sessions can be resumed,
-    inspected, and replayed without a database.
+    Session persistence is implemented by swappable store extensions. Pick the backend that fits
+    your deployment:
   </p>
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Store</th>
+          <th>Crate &amp; Build Tier</th>
+          <th>Best for</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JSONL Thread Store</strong> (default)</td>
+          <td><code>roder-ext-jsonl-thread-store</code> · <span class="doc-pill doc-pill--teal">Every build</span></td>
+          <td>Local CLI, Desktop, evals, and offline inspection. Append-only JSONL under <code>{"{roder_home}/threads/{thread_id}/"}</code> plus <code>thread-index.json</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>PostgreSQL Session Store</strong></td>
+          <td><code>roder-ext-postgres-session</code> · <span class="doc-pill doc-pill--accent">feature: postgres-session</span></td>
+          <td>Multi-tenant hosted deployments storing threads, context artifacts, and lifecycle state over async SQL.</td>
+        </tr>
+        <tr>
+          <td><strong>MySQL Session Store</strong></td>
+          <td><code>roder-ext-mysql-session</code> · <span class="doc-pill doc-pill--accent">feature: mysql-session</span></td>
+          <td>MySQL-backed hosted services using microsecond Unix timestamps to avoid TIMESTAMP range/timezone pitfalls.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-  <h2>Snapshots</h2>
+  <h2>Compaction boundaries vs durable history</h2>
   <p>
-    App-server clients can create, list, load, and inspect sessions through typed protocol
-    responses such as <code>SessionMetadata</code> and <code>ThreadSnapshot</code>.
-    Extension-owned state can also be persisted through the session-store contract.
+    Long coding sessions eventually outgrow a model's context window, but Roder never erases what
+    happened. Both local <code>ContextCompaction</code> summaries and OpenAI Responses server-side
+    compaction items are written as explicit <strong>compaction boundaries</strong>:
   </p>
+  <ul>
+    <li><strong>Sent to the model:</strong> the latest compaction summary plus subsequent turns.</li>
+    <li><strong>Kept in the store:</strong> the full pre-compaction transcript, tool outputs, and context artifacts for human review, audit, and deterministic replay.</li>
+  </ul>
 
-  <h2>Compaction boundaries</h2>
-  <p>
-    Session history remains durable even when the active model context is compacted. Roder
-    treats local <code>ContextCompaction</code> records and OpenAI Responses provider
-    compaction metadata as hard boundaries for future inference requests. New turns keep the
-    compact state plus later work, while older chat and tool output stay available for
-    inspection and replay instead of being re-sent to the provider.
-  </p>
-
-  <h2>Resume flow</h2>
-  <ol>
-    <li>The client requests a session list or supplies a thread id.</li>
-    <li>The app server asks the runtime store for the matching snapshot.</li>
-    <li>The TUI or desktop client rehydrates transcript, mode, pending approvals, and visible state.</li>
-    <li>New turns continue against the same canonical thread id.</li>
+  <h2>How session resume works</h2>
+  <ol class="doc-steps">
+    <li>
+      <strong>Select or list threads</strong>
+      <p>
+        The client calls app-server session listing or passes an existing <code>thread_id</code>{" "}
+        (with optional pagination via <code>ThreadSnapshot</code> and <code>SessionMetadata</code>).
+      </p>
+    </li>
+    <li>
+      <strong>Rehydrate state &amp; extension records</strong>
+      <p>
+        The runtime loads transcript items, active policy mode, pending approvals, compaction
+        boundaries, and any extension-owned state persisted through the store contract.
+      </p>
+    </li>
+    <li>
+      <strong>Check lifecycle recovery markers</strong>
+      <p>
+        If a previous turn was interrupted by a crash or restart, redacted lifecycle records flag{" "}
+        <code>recovery_needed</code> so the TUI or client warns you clearly before continuing.
+      </p>
+    </li>
+    <li>
+      <strong>Continue on the same thread</strong>
+      <p>
+        New turns append seamlessly to the same canonical <code>thread_id</code> — or branch cleanly
+        using <a href="/docs/workspace-forks/">workspace forks</a>.
+      </p>
+    </li>
   </ol>
 
   <div class="callout">
-    <strong>Durability boundary.</strong> Context sent to a model can be compacted or
-    reassembled. The session record is the durable source of what happened, and
-    lifecycle extension state records whether interrupted turns need recovery after
-    restart. Read next: <a href="/docs/lifecycle-recovery/">lifecycle recovery</a>.
+    <strong>Next up: restart safety.</strong> Read{" "}
+    <a href="/docs/lifecycle-recovery/">Lifecycle recovery</a> to see how Roder tracks cleanup proof
+    for interrupted local processes and remote sandbox jobs.
   </div>
 </DocsLayout>

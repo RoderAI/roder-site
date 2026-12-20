@@ -3,15 +3,23 @@
 // Pass `src`/`alt` for an image, or put an inline SVG diagram in the default slot.
 interface Props {
   caption: string;
+  title?: string;
+  tag?: string;
   src?: string;
   alt?: string;
   wide?: boolean;
 }
 
-const { caption, src, alt, wide = false } = Astro.props;
+const { caption, title, tag, src, alt, wide = false } = Astro.props;
 ---
 
 <figure class:list={["doc-figure", { "doc-figure--wide": wide }]}>
+  {(title || tag) && (
+    <div class="doc-figure__header">
+      {title && <p class="doc-figure__title">{title}</p>}
+      {tag && <span class="doc-figure__tag">{tag}</span>}
+    </div>
+  )}
   {src ? <img src={src} alt={alt ?? caption} loading="lazy" /> : <slot />}
   <figcaption>{caption}</figcaption>
 </figure>

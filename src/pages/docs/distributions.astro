@@ -1,125 +1,43 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import DocFigure from "../../components/DocFigure.astro";
+import DocCode from "../../components/docs/DocCode.astro";
 import DistributionsDiagram from "../../components/diagrams/DistributionsDiagram.astro";
----
+import DistributionPipelineDiagram from "../../components/diagrams/DistributionPipelineDiagram.astro";
 
-<DocsLayout
-  title="Distributions"
-  eyebrow="Architecture"
-  description="Choose what a Roder binary contains with Cargo features, or generate your own distribution crate with roder-configure."
->
-  <p>
-    A Roder <strong>distribution</strong> is a binary built from <code>roder-cli</code>, optional
-    UI and control-plane crates, and a chosen set of extensions. What a binary contains is
-    decided at build time: an extension whose feature is off is left out entirely, so its
-    tools, providers, and commands never appear. Labs and products can ship their own
-    distribution without forking Roder core.
-  </p>
+const cargoBuildExamples = `# Default base build (what npm, Homebrew, and GitHub Releases ship)
+cargo build -p roder --release
 
-  <DocFigure caption="Feature sets nest. Every build includes a core set; base (the default) adds the bundled providers and tools; full turns on every extension. Each shipped artifact picks one of these sets or a custom profile.">
-    <DistributionsDiagram />
-  </DocFigure>
+# Full build (every first-party extension, same set as Roder Desktop)
+cargo build -p roder --release --features full
 
-  <h2>Base, full, and minimal builds</h2>
-  <p>
-    Features live on the <code>roder</code> CLI crate and on <code>roder-extension-host</code>.
-  </p>
-  <ul>
-    <li>
-      <strong><code>base</code></strong> (the default) is what the released <code>roder</code>
-      binary, npm package, and Homebrew formula ship: Anthropic, the Claude Code provider,
-      Gemini, xAI, OpenRouter, roder.cloud, the Docker runner, and the cua desktop tools
-      (enabled with <code>[cua] enabled = true</code>).
-    </li>
-    <li>
-      <strong>Every build</strong>, including <code>--no-default-features</code>, includes OpenAI
-      Responses, custom OpenAI-compatible providers, the Codex and Claude Code
-      <a href="/docs/agent-backends/">agent backends</a>, git, plan mode, the task ledger,
-      verification, subagents, process tasks, process-hosted extensions, the local runner,
-      MCP, the inference router, terminal and desktop notifications, GitHub review, fork
-      rift, JSONL sessions, and Tavily web search.
-    </li>
-    <li><strong><code>full</code></strong> turns on every extension.</li>
-  </ul>
+# Base plus specific opt-in extensions
+cargo build -p roder --release --features webwright,memory
+cargo build -p roder --release --features hosted-runners
 
-  <pre><code>cargo build -p roder --release                                   # base
-cargo build -p roder --release --features full                   # everything
-cargo build -p roder --release --features zerolang,memory        # base plus two
-cargo build -p roder --release --no-default-features --features anthropic</code></pre>
+# Minimal floor plus only Anthropic
+cargo build -p roder --release --no-default-features --features anthropic`;
 
-  <h2>Opt-in features</h2>
-  <p>Each opt-in extension has its own feature name:</p>
-  <ul>
-    <li><strong>Providers:</strong> <code>vertex</code>, <code>opencode</code>, <code>fireworks</code>, <code>cursor</code>, <code>xiaomi-mimo</code>, <code>kimi-code</code>, <code>synthetic</code>, <code>deepseek</code>, <code>hopper</code>, and (CLI only) <code>antigravity</code>, which also enables the Antigravity agent backend and its setup commands.</li>
-    <li><strong>Tools:</strong> <code>zerolang</code>, <code>design</code>, <code>webwright</code>, <code>jev</code>, <code>chrome</code>, <code>browser-use</code>, <code>knowledge</code>, <code>memory</code>, <code>honcho</code>, <code>embeddings</code>, <code>images</code>, <code>speech</code>.</li>
-    <li><strong>Search backends:</strong> <code>firecrawl-search</code>, <code>parallel-search</code>, <code>perplexity-search</code>, <code>synthetic-search</code>.</li>
-    <li><strong>Runners:</strong> <code>runner-blaxel</code>, <code>runner-cloudflare</code>, <code>runner-daytona</code>, <code>runner-e2b</code>, <code>runner-modal</code>, <code>runner-runloop</code>, <code>runner-sprites</code>, <code>runner-vercel</code>, or all of them with <code>hosted-runners</code>.</li>
-    <li><strong>Session stores:</strong> <code>mysql-session</code>, <code>postgres-session</code>.</li>
-  </ul>
-  <p>
-    <code>embeddings</code> builds the OpenAI, Google, and ZeroEntropy embedding providers
-    together; <code>images</code> and <code>speech</code> each cover their OpenAI and Google
-    providers. See <a href="/docs/media-generation/">media generation</a>,
-    <a href="/docs/speech/">speech</a>, and <a href="/docs/memories/">memories</a>.
-  </p>
+const configureExploreCmds = `cargo run -p roder-configure -- profile list
+cargo run -p roder-configure -- catalog list
+cargo run -p roder-configure -- catalog show openai-responses`;
 
-  <h2>"Not built into this Roder distribution"</h2>
-  <p>
-    If your configuration or command line names something the binary leaves out, Roder
-    fails with an error such as:
-  </p>
-  <pre><code>the antigravity backend is not built into this Roder distribution
-memory backend "honcho" is not built into this Roder distribution
-the postgres session store is not built into this Roder distribution</code></pre>
-  <p>
-    The same check covers the MySQL session store, an explicit
-    <code>web_search.provider</code>, the <code>roder zerolang</code> command, and Antigravity
-    sign-in commands. <code>--browser-use</code> prints a warning instead of failing. The fix is
-    to rebuild with the matching feature, or use a build that already includes it.
-  </p>
+const configureExportCmd = `cargo run -p roder-configure -- profile show openai-only > my-profile.toml`;
 
-  <h2>Shipped distributions</h2>
-  <ul>
-    <li><strong>Release binary</strong> (GitHub release, npm, Homebrew): <code>base</code>. See <a href="/docs/install/">Install</a>.</li>
-    <li><strong><a href="/docs/desktop/">Roder Desktop</a></strong> embeds a Roder binary built by its <code>roder-desktop-distro</code> crate with <code>roder/full</code>, so Desktop has every extension, including Antigravity.</li>
-    <li><strong><code>roder-hosted</code></strong> from the <code>roder-dist-hosted</code> crate is the multi-tenant <a href="/docs/hosted-service/">hosted service</a> binary. It builds the extension host with <code>base</code> plus <code>hosted-runners</code> and runs as <code>roder-hosted --config hosted.toml</code>.</li>
-    <li><strong><code>remote-roder-&lt;target&gt;</code></strong> is a small Linux app-server distribution for sandbox-hosted <a href="/docs/remote-nodes/">remote nodes</a>, described below.</li>
-  </ul>
+const configureValidateCmds = `cargo run -p roder-configure -- validate my-profile.toml
+cargo run -p roder-configure -- --format json validate my-profile.toml`;
 
-  <h2>Generating your own with roder-configure</h2>
-  <p>
-    <code>roder-configure</code> turns a profile into a standalone distribution crate. Run it
-    from a Roder checkout: generated crates reference the checkout's crates by path, depend
-    on <code>roder</code> with <code>default-features = false</code>, and turn on only the
-    features for the extensions in the profile.
-  </p>
-  <pre><code>cargo run -p roder-configure -- profile list
-cargo run -p roder-configure -- profile show openai-only &gt; profile.toml
-cargo run -p roder-configure -- validate profile.toml
-cargo run -p roder-configure -- generate --profile profile.toml --out dist/openai-roder
-cargo run -p roder-configure -- generate --profile profile.toml --out dist/openai-roder --build</code></pre>
-  <p>
-    Add <code>--format json</code> for CI-friendly output, and set
-    <code>RODER_CONFIGURE_OFFLINE=1</code> to pass <code>--offline</code> to Cargo during
-    <code>--build</code>. Browse extension metadata with <code>catalog list</code> and
-    <code>catalog show &lt;id&gt;</code>.
-  </p>
+const configureGenerateCmds = `cargo run -p roder-configure -- generate \\
+  --profile my-profile.toml \\
+  --out dist/my-roder \\
+  --build
 
-  <h3>Built-in profiles</h3>
-  <ul>
-    <li><code>minimal</code>: CLI and TUI with JSONL threads, plan mode, and terminal notifications.</li>
-    <li><code>openai-only</code> / <code>anthropic-only</code>: one inference path plus CLI, TUI, and app-server.</li>
-    <li><code>research-headless</code>: no TUI; app-server, OpenAI Responses, disk context, memory, subagents, and process tasks.</li>
-    <li><code>remote-app-server</code>: no TUI or CLI; app-server for sandbox-hosted nodes.</li>
-    <li><code>tavily</code>: OpenAI Responses plus Tavily-backed web search via <code>TAVILY_API_KEY</code>.</li>
-    <li><code>zero-coder-edits</code>: headless, with only the <a href="/docs/zerolang/">Zerolang</a> checked graph-edit tools advertised.</li>
-    <li><code>full</code>: every first-party extension.</li>
-  </ul>
+# Offline CI builds (forwards --offline to Cargo)
+RODER_CONFIGURE_OFFLINE=1 cargo run -p roder-configure -- generate \\
+  --profile my-profile.toml --out dist/my-roder --build`;
 
-  <h3>Custom profiles</h3>
-  <pre><code>{`id = "customer-headless"
-description = "Customer-facing app-server distribution with no TUI"
+const anatomyProfileToml = `id = "customer-headless"
+description = "Headless app-server for an embedded product UI"
 
 [distribution]
 name = "customer-roder"
@@ -130,43 +48,571 @@ include_cli = true
 extensions = [
   "openai-responses",
   "jsonl-thread-store",
-  "plan-mode",
-  "notify-terminal",
+  "subagents",
+  "task-process",
 ]
 default_provider = "openai-responses"
-default_thread_store = "jsonl-thread-store"`}</code></pre>
+default_thread_store = "jsonl-thread-store"
+
+[distribution.config_overrides.tools]
+allowlist = ["read_file", "grep", "glob", "edit", "multi_edit"]
+
+[distribution.config_overrides.subagents]
+max_depth = 1`;
+
+const offlineEvalToml = `id = "offline-eval"
+description = "Deterministic offline evaluation harness build"
+
+[distribution]
+name = "offline-eval-roder"
+version = "0.1.0"
+include_tui = false
+include_app_server = true
+include_cli = true
+extensions = [
+  "jsonl-thread-store",
+  "task-ledger",
+  "verification",
+]
+default_thread_store = "jsonl-thread-store"
+
+[distribution.config_overrides]
+disabled_capabilities = ["network.web"]`;
+
+const remoteNodeCmds = `cargo run -p roder-configure -- profile show remote-app-server > remote-profile.toml
+cargo run -p roder-configure -- generate \\
+  --profile remote-profile.toml \\
+  --out dist/remote-roder \\
+  --build`;
+
+const emittedTree = `dist/my-roder/
+├── Cargo.toml     # standalone [workspace], default-features = false & chosen features
+├── src/main.rs    # standard CLI entrypoint, or WebSocket server if app-server-only
+├── config.toml    # default provider, session store, config_overrides (zero secrets)
+└── README.md      # selected extensions & required environment variables`;
+
+const metadataToml = `[package.metadata.roder.distribution]
+id = "acme-issues"
+category = "tool-provider"
+display_name = "Acme Issue Tracker"
+description = "Search and update internal Acme issues."
+default_in_profiles = []
+required_env = ["ACME_ISSUE_TOKEN"]
+optional_env = ["ACME_API_BASE_URL"]
+conflicts_with = []
+required_capabilities = [
+  "network.issues.acme.internal",
+  "secret.read.ACME_ISSUE_TOKEN",
+]
+extension_path = "::AcmeIssuesExtension::new"`;
+
+const customCargoToml = `[package]
+name = "acme-roder"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+roder-api = { path = "../roder/crates/roder-api" }
+roder-core = { path = "../roder/crates/roder-core" }
+roder-app-server = { path = "../roder/crates/roder-app-server" }
+roder-extension-host = {
+  path = "../roder/crates/roder-extension-host",
+  default-features = false,
+  features = ["anthropic", "runner-blaxel"],
+}
+acme-ext-issues = { path = "../acme-ext-issues" }`;
+
+const customMainRs = `use std::path::PathBuf;
+use roder_api::extension::{CapabilityDenial, CapabilityGrant, ExtensionRegistryBuilder};
+use roder_core::{Runtime, RuntimeConfig};
+use roder_ext_anthropic::AnthropicExtension;
+use roder_ext_jsonl_thread_store::JsonlThreadStoreExtension;
+use acme_ext_issues::AcmeIssuesExtension;
+
+pub fn build_acme_runtime(thread_dir: PathBuf) -> anyhow::Result<Runtime> {
+    let mut builder = ExtensionRegistryBuilder::new();
+
+    // 1. Install stock and private extensions into one registry
+    builder.install(AnthropicExtension::from_env()?)?;
+    builder.install(JsonlThreadStoreExtension::new(thread_dir))?;
+    builder.install(AcmeIssuesExtension::from_env()?)?;
+
+    // 2. Enforce host capability policy before freezing
+    builder.grant_capability(
+        "acme-issues",
+        CapabilityGrant::new("network.issues.acme.internal"),
+    );
+    builder.deny_capability(
+        "roder-ext-web-search",
+        CapabilityDenial::new("network.web", "internal network only"),
+    );
+
+    // 3. Validate manifests, ids, and capabilities, then freeze
+    let registry = builder.build()?;
+    Runtime::new(registry, RuntimeConfig::default())
+}`;
+
+const verifyCmds = `make test                              # full workspace suite (--features full)
+make check-distributions               # lints minimal, base & full + minimal/base tests
+RODER_PUBLISH_DRY_RUN=1 make publish   # dry-run local cross-target & remote-roder builds`;
+const distFaq = [
+  {
+    question: "What is a Roder distribution?",
+    answer:
+      "A Roder distribution is a binary crate that composes roder-core with chosen UI/control-plane surfaces (CLI, TUI, app server) and compile-time Cargo feature extensions without forking roder-core.",
+  },
+  {
+    question: "What is the difference between the base CLI and full Roder builds?",
+    answer:
+      "The released roder CLI binary ships the base feature set (OpenAI, Anthropic, Bedrock, Gemini, xAI, OpenRouter, roder.cloud, Docker runner, cua, images, speech, MCP, git, subagents, JSONL sessions). Roder Desktop ships the full build with every opt-in provider, browser, memory, hosted runner, and SQL session store.",
+  },
+  {
+    question: "How do I create a custom Roder distribution?",
+    answer:
+      "Either build roder with specific Cargo --features flags, write a TOML profile and run `cargo run -p roder-configure -- generate --profile profile.toml --out dist/my-roder --build`, or author a standalone Rust crate using ExtensionRegistryBuilder.",
+  },
+];
+---
+
+<DocsLayout
+  title="Distributions & custom builds"
+  eyebrow="Start here"
+  description="How Roder distributions work and how to create, customize, validate, and build your own distribution with Cargo features, roder-configure profiles, or custom Rust crates."
+  lead="A Roder distribution is a binary crate that pairs roder-core with the exact surfaces (CLI, TUI, app server) and extensions you choose at compile time. Ship a tailored agent binary for your team, product, eval harness, or sandbox without forking Roder core."
+  prev={{ href: "/docs/install/", title: "Install & run" }}
+  next={{ href: "/docs/use-cases/", title: "Use cases" }}
+  faq={distFaq}
+>
+  <h2>Anatomy of a distribution</h2>
   <p>
-    Profiles are strict: unknown fields are rejected, extension ids must exist, the default
-    provider and thread store must be selected, and declared conflicts are caught before
-    generation. Each extension declares its id, category, required and optional environment
-    variables, and required capabilities in <code>[package.metadata.roder.distribution]</code>.
+    Instead of shipping one giant binary toggled only by runtime flags, Roder lets you assemble
+    exactly what belongs in your binary at <strong>compile time</strong>. Every distribution decides
+    three things:
   </p>
 
-  <div class="callout">
-    <p>
-      Generated configs never contain secret values. Set keys such as
-      <code>OPENAI_API_KEY</code> at runtime; don't write them into <code>profile.toml</code>
-      or the generated <code>config.toml</code>.
-    </p>
+  <div class="doc-anatomy">
+    <div class="doc-anatomy__card">
+      <span class="doc-anatomy__num">1 · Surfaces</span>
+      <h3>Which entrypoints ship</h3>
+      <p>
+        Include any combination of <code>roder-cli</code>, the interactive <code>roder-tui</code>,
+        and <code>roder-app-server</code>. Omit the TUI for CI or headless product embeds; omit both
+        CLI and TUI for a dedicated remote WebSocket node.
+      </p>
+      <div class="doc-anatomy__foot">include_cli · include_tui · include_app_server</div>
+    </div>
+    <div class="doc-anatomy__card">
+      <span class="doc-anatomy__num doc-anatomy__num--accent">2 · Extensions</span>
+      <h3>Which crates compile in</h3>
+      <p>
+        Cargo features on <code>roder</code> and <code>roder-extension-host</code> decide which
+        providers, tools, memory stores, and sandboxes exist. Omitted crates never compile in, and
+        requesting one fails fast with a clear diagnostic.
+      </p>
+      <div class="doc-anatomy__foot">default-features = false + features = [...]</div>
+    </div>
+    <div class="doc-anatomy__card">
+      <span class="doc-anatomy__num doc-anatomy__num--dark">3 · Defaults &amp; Policy</span>
+      <h3>How the runtime behaves</h3>
+      <p>
+        Lock in default providers, session stores, tool allowlists, subagent limits, and capability
+        grants/denials — while keeping API keys strictly out of generated config files.
+      </p>
+      <div class="doc-anatomy__foot">config_overrides · grant / deny_capability</div>
+    </div>
   </div>
 
-  <h2>Remote app-server artifacts</h2>
-  <p>
-    The <code>remote-app-server</code> profile builds the binary published as
-    <code>remote-roder-&lt;target&gt;</code> (for example
-    <code>remote-roder-x86_64-unknown-linux-gnu</code>) with a matching <code>.sha256</code>,
-    alongside the default <code>roder-&lt;target&gt;</code> binaries on the <code>latest</code>
-    GitHub release. Sprites bootstraps download it, install it as
-    <code>.roder/bin/roder</code>, and run <code>roder app-server --remote</code> as a managed
-    background service. See <a href="/docs/cloud-machines/">Cloud machines</a>.
-  </p>
-  <pre><code>cargo run -p roder-configure -- profile show remote-app-server &gt; remote-app-server-profile.toml
-cargo run -p roder-configure -- generate --profile remote-app-server-profile.toml --out dist/remote-roder --build</code></pre>
+  <DocFigure
+    title="How Cargo feature sets nest across shipped distributions"
+    tag="Overview"
+    caption="Every build contains the core runtime set; base adds the default CLI providers, Docker runner, cua, images, and speech; full turns on every first-party extension. Shipped artifacts and custom crates pick whichever tier or subset they need."
+  >
+    <DistributionsDiagram />
+  </DocFigure>
 
-  <h2>Testing distributions</h2>
+  <h2>Shipped distributions at a glance</h2>
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Distribution</th>
+          <th>Source</th>
+          <th>What's compiled in</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="doc-pill doc-pill--teal">Every build</span></td>
+          <td><code>--no-default-features</code></td>
+          <td>OpenAI Responses &amp; Chat Completions, Codex / Claude Code / Pi agent backends, MCP, git, fork-rift, subagents, task ledger, verification, process tasks, process-host, local runner, inference router, notifications, GitHub review, JSONL sessions, Tavily search.</td>
+        </tr>
+        <tr>
+          <td><span class="doc-pill">Base CLI</span> (<code>roder</code>)</td>
+          <td>npm, Homebrew, Releases</td>
+          <td>Everything above plus Anthropic, Amazon Bedrock, Claude Code provider, Gemini, xAI, OpenRouter, roder.cloud, Docker runner, Cua desktop tools, OpenAI/Google images, and speech.</td>
+        </tr>
+        <tr>
+          <td><span class="doc-pill doc-pill--accent">Full</span> (Desktop)</td>
+          <td><code>roder/full</code></td>
+          <td>Every first-party extension: Vertex, Fireworks, Cursor, DeepSeek, Hopper, Synthetic, Kimi Code, OpenCode, Xiaomi MiMo, Antigravity backend, Chrome/Jev/Webwright/Browser-Use, SQLite &amp; Honcho memory, Knowledge, Embeddings, all hosted runners, PostgreSQL &amp; MySQL stores.</td>
+        </tr>
+        <tr>
+          <td><strong><code>roder-hosted</code></strong></td>
+          <td><code>roder-dist-hosted</code></td>
+          <td>Multi-tenant <a href="/docs/hosted-service/">hosted service</a> built with <code>base</code> + <code>hosted-runners</code> (Blaxel, Cloudflare, Daytona, E2B, Modal, Runloop, Sprites, Vercel).</td>
+        </tr>
+        <tr>
+          <td><strong><code>remote-roder</code></strong></td>
+          <td><code>remote-app-server</code></td>
+          <td>Headless Linux app-server binary (no TUI or CLI) downloaded by Sprites / <a href="/docs/cloud-machines/">Cloud Machines</a> and <a href="/docs/remote-nodes/">remote nodes</a>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pick your customization path</h2>
   <p>
-    <code>make test</code> runs the workspace suite against the full build.
-    <code>make check-distributions</code> lints the minimal, base, and full builds and runs
-    the CLI and extension-host tests for minimal and base.
+    Choose the lightest level of customization that matches what you need to ship:
   </p>
+  <div class="doc-cards doc-cards--3">
+    <a class="doc-card" href="#way-1-cargo-features">
+      <span class="doc-card__kicker">Way 1 · Fastest</span>
+      <h3 class="doc-card__title">Cargo feature flags <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">Add or strip first-party extensions on the stock <code>roder</code> binary with one Cargo command. No new files.</p>
+    </a>
+    <a class="doc-card" href="#way-2-roder-configure">
+      <span class="doc-card__kicker">Way 2 · Declarative TOML</span>
+      <h3 class="doc-card__title">roder-configure profile <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">Check in a validated <code>profile.toml</code> to generate reproducible standalone crates, headless builds, and defaults.</p>
+    </a>
+    <a class="doc-card" href="#way-3-custom-rust-crate">
+      <span class="doc-card__kicker doc-card__kicker--accent">Way 3 · Full control</span>
+      <h3 class="doc-card__title">Custom Rust crate <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">Bundle private <code>RoderExtension</code> crates, enforce capability grants/denials, or write custom server entrypoints.</p>
+    </a>
+  </div>
+
+  <h2 id="way-1-cargo-features">Way 1: Customize with Cargo features</h2>
+  <p>
+    If you only need a different combination of first-party extensions on the standard CLI, pass
+    Cargo features directly when building <code>roder</code>:
+  </p>
+  <DocCode code={cargoBuildExamples} lang="bash" title="Terminal" />
+
+  <h3>Available opt-in feature flags</h3>
+  <p>
+    Browse the exact crate and credentials for each flag in the{" "}
+    <a href="/extensions/">Plugin &amp; extension directory</a>:
+  </p>
+  <ul>
+    <li><strong>Inference &amp; backends:</strong> <code>vertex</code>, <code>opencode</code>, <code>fireworks</code>, <code>cursor</code>, <code>xiaomi-mimo</code>, <code>kimi-code</code>, <code>synthetic</code>, <code>deepseek</code>, <code>hopper</code>, and (CLI only) <code>antigravity</code>.</li>
+    <li><strong>Browser, memory &amp; media:</strong> <code>webwright</code>, <code>jev</code>, <code>chrome</code>, <code>browser-use</code>, <code>knowledge</code>, <code>memory</code>, <code>honcho</code>, <code>embeddings</code> (OpenAI + Google + ZeroEntropy), <code>images</code> (OpenAI + Google), <code>speech</code> (OpenAI + Google).</li>
+    <li><strong>Search backends:</strong> <code>firecrawl-search</code>, <code>parallel-search</code>, <code>perplexity-search</code>, <code>synthetic-search</code>.</li>
+    <li><strong>Remote runners:</strong> <code>runner-blaxel</code>, <code>runner-cloudflare</code>, <code>runner-daytona</code>, <code>runner-e2b</code>, <code>runner-modal</code>, <code>runner-runloop</code>, <code>runner-sprites</code>, <code>runner-vercel</code> — or all eight via <code>hosted-runners</code>.</li>
+    <li><strong>Session stores:</strong> <code>mysql-session</code>, <code>postgres-session</code>.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Fail-fast missing-feature errors.</strong> Requesting an omitted extension at runtime
+    (such as <code>honcho</code>, <code>postgres</code>, <code>mysql</code>, an unbuilt{" "}
+    <code>web_search.provider</code>, or the <code>antigravity</code> backend) stops immediately with
+    a diagnostic like <code>the postgres session store is not built into this Roder distribution</code>.
+  </div>
+
+  <h2 id="way-2-roder-configure">Way 2: Generate a custom distribution with roder-configure</h2>
+  <p>
+    <code>roder-configure</code> turns a checked-in TOML profile into a standalone Rust distribution
+    crate. It reads every crate's <code>[package.metadata.roder.distribution]</code> block via{" "}
+    <code>cargo metadata</code>, validates your profile against conflicts and single-select rules,
+    and generates a clean crate that depends on <code>roder</code> with{" "}
+    <code>default-features = false</code>.
+  </p>
+
+  <DocFigure
+    title="Custom distribution pipeline"
+    tag="roder-configure"
+    caption="roder-configure validates profile.toml against workspace extension metadata before emitting Cargo.toml, src/main.rs, config.toml, and README.md. Pass --build to compile the release binary in one step."
+  >
+    <DistributionPipelineDiagram />
+  </DocFigure>
+
+  <h3>How a profile.toml works</h3>
+  <p>
+    Every profile uses strict TOML deserialization (<code>#[serde(deny_unknown_fields)]</code>) so
+    typos fail at validation time. Here is a real customer-facing headless profile annotated side by
+    side:
+  </p>
+
+  <div class="doc-split">
+    <DocCode
+      code={anatomyProfileToml}
+      lang="toml"
+      title="customer-profile.toml"
+      caption="Generated config.toml never embeds secrets — supply OPENAI_API_KEY at runtime."
+    />
+    <aside class="doc-notes" aria-label="Profile field explainer">
+      <p class="doc-notes__heading">What each section controls</p>
+      <div class="doc-note">
+        <strong>Identity (<code>id</code>, <code>name</code>, <code>version</code>)</strong>
+        <p>Sanitized into the generated crate's Cargo package and binary name (<code>customer-roder</code>).</p>
+      </div>
+      <div class="doc-note">
+        <strong>Surfaces (<code>include_*</code>)</strong>
+        <p>Setting <code>include_tui = false</code> drops terminal UI crates while keeping CLI + JSON-RPC app-server.</p>
+      </div>
+      <div class="doc-note doc-note--accent">
+        <strong>Selected extensions</strong>
+        <p>Only these IDs (from <code>catalog list</code>) are turned on as Cargo features; <code>default_provider</code> and <code>default_thread_store</code> must appear here.</p>
+      </div>
+      <div class="doc-note">
+        <strong><code>config_overrides</code></strong>
+        <p>Any Roder config table (tool allowlists, subagent depth, web search, or <code>disabled_capabilities</code>) is written directly into generated <code>config.toml</code>.</p>
+      </div>
+    </aside>
+  </div>
+
+  <h3>Step-by-step: build and validate your distribution</h3>
+  <ol class="doc-steps">
+    <li>
+      <strong>Inspect built-in profiles and extension IDs</strong>
+      <p>Run from a Roder checkout to discover every available catalog entry and its required environment variables:</p>
+      <DocCode code={configureExploreCmds} lang="bash" title="Terminal" />
+    </li>
+    <li>
+      <strong>Start from a built-in profile and edit it</strong>
+      <p>Export any of the eight bundled profiles into your repo as a starting point:</p>
+      <DocCode code={configureExportCmd} lang="bash" title="Terminal" />
+    </li>
+    <li>
+      <strong>Validate locally or in CI</strong>
+      <p>Catches unknown extension IDs, conflicts, duplicate single-select stores, disabled required capabilities, and unknown TOML keys:</p>
+      <DocCode code={configureValidateCmds} lang="bash" title="Terminal" />
+    </li>
+    <li>
+      <strong>Generate the standalone crate and compile</strong>
+      <p>Emits the four-file Cargo crate and optionally builds the release binary immediately with <code>--build</code>:</p>
+      <DocCode code={configureGenerateCmds} lang="bash" title="Terminal" />
+    </li>
+  </ol>
+
+  <h3>What roder-configure generates</h3>
+  <DocCode code={emittedTree} lang="plaintext" title="Generated crate layout" />
+
+  <h3>Built-in profiles</h3>
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Profile ID</th>
+          <th>Surfaces</th>
+          <th>What it builds</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>minimal</code></td>
+          <td>CLI · TUI</td>
+          <td>Smallest interactive build with JSONL thread storage and terminal notifications.</td>
+        </tr>
+        <tr>
+          <td><code>openai-only</code></td>
+          <td>CLI · TUI · App server</td>
+          <td>Single-vendor OpenAI Responses build with JSONL sessions.</td>
+        </tr>
+        <tr>
+          <td><code>anthropic-only</code></td>
+          <td>CLI · TUI · App server</td>
+          <td>Single-vendor Anthropic Messages build with JSONL sessions.</td>
+        </tr>
+        <tr>
+          <td><code>research-headless</code></td>
+          <td>CLI · App server</td>
+          <td>No TUI; OpenAI Responses, SQLite memory, Google &amp; ZeroEntropy embeddings, subagents (<code>max_depth = 1</code>), process tasks.</td>
+        </tr>
+        <tr>
+          <td><code>remote-app-server</code></td>
+          <td>App server only</td>
+          <td>Dedicated remote WebSocket node (<code>remote-roder-&lt;target&gt;</code>) with file-backed dynamic context, JSONL threads, subagents, and process tasks.</td>
+        </tr>
+        <tr>
+          <td><code>tavily</code></td>
+          <td>CLI · TUI · App server</td>
+          <td>OpenAI Responses preconfigured with external Tavily web search (<code>TAVILY_API_KEY</code>).</td>
+        </tr>
+        <tr>
+          <td><code>synthetic-search</code></td>
+          <td>CLI · TUI · App server</td>
+          <td>OpenAI Responses preconfigured with Synthetic web search (<code>SYNTHETIC_API_KEY</code>).</td>
+        </tr>
+        <tr>
+          <td><code>full</code></td>
+          <td>CLI · TUI · App server</td>
+          <td>Every first-party extension declared in the workspace catalog.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Validation rules enforced before code generation</h3>
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Validation rule</th>
+          <th>What fails build / CI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Strict TOML schema</strong></td>
+          <td>Any unknown field in the profile or <code>[distribution]</code> table.</td>
+        </tr>
+        <tr>
+          <td><strong>Catalog existence</strong></td>
+          <td>Any extension ID not declared in workspace <code>[package.metadata.roder.distribution]</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Declared conflicts</strong></td>
+          <td>Selecting two extensions where either lists the other in <code>conflicts_with</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Single-select stores</strong></td>
+          <td>Selecting more than one <code>ThreadStore</code>, <code>CheckpointStore</code>, or <code>MemoryStore</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Capability enforcement</strong></td>
+          <td>Selecting an extension whose <code>required_capabilities</code> appears in <code>config_overrides.disabled_capabilities</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Default presence</strong></td>
+          <td>Pointing <code>default_provider</code> or <code>default_thread_store</code> at an ID omitted from <code>extensions</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Worked distribution recipes</h2>
+
+  <section class="doc-recipe">
+    <header class="doc-recipe__head">
+      <h3>Recipe 1: Offline capability-restricted eval build</h3>
+      <span class="doc-recipe__tag">Deterministic CI &amp; benchmarks</span>
+    </header>
+    <div class="doc-recipe__body">
+      <p>
+        Prove at CI validation time that no selected extension can request forbidden network
+        capabilities by listing them in <code>disabled_capabilities</code>:
+      </p>
+      <DocCode code={offlineEvalToml} lang="toml" title="offline-eval.toml" />
+      <p class="doc-recipe__takeaway">
+        <strong>What happens:</strong> If anyone later adds <code>web-search</code> or{" "}
+        <code>tavily-search</code> to <code>extensions</code>, <code>roder-configure validate</code>{" "}
+        rejects the profile with <code>CapabilityDisabled</code> before a binary is ever compiled.
+      </p>
+    </div>
+  </section>
+
+  <section class="doc-recipe">
+    <header class="doc-recipe__head">
+      <h3>Recipe 2: Dedicated remote app-server node</h3>
+      <span class="doc-recipe__tag">Sprites · Cloud Machines · Remote nodes</span>
+    </header>
+    <div class="doc-recipe__body">
+      <p>
+        When <code>include_app_server = true</code> and both <code>include_cli</code> and{" "}
+        <code>include_tui</code> are <code>false</code>, <code>roder-configure</code> emits a
+        dedicated remote WebSocket server binary (<code>remote-roder</code>) that accepts{" "}
+        <code>--listen</code>, <code>--auth-token env:VAR</code>, <code>--allowed-origin</code>, and{" "}
+        <code>--config-dir</code>:
+      </p>
+      <DocCode code={remoteNodeCmds} lang="bash" title="Terminal" />
+      <p class="doc-recipe__takeaway">
+        <strong>What happens:</strong> Produces the exact slim Linux binary published as{" "}
+        <code>remote-roder-&lt;target&gt;</code> on GitHub Releases for unattended sandbox-hosted
+        Roder nodes.
+      </p>
+    </div>
+  </section>
+
+  <h2 id="way-3-custom-rust-crate">Way 3: Bundle private Rust extensions &amp; capability gates</h2>
+  <p>
+    When you want to include internal company tools, custom auth, proprietary session stores, or
+    strict host capability grants, you never need to fork <code>roder-core</code>. Either register
+    your crate with <code>roder-configure</code> metadata or wire a small binary crate directly (as{" "}
+    <code>crates/roder-dist-hosted</code> does).
+  </p>
+
+  <h3>Option A: Expose your crate to roder-configure</h3>
+  <div class="doc-split">
+    <DocCode code={metadataToml} lang="toml" title="acme-ext-issues/Cargo.toml" />
+    <aside class="doc-notes" aria-label="Distribution metadata explainer">
+      <p class="doc-notes__heading">How catalog discovery uses this</p>
+      <div class="doc-note">
+        <strong><code>id</code> &amp; <code>category</code></strong>
+        <p>Registers <code>acme-issues</code> in <code>roder-configure catalog list</code> and enforces single-select rules if it is a store.</p>
+      </div>
+      <div class="doc-note doc-note--accent">
+        <strong><code>required_env</code></strong>
+        <p>Surfaced in JSON validation reports and commented in generated <code>config.toml</code> — never storing actual values.</p>
+      </div>
+      <div class="doc-note">
+        <strong><code>required_capabilities</code></strong>
+        <p>Checked against <code>disabled_capabilities</code> during <code>roder-configure validate</code>.</p>
+      </div>
+    </aside>
+  </div>
+
+  <h3>Option B: Author a standalone Rust distribution crate</h3>
+  <p>
+    For full control over registry assembly, depend on <code>roder-core</code>,{" "}
+    <code>roder-extension-host</code> (with <code>default-features = false</code>), and your own{" "}
+    <code>RoderExtension</code> crates:
+  </p>
+
+  <DocCode code={customCargoToml} lang="toml" title="acme-roder/Cargo.toml" />
+
+  <div class="doc-split">
+    <DocCode
+      code={customMainRs}
+      lang="rust"
+      title="acme-roder/src/main.rs"
+      caption="builder.build() validates manifests, rejects duplicate service IDs, and fails fast if any required capability is denied."
+    />
+    <aside class="doc-notes" aria-label="Rust registry wiring explainer">
+      <p class="doc-notes__heading">Why this pattern scales</p>
+      <div class="doc-note">
+        <strong>1. Mix stock &amp; private crates</strong>
+        <p>Install first-party crates (<code>AnthropicExtension</code>, <code>JsonlThreadStoreExtension</code>) alongside your own <code>RoderExtension</code> types.</p>
+      </div>
+      <div class="doc-note doc-note--accent">
+        <strong>2. Explicit capability policy</strong>
+        <p><code>grant_capability</code> and <code>deny_capability</code> enforce security boundaries before startup — denying a required capability fails <code>build()</code> immediately.</p>
+      </div>
+      <div class="doc-note">
+        <strong>3. Upgrade core without merge conflicts</strong>
+        <p>Your product boundary lives in one small binary crate; upstream <code>roder-core</code> and <code>roder-app-server</code> update cleanly underneath.</p>
+      </div>
+    </aside>
+  </div>
+
+  <h2>Testing &amp; verifying distributions</h2>
+  <p>
+    Run the workspace targets to confirm every feature tier compiles, lints, and passes tests:
+  </p>
+  <DocCode code={verifyCmds} lang="bash" title="Terminal" />
+
+  <h2>Related guides</h2>
+  <div class="doc-cards">
+    <a class="doc-card" href="/docs/extensibility/">
+      <span class="doc-card__kicker">Plugins</span>
+      <h3 class="doc-card__title">Extension model <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">Full Rust walkthrough of <code>RoderExtension</code>, manifests, tool providers, and testing.</p>
+    </a>
+    <a class="doc-card" href="/extensions/">
+      <span class="doc-card__kicker">Catalog</span>
+      <h3 class="doc-card__title">Plugin &amp; extension directory <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">Search and filter all 71 extensions by build tier (Every build, Base CLI, Full / Opt-in, Libraries).</p>
+    </a>
+  </div>
 </DocsLayout>

@@ -1,0 +1,50 @@
+---
+import { Code } from "astro:components";
+import type { BuiltinLanguage } from "shiki";
+
+interface Props {
+  code: string;
+  lang?: BuiltinLanguage | "plaintext";
+  title?: string;
+  caption?: string;
+}
+
+const { code, lang = "plaintext", title, caption } = Astro.props;
+
+const langLabels: Record<string, string> = {
+  rust: "Rust",
+  toml: "TOML",
+  bash: "Shell",
+  sh: "Shell",
+  json: "JSON",
+  yaml: "YAML",
+  markdown: "Markdown",
+  typescript: "TypeScript",
+  ts: "TypeScript",
+  plaintext: "Text",
+};
+
+const displayLang = langLabels[lang] ?? lang.toUpperCase();
+---
+
+<div class="doc-code-frame" data-code-frame>
+  <div class="doc-code-frame__bar">
+    <div class="doc-code-frame__left">
+      <span class={`doc-code-frame__dot doc-code-frame__dot--${lang}`} aria-hidden="true"></span>
+      {title && <span class="doc-code-frame__title">{title}</span>}
+      <span class="doc-code-frame__lang">{displayLang}</span>
+    </div>
+    <button
+      type="button"
+      class="doc-code-frame__copy"
+      data-frame-copy
+      aria-label={`Copy ${title ?? displayLang} snippet`}
+    >
+      Copy
+    </button>
+  </div>
+  <div class="doc-code-frame__body">
+    <Code code={code.trimEnd()} lang={lang} theme="github-dark-default" />
+  </div>
+  {caption && <p class="doc-code-frame__caption">{caption}</p>}
+</div>

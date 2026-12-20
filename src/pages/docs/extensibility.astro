@@ -1,49 +1,24 @@
 ---
 import ExtensionTestingExample from "../../components/ExtensionTestingExample.astro";
+import DocFigure from "../../components/DocFigure.astro";
+import DocCode from "../../components/docs/DocCode.astro";
+import PluginEcosystemDiagram from "../../components/diagrams/PluginEcosystemDiagram.astro";
+import ExtensionLifecycleDiagram from "../../components/diagrams/ExtensionLifecycleDiagram.astro";
 import DocsLayout from "../../layouts/DocsLayout.astro";
----
 
-<DocsLayout
-  title="Extension model"
-  eyebrow="Architecture"
-  description="How Roder installs native Rust extensions without forking the core."
-  prev={{ href: "/docs/architecture/", title: "Runtime architecture" }}
-  next={{ href: "/extensions/", title: "Extension inventory" }}
->
-  <p>
-    Roder's primary extension seam is the <code>RoderExtension</code> trait in
-    <code>roder-api</code>. Extensions publish a manifest, then install services into an
-    <code>ExtensionRegistryBuilder</code>.
-  </p>
-
-  <pre><code>{`impl RoderExtension for MyExtension {
-    fn manifest(&self) -> ExtensionManifest { /* id, version, provided services */ }
+const traitOverviewRs = `impl RoderExtension for MyExtension {
+    fn manifest(&self) -> ExtensionManifest {
+        /* id, version, api_version, provided services & capabilities */
+    }
 
     fn install(&self, registry: &mut ExtensionRegistryBuilder) -> anyhow::Result<()> {
         registry.inference_engine(Arc::new(MyInferenceEngine::new()));
         registry.tool_contributor(Arc::new(MyTools::new()));
         Ok(())
     }
-}`}</code></pre>
+}`;
 
-  <h2>Architecture in one pass</h2>
-  <p>
-    Roder treats extensions as typed contributors to a runtime registry. The extension
-    does not get handed the turn loop. Instead, it declares what it provides, registers
-    implementations behind <code>roder-api</code> traits, and lets the core decide when those
-    implementations are used.
-  </p>
-
-  <ol>
-    <li>The distribution creates an <code>ExtensionRegistryBuilder</code>.</li>
-    <li>Each extension returns an <code>ExtensionManifest</code> with identity, API version, provided services, and requested capabilities.</li>
-    <li>The extension installs one or more service objects into the builder.</li>
-    <li>The builder validates manifests, duplicate services, API compatibility, installed-service matches, tool registration, and capability status.</li>
-    <li>The runtime receives an immutable <code>ExtensionRegistry</code> and consumes services through typed contracts.</li>
-    <li>Clients discover installed extensions through <code>extensions/list</code>, which reports manifests and capability statuses.</li>
-  </ol>
-
-  <pre><code>{`let mut builder = ExtensionRegistryBuilder::new();
+const registryBuildRs = `let mut builder = ExtensionRegistryBuilder::new();
 
 builder.install(MockProviderExtension)?;
 builder.install(OpenAiResponsesExtension::new(openai_key))?;
@@ -55,18 +30,9 @@ builder.grant_capability("roder-ext-memory", CapabilityGrant::new("fs.readwrite.
 // builder.deny_capability("some-ext", CapabilityDenial::new("network.web", "offline profile"));
 
 let registry = builder.build()?; // validate, then freeze
-let runtime = Runtime::new(registry, runtime_config);`}</code></pre>
+let runtime = Runtime::new(registry, runtime_config)?;`;
 
-  <h2>Manifest contract</h2>
-  <p>
-    The manifest is the public identity of an extension. It is what app-server clients,
-    desktop clients, and debugging tools can show before they know implementation details.
-    It also acts as a consistency check: if the manifest declares
-    <code>ToolProvider("web-search")</code>, the extension must actually install a tool
-    contributor whose <code>id()</code> is <code>web-search</code>.
-  </p>
-
-  <pre><code>{`ExtensionManifest {
+const manifestRs = `ExtensionManifest {
     id: "roder-ext-web-search".to_string(),
     name: "Web Search Router".to_string(),
     version: Version::new(0, 1, 0),
@@ -74,49 +40,29 @@ let runtime = Runtime::new(registry, runtime_config);`}</code></pre>
     description: Some("Canonical web_search router".to_string()),
     provides: vec![ProvidedService::ToolProvider("web-search".to_string())],
     required_capabilities: vec![CapabilityRequest::new("network.web")],
-}`}</code></pre>
+}`;
 
-  <p>
-    Capability requests are deliberately visible. A host can mark a requested capability
-    as granted, leave it in requested state, or deny it. Denying a required capability
-    fails registry construction, which gives distributions a simple way to build strict
-    profiles such as offline, eval, enterprise, or hosted-runner-only.
-  </p>
+const capabilityProfileRs = `fn apply_profile(builder: &mut ExtensionRegistryBuilder, profile: RuntimeProfile) {
+    match profile {
+        RuntimeProfile::Developer => {
+            builder.grant_capability("roder-ext-builtin-coding-tools", CapabilityGrant::new("fs.read.workspace"));
+            builder.grant_capability("roder-ext-builtin-coding-tools", CapabilityGrant::new("fs.write.workspace"));
+            builder.grant_capability("roder-ext-builtin-coding-tools", CapabilityGrant::new("process.spawn.shell"));
+        }
+        RuntimeProfile::EvalSandbox => {
+            builder.deny_capability(
+                "roder-ext-web-search",
+                CapabilityDenial::new("network.web", "benchmark runs must be offline"),
+            );
+            builder.deny_capability(
+                "roder-ext-builtin-coding-tools",
+                CapabilityDenial::new("process.spawn.shell", "shell disabled for this harness"),
+            );
+        }
+    }
+}`;
 
-  <h2>What can be provided</h2>
-  <ul>
-    <li>Inference engines and provider wire dialects.</li>
-    <li>Context providers and planners.</li>
-    <li>Session stores, checkpoint stores, and memory backends.</li>
-    <li>Tool contributors and task executors.</li>
-    <li>Subagent dispatchers and notification sinks.</li>
-    <li>Policy contributors and event sinks.</li>
-    <li>TUI status segments and command-palette sources.</li>
-  </ul>
-
-  <h2>Service categories</h2>
-  <p>
-    The service type determines where the extension joins the system:
-  </p>
-
-  <ul>
-    <li><strong>Inference:</strong> <code>InferenceEngine</code> translates a model API into canonical Roder inference events.</li>
-    <li><strong>Context:</strong> <code>ContextProvider</code> and <code>ContextPlanner</code> add retrieved context, memory, code index results, or prompt-shaping decisions before model calls.</li>
-    <li><strong>State:</strong> <code>ThreadStore</code>, <code>CheckpointStore</code>, <code>MemoryStore</code>, and <code>EmbeddingProvider</code> own persistence and retrieval backends.</li>
-    <li><strong>Actions:</strong> <code>ToolProvider</code>, <code>TaskExecutor</code>, <code>SubagentDispatcher</code>, and <code>RemoteRunnerProvider</code> add capabilities the agent can invoke.</li>
-    <li><strong>Policy and observation:</strong> <code>PolicyContributor</code>, <code>EventSink</code>, and <code>NotificationSink</code> review, record, or notify without owning the turn loop.</li>
-    <li><strong>Surfaces:</strong> <code>StatusSegment</code>, <code>PaletteSource</code>, and <code>InteractiveRegionHandler</code> extend the TUI or other clients without changing runtime semantics.</li>
-  </ul>
-
-  <h2>Runtime consumption</h2>
-  <p>
-    After <code>build()</code>, the registry is immutable. Runtime systems select services by
-    interface and id, then call only the trait methods exposed by <code>roder-api</code>. That
-    keeps extension code outside lifecycle ownership: cancellation, event ordering,
-    approvals, transcript writes, and client notifications still stay in the core.
-  </p>
-
-  <pre><code>{`async fn run_turn(runtime: &Runtime, request: TurnRequest) -> anyhow::Result<()> {
+const runtimeConsumeRs = `async fn run_turn(runtime: &Runtime, request: TurnRequest) -> anyhow::Result<()> {
     let registry = runtime.registry();
 
     let engine = registry
@@ -145,24 +91,9 @@ let runtime = Runtime::new(registry, runtime_config);`}</code></pre>
     ).await?;
 
     runtime.drive_provider_events(events, tools).await
-}`}</code></pre>
+}`;
 
-  <p>
-    The important point is directional: extensions provide objects, and the runtime
-    orchestrates those objects. A tool provider can define tools, but the runtime decides
-    when a tool call is approved, how it is cancelled, and how its result is appended to
-    the thread. An inference provider can stream model output, but it does not own the
-    agent loop.
-  </p>
-
-  <h2>Client discovery</h2>
-  <p>
-    App-server clients do not need Rust access to understand what is installed. They call
-    <code>extensions/list</code> and receive the exact manifests from the registry plus the
-    computed capability statuses.
-  </p>
-
-  <pre><code>{`{
+const discoveryJson = `{
   "extensions": [
     {
       "id": "roder-ext-builtin-coding-tools",
@@ -170,9 +101,7 @@ let runtime = Runtime::new(registry, runtime_config);`}</code></pre>
       "version": "0.1.0",
       "api_version": "0.1.0",
       "description": "Workspace file, search, patch, edit, and shell tools",
-      "provides": [
-        { "ToolProvider": "builtin-coding-tools" }
-      ],
+      "provides": [{ "ToolProvider": "builtin-coding-tools" }],
       "required_capabilities": [
         { "id": "fs.read.workspace" },
         { "id": "fs.write.workspace" },
@@ -186,57 +115,9 @@ let runtime = Runtime::new(registry, runtime_config);`}</code></pre>
       { "id": "process.spawn.shell", "decision": "requested" }
     ]
   }
-}`}</code></pre>
+}`;
 
-  <p>
-    This is why the manifest is kept deliberately boring and serializable. Desktop,
-    app-server, eval harnesses, hosted runners, and custom distributions can all inspect
-    the same contract without linking against each extension crate.
-  </p>
-
-  <h2>Capability profiles</h2>
-  <p>
-    Capabilities are not a hidden permission model buried inside each extension. They are
-    registry-level data that a distribution can evaluate before startup. The same extension
-    can be installed in a developer profile, denied in an eval profile, or granted in a
-    managed enterprise profile.
-  </p>
-
-  <pre><code>{`fn apply_profile(builder: &mut ExtensionRegistryBuilder, profile: RuntimeProfile) {
-    match profile {
-        RuntimeProfile::Developer => {
-            builder.grant_capability("roder-ext-builtin-coding-tools", CapabilityGrant::new("fs.read.workspace"));
-            builder.grant_capability("roder-ext-builtin-coding-tools", CapabilityGrant::new("fs.write.workspace"));
-            builder.grant_capability("roder-ext-builtin-coding-tools", CapabilityGrant::new("process.spawn.shell"));
-        }
-        RuntimeProfile::EvalSandbox => {
-            builder.deny_capability(
-                "roder-ext-web-search",
-                CapabilityDenial::new("network.web", "benchmark runs must be offline"),
-            );
-            builder.deny_capability(
-                "roder-ext-builtin-coding-tools",
-                CapabilityDenial::new("process.spawn.shell", "shell disabled for this harness"),
-            );
-        }
-    }
-}`}</code></pre>
-
-  <p>
-    Denying a required capability is fail-fast: the registry will not build. That is
-    intentional. It prevents a distribution from accidentally advertising an extension
-    whose core assumptions have been disabled.
-  </p>
-
-  <h2>Example: a tool provider</h2>
-  <p>
-    A tool extension installs a <code>ToolContributor</code>. The contributor registers one
-    or more <code>ToolExecutor</code> values into a <code>ToolRegistry</code>. The runtime still
-    owns policy checks, approval events, execution context, tool-result routing, and the
-    transcript.
-  </p>
-
-  <pre><code>{`struct IssueLookupExtension {
+const toolProviderRs = `struct IssueLookupExtension {
     api_token: String,
 }
 
@@ -289,9 +170,7 @@ impl ToolExecutor for SearchIssuesTool {
         }
     }
 
-    async fn execute(&self, ctx: ToolExecutionContext, call: ToolCall) -> anyhow::Result<ToolResult> {
-        // ctx contains thread/turn ids, policy mode, command shell, deadline, and scoped handles.
-        // The tool does not bypass policy; it only runs after the runtime allows this call.
+    async fn execute(&self, _ctx: ToolExecutionContext, call: ToolCall) -> anyhow::Result<ToolResult> {
         let args: SearchArgs = serde_json::from_value(call.arguments.clone())?;
         let matches = self.client.search(args.query).await?;
 
@@ -303,45 +182,9 @@ impl ToolExecutor for SearchIssuesTool {
             is_error: false,
         })
     }
-}`}</code></pre>
+}`;
 
-  <h2>Example: an inference provider</h2>
-  <p>
-    Provider extensions implement <code>InferenceEngine</code>. They map provider-specific
-    request and streaming formats into canonical Roder events such as message deltas,
-    tool calls, reasoning, provider metadata, usage, and completion. The core keeps the
-    transcript, tool loop, retry/deadline policy, and app-server notifications provider-neutral.
-  </p>
-
-  <pre><code>{`struct AcmeModelExtension {
-    client: AcmeModelClient,
-}
-
-impl RoderExtension for AcmeModelExtension {
-    fn manifest(&self) -> ExtensionManifest {
-        ExtensionManifest {
-            id: "acme-models".to_string(),
-            name: "Acme Models".to_string(),
-            version: Version::new(0, 1, 0),
-            api_version: "0.1.0".to_string(),
-            description: Some("Acme hosted coding models".to_string()),
-            provides: vec![ProvidedService::InferenceEngine("acme".to_string())],
-            required_capabilities: vec![
-                CapabilityRequest::new("network.api.acme.ai"),
-                CapabilityRequest::new("secret.read.ACME_API_KEY"),
-            ],
-        }
-    }
-
-    fn install(&self, registry: &mut ExtensionRegistryBuilder) -> anyhow::Result<()> {
-        registry.inference_engine(Arc::new(AcmeInferenceEngine {
-            client: self.client.clone(),
-        }));
-        Ok(())
-    }
-}
-
-#[async_trait]
+const inferenceProviderRs = `#[async_trait]
 impl InferenceEngine for AcmeInferenceEngine {
     fn id(&self) -> InferenceEngineId {
         "acme".to_string()
@@ -361,32 +204,22 @@ impl InferenceEngine for AcmeInferenceEngine {
 
     async fn stream_turn(
         &self,
-        ctx: InferenceTurnContext,
+        _ctx: InferenceTurnContext,
         request: AgentInferenceRequest,
     ) -> anyhow::Result<InferenceEventStream> {
         let wire_request = to_acme_request(request)?;
         let wire_stream = self.client.stream(wire_request).await?;
 
-        Ok(Box::pin(wire_stream.map(|event| {
-            // Translate provider wire events into Roder events.
-            match event? {
-                AcmeEvent::Text(delta) => Ok(InferenceEvent::MessageDelta(delta.into())),
-                AcmeEvent::ToolCall(call) => Ok(InferenceEvent::ToolCall(call.into())),
-                AcmeEvent::Usage(usage) => Ok(InferenceEvent::Usage(usage.into())),
-                AcmeEvent::Done => Ok(InferenceEvent::Completed),
-            }
+        Ok(Box::pin(wire_stream.map(|event| match event? {
+            AcmeEvent::Text(delta) => Ok(InferenceEvent::MessageDelta(delta.into())),
+            AcmeEvent::ToolCall(call) => Ok(InferenceEvent::ToolCall(call.into())),
+            AcmeEvent::Usage(usage) => Ok(InferenceEvent::Usage(usage.into())),
+            AcmeEvent::Done => Ok(InferenceEvent::Completed),
         })))
     }
-}`}</code></pre>
+}`;
 
-  <h2>Example: one extension, multiple services</h2>
-  <p>
-    An extension can install more than one service when the behavior is naturally coupled.
-    The memory extension does this: it contributes a SQLite memory store, a context
-    provider that retrieves memories into turns, and tools that let the agent manage memory.
-  </p>
-
-  <pre><code>{`impl RoderExtension for MemoryExtension {
+const multiServiceRs = `impl RoderExtension for MemoryExtension {
     fn manifest(&self) -> ExtensionManifest {
         ExtensionManifest {
             id: "roder-ext-memory".to_string(),
@@ -412,76 +245,242 @@ impl InferenceEngine for AcmeInferenceEngine {
         registry.tool_contributor(Arc::new(MemoryToolContributor::new(store)));
         Ok(())
     }
-}`}</code></pre>
+}`;
+---
 
-  <h2>Validation rules</h2>
+<DocsLayout
+  title="Extension model"
+  eyebrow="Plugins & Extensions"
+  description="How Roder's plugin architecture works: choose between skills, packages, hooks, MCP, process extensions, and native Rust extensions."
+  lead="You never need to fork roder-core to add a model provider, internal tool, memory backend, or workflow. Pick the lightest plugin layer that fits your job, and let the core keep owning lifecycle, policy, and events."
+  prev={{ href: "/extensions/", title: "Plugin & extension directory" }}
+  next={{ href: "/docs/skills/", title: "Skills, commands & packages" }}
+>
+  <h2>Five ways to extend Roder</h2>
   <p>
-    Registry build is intentionally strict because the app server and clients rely on
-    extension metadata being true. The builder checks:
+    Roder supports five plugin mechanisms ranging from plain Markdown files to compiled Rust crates.
+    All five plug into the same runtime governance layer — approvals, secret redaction, and canonical
+    events still apply everywhere.
   </p>
 
-  <ul>
-    <li>Extension ids are non-empty and unique.</li>
-    <li>Manifest <code>api_version</code> matches the supported extension API range.</li>
-    <li>No two manifests declare the same <code>ProvidedService</code>.</li>
-    <li>Every declared service has a matching installed implementation.</li>
-    <li>No two installed implementations expose the same service id.</li>
-    <li>Tool contributors can register their tools without duplicate names or invalid specs.</li>
-    <li>Required capabilities are not denied by the host profile.</li>
-  </ul>
+  <DocFigure
+    title="Plugin & extension layers"
+    tag="Decision guide"
+    caption="Start as far left as you can. Reach for process extensions or native Rust crates only when you need custom runtime traits, deep lifecycle hooks, or native performance."
+  >
+    <PluginEcosystemDiagram />
+  </DocFigure>
 
-  <h2>Default distribution</h2>
-  <p>
-    <code>roder-extension-host</code> composes the default CLI registry from config. That
-    includes provider extensions, JSONL session storage, local memory, built-in tools,
-    subagents, web search, plan mode, and TUI integrations.
-  </p>
-
-  <pre><code>{`pub fn build_default_registry(config: DefaultRegistryConfig) -> anyhow::Result<ExtensionRegistry> {
-    let mut builder = ExtensionRegistryBuilder::new();
-
-    builder.install(FakeProviderExtension)?;
-    builder.install(CodexOAuthProviderExtension)?;
-
-    if let Some(openai_key) = config.openai_api_key {
-        builder.install(OpenAiResponsesExtension::new(openai_key))?;
-    }
-    if let Some(gemini_key) = config.gemini_api_key {
-        builder.install(GeminiExtension::new(gemini_key))?;
-    }
-
-    builder.install(roder_ext_plan_mode::PlanModeExtension::new(config.policy_mode))?;
-    builder.install(roder_ext_task_ledger::TaskLedgerExtension)?;
-    builder.install(UnixLocalRunnerExtension)?;
-    builder.install(DockerRunnerExtension)?;
-    builder.install(DefaultTuiExtension)?;
-    builder.install(BuiltinCodingToolsExtension { workspace, path_scope, command_shell })?;
-    builder.install(JsonlThreadStoreExtension::new(thread_dir))?;
-    builder.install(MemoryExtension::new(roder_home.join("memory")))?;
-
-    builder.build()
-}`}</code></pre>
-
-  <h2>Why this shape</h2>
-  <p>
-    Labs and product teams can build their own Roder distribution without forking the core:
-    choose provider crates, install their internal tools, replace session storage, add
-    event sinks for evals, or expose a different UI while keeping the runtime invariants.
-  </p>
-
-  <div class="callout">
-    <strong>Extension boundary.</strong> Extensions add behavior. They should not own core
-    lifecycle ordering, cancellation, event identity, or capability enforcement.
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Mechanism</th>
+          <th>Best for</th>
+          <th>Language / Format</th>
+          <th>Guide</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Skills &amp; slash commands</strong></td>
+          <td>Reusable coding playbooks, checklists, and prompt templates (<code>$skill</code>, <code>/cmd</code>).</td>
+          <td>Markdown + YAML frontmatter</td>
+          <td><a href="/docs/skills/">Skills &amp; commands</a></td>
+        </tr>
+        <tr>
+          <td><strong>Packages &amp; marketplaces</strong></td>
+          <td>Distributing bundles of skills, commands, themes, and process extensions across a team.</td>
+          <td><code>roder.toml</code> / npm / git</td>
+          <td><a href="/docs/skills/#packages">Packages</a></td>
+        </tr>
+        <tr>
+          <td><strong>Local hooks</strong></td>
+          <td>Project guardrails that observe turns or deny/rewrite <code>PreToolUse</code> tool inputs.</td>
+          <td><code>.roder/hooks.json</code> + shell</td>
+          <td><a href="/docs/local-hooks/">Local hooks</a></td>
+        </tr>
+        <tr>
+          <td><strong>MCP servers</strong></td>
+          <td>Connecting existing tool servers deployed outside Roder, with per-thread bearer auth.</td>
+          <td>Streamable HTTP MCP</td>
+          <td><a href="/docs/mcp/">MCP integration</a></td>
+        </tr>
+        <tr>
+          <td><strong>Process extensions</strong></td>
+          <td>Writing custom inference engines, event sinks, tasks, or subagents outside Rust.</td>
+          <td>Python, TS, Go (stdio JSON-RPC)</td>
+          <td><a href="/docs/process-extensions/">Process extensions</a></td>
+        </tr>
+        <tr>
+          <td><strong>Native Rust extensions</strong></td>
+          <td>Full access to every <code>roder-api</code> trait compiled into a distribution binary.</td>
+          <td>Rust (<code>RoderExtension</code>)</td>
+          <td>This page &amp; <a href="/extensions/">Directory</a></td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
+  <h2>How native extensions work</h2>
+  <p>
+    Roder's primary Rust extension seam is the <code>RoderExtension</code> trait in{" "}
+    <code>roder-api</code>. An extension does not receive control of the turn loop; instead, it
+    declares a serializable manifest, registers typed trait objects into an{" "}
+    <code>ExtensionRegistryBuilder</code>, and lets <code>roder-core</code> decide when to call them.
+  </p>
+
+  <DocFigure
+    title="Extension registration & capability gate"
+    tag="Lifecycle"
+    caption="Registry construction is intentionally strict and fail-fast. Once build() succeeds, the ExtensionRegistry is immutable for the lifetime of the runtime."
+  >
+    <ExtensionLifecycleDiagram />
+  </DocFigure>
+
+  <DocCode code={traitOverviewRs} lang="rust" title="RoderExtension trait" />
+  <DocCode code={registryBuildRs} lang="rust" title="Composing a registry" />
+
+  <h2>Service interfaces reference</h2>
+  <p>
+    The trait an extension installs determines exactly where it joins the runtime:
+  </p>
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th><code>roder-api</code> traits</th>
+          <th>Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Inference &amp; backends</strong></td>
+          <td><code>InferenceEngine</code>, <code>InferenceRouter</code>, <code>AgentBackend</code></td>
+          <td>Stream canonical model events, score adaptive model routing, or delegate to an external agent runtime.</td>
+        </tr>
+        <tr>
+          <td><strong>Context</strong></td>
+          <td><code>ContextProvider</code>, <code>ContextPlanner</code></td>
+          <td>Emit retrieved context blocks (skills, memory, code index) and order/budget them before model calls.</td>
+        </tr>
+        <tr>
+          <td><strong>State &amp; retrieval</strong></td>
+          <td><code>ThreadStore</code>, <code>CheckpointStore</code>, <code>MemoryStore</code>, <code>KnowledgeStore</code>, <code>EmbeddingProvider</code></td>
+          <td>Own durable session logs, compaction boundaries, memory recall, knowledge docs, and vector embeddings.</td>
+        </tr>
+        <tr>
+          <td><strong>Actions &amp; execution</strong></td>
+          <td><code>ToolContributor</code>, <code>TaskExecutor</code>, <code>SubagentDispatcher</code>, <code>RemoteRunnerProvider</code>, <code>ForkProvider</code></td>
+          <td>Add callable tools, background tasks, child agents, sandboxed runners, and workspace forks.</td>
+        </tr>
+        <tr>
+          <td><strong>Media &amp; speech</strong></td>
+          <td><code>MediaGenerator</code>, <code>SpeechTranscriber</code>, <code>SpeechSynthesizer</code></td>
+          <td>Generate/edit images into artifacts and transcribe or synthesize voice audio.</td>
+        </tr>
+        <tr>
+          <td><strong>Policy &amp; observation</strong></td>
+          <td><code>PolicyContributor</code>, <code>EventSink</code>, <code>NotificationSink</code>, <code>ReviewPublisher</code></td>
+          <td>Gate actions, export telemetry/evals, deliver user alerts, and publish structured code reviews.</td>
+        </tr>
+        <tr>
+          <td><strong>Client surfaces</strong></td>
+          <td><code>StatusSegment</code>, <code>PaletteSource</code>, <code>InteractiveRegionHandler</code></td>
+          <td>Extend the TUI and compatible clients without altering core runtime semantics.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Manifest &amp; capability profiles</h2>
+  <p>
+    The manifest is the public identity of an extension. Clients inspect it via{" "}
+    <code>extensions/list</code> before knowing anything about internal crates, and the builder
+    verifies that every declared <code>ProvidedService</code> actually matches an installed trait object.
+  </p>
+
+  <div class="doc-split">
+    <DocCode code={manifestRs} lang="rust" title="ExtensionManifest" />
+    <aside class="doc-notes" aria-label="Manifest contract explainer">
+      <p class="doc-notes__heading">What the builder verifies</p>
+      <div class="doc-note">
+        <strong>Unique <code>id</code> &amp; <code>api_version</code></strong>
+        <p>Prevents accidental double-registration and checks compatibility with the core extension API.</p>
+      </div>
+      <div class="doc-note">
+        <strong><code>provides</code> matches <code>install()</code></strong>
+        <p>If a manifest claims <code>ToolProvider("web-search")</code>, <code>install()</code> must actually register a contributor with that ID.</p>
+      </div>
+      <div class="doc-note doc-note--accent">
+        <strong><code>required_capabilities</code></strong>
+        <p>Visible to clients and distribution hosts. Denying a required capability fails <code>build()</code> immediately.</p>
+      </div>
+    </aside>
+  </div>
+
+  <p>
+    Because capability requests live in registry data rather than hidden inside extension code, a
+    distribution host can evaluate one profile for developers and another for locked-down eval
+    sandboxes:
+  </p>
+
+  <DocCode
+    code={capabilityProfileRs}
+    lang="rust"
+    title="profile.rs"
+    caption="Fail-fast capability denials ensure an offline or eval distribution can never accidentally advertise disabled tools."
+  />
+
+  <h2>Runtime consumption &amp; client discovery</h2>
+  <p>
+    After <code>build()</code>, the registry is immutable. The runtime resolves services by trait
+    and ID, keeping cancellation, approval routing, transcript writes, and client streams inside{" "}
+    <code>roder-core</code>:
+  </p>
+  <DocCode code={runtimeConsumeRs} lang="rust" title="roder-core turn consumption" />
+
+  <p>
+    App-server clients discover the live set by calling <code>extensions/list</code>, which returns
+    the exact manifests plus computed capability statuses:
+  </p>
+  <DocCode code={discoveryJson} lang="json" title="extensions/list response" />
+
+  <h2>Example 1: Tool provider</h2>
+  <p>
+    Install a <code>ToolContributor</code> that registers one or more <code>ToolExecutor</code>{" "}
+    implementations. The runtime continues to own policy approval, cancellation, deadlines, and
+    event recording.
+  </p>
+  <DocCode code={toolProviderRs} lang="rust" title="acme-ext-issues/src/lib.rs" />
+
+  <h2>Example 2: Inference provider</h2>
+  <p>
+    Implement <code>InferenceEngine</code> to bridge any model API into canonical{" "}
+    <code>InferenceEvent</code> values without touching the turn loop or transcript format.
+  </p>
+  <DocCode code={inferenceProviderRs} lang="rust" title="acme-ext-models/src/lib.rs" />
+
+  <h2>Example 3: One extension, multiple coupled services</h2>
+  <p>
+    When multiple traits share one backing store — such as SQLite memory — a single extension can
+    register all of them together:
+  </p>
+  <DocCode code={multiServiceRs} lang="rust" title="roder-ext-memory/src/lib.rs" />
+
   <h2>Design rules for extension authors</h2>
+  <div class="callout">
+    <strong>Extension boundary.</strong> Extensions add capabilities. They never own turn ordering,
+    cancellation, event identity, or capability enforcement.
+  </div>
   <ul>
-    <li>Keep provider wire formats inside provider extensions; expose canonical Roder events to the core.</li>
-    <li>Prefer one extension per deployable concern, but allow multiple services when they share state.</li>
-    <li>Declare every sensitive access as a capability request so clients can explain what is installed.</li>
-    <li>Use scoped runtime handles from <code>ToolExecutionContext</code> instead of reaching around policy or workspace boundaries.</li>
-    <li>Emit or handle typed events for anything that must be replayed, audited, evaluated, or rendered by clients.</li>
-    <li>Keep app-server and TUI code as consumers of the registry, not as places where extension-specific logic accumulates.</li>
+    <li>Keep provider wire dialects inside provider crates; emit only canonical Roder events.</li>
+    <li>Prefer one extension per deployable concern; bundle multiple traits only when they share state.</li>
+    <li>Declare every sensitive host, secret, or filesystem access as a capability request.</li>
+    <li>Use scoped handles from <code>ToolExecutionContext</code> rather than bypassing workspace or policy guards.</li>
+    <li>Emit typed events for anything that must be replayed, audited, scored, or rendered by clients.</li>
+    <li>Keep UI and app-server code as consumers of the registry, never as places for vendor-specific branches.</li>
   </ul>
 
   <ExtensionTestingExample />

@@ -4,54 +4,89 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
 
 <DocsLayout
   title="MCP integration"
-  eyebrow="Capabilities"
-  description="How streamable HTTP MCP servers become Roder tools."
-  prev={{ href: "/docs/zerolang/", title: "Zerolang graph edits" }}
+  eyebrow="Plugins & Extensions"
+  description="Connect streamable HTTP MCP servers to Roder with namespaced tools, per-thread bearer identity, and full policy enforcement."
+  lead="Attach external tool servers over streamable HTTP via roder-ext-mcp. Remote tools appear inside Roder's normal ToolRegistry and obey the exact same policy modes, hooks, and event logging as built-in tools."
+  prev={{ href: "/docs/skills/", title: "Skills, commands & packages" }}
   next={{ href: "/docs/process-extensions/", title: "Process extensions" }}
 >
-  <p>
-    MCP is the language-agnostic path for tool servers that should stay outside the
-    Roder process. <code>roder-ext-mcp</code> connects to configured streamable HTTP MCP
-    servers at startup, lists their tools, and registers each remote tool through the
-    same <code>ToolRegistry</code> and policy path as native tools.
-  </p>
-
-  <h2>Runtime model</h2>
-  <ul>
-    <li>Connect to configured streamable HTTP MCP endpoints during registry construction.</li>
-    <li>Discover tool schemas through the MCP tool listing flow.</li>
-    <li>Register MCP tools as remote tools with namespaced identities.</li>
-    <li>Route calls through Roder policy, approval, event, and result handling.</li>
-    <li>Skip offline servers with a warning in discovery mode, or fail startup in required-discovery mode.</li>
-  </ul>
-
-  <h2>Naming</h2>
-  <p>
-    MCP tools should be namespaced so provider-visible names do not collide with built-ins
-    or native extension tools.
-  </p>
-
-  <pre><code>mcp.&lt;server-name&gt;.&lt;tool-name&gt;</code></pre>
+  <h2>How MCP tools load &amp; execute</h2>
+  <ol class="doc-steps">
+    <li>
+      <strong>Connect during registry startup</strong>
+      <p>
+        <code>roder-ext-mcp</code> connects to configured streamable HTTP MCP endpoints while the
+        extension registry is constructed. Offline servers log a warning in <code>discover</code>{" "}
+        mode or fail startup in <code>discover_required</code> mode.
+      </p>
+    </li>
+    <li>
+      <strong>Register with collision-safe namespacing</strong>
+      <p>
+        Discovered tool schemas register under <code>mcp.&lt;server-name&gt;.&lt;tool-name&gt;</code>{" "}
+        so remote servers never collide with built-in coding tools or native extensions.
+      </p>
+    </li>
+    <li>
+      <strong>Enforce Roder policy &amp; hooks</strong>
+      <p>
+        Every model tool call passes through the active policy mode, tool allowlist, and{" "}
+        <code>PreToolUse</code> hooks before forwarding over HTTP — and records canonical{" "}
+        <code>RoderEvent</code> entries for replay and auditing.
+      </p>
+    </li>
+  </ol>
 
   <h2>Per-thread bearer identity</h2>
   <p>
-    Remote clients can include <code>mcpAuthToken</code> when they call
-    <code>thread/start</code>. Roder keeps that short-lived token in memory for the thread
-    and forwards it as the bearer credential for MCP tool calls, falling back to the
-    process-level MCP credential when a thread has no override.
+    When running one shared Roder app server for multiple users or organizations, avoid placing
+    user tokens in global config. Instead, pass a short-lived <code>mcpAuthToken</code> on{" "}
+    <code>thread/start</code>:
   </p>
-
-  <p>
-    This lets one shared Roder app server call the same MCP service on behalf of
-    different users or organizations without placing identity tokens in global config.
-    Clients should re-supply the token on each <code>thread/start</code> and rotate it with
-    the upstream capability lifetime.
-  </p>
-
-  <h2>When to use MCP vs native extensions</h2>
   <ul>
-    <li>Use MCP when a tool server already speaks MCP or should ship/deploy separately.</li>
-    <li>Use a native Roder extension when you need direct Rust integration, tighter lifecycle control, or hot-path performance.</li>
-    <li>Use <a href="/docs/process-extensions/">process extensions</a> when the external process needs to provide services beyond tools, such as inference engines, task executors, or subagent dispatchers.</li>
+    <li>Roder holds <code>mcpAuthToken</code> in memory for that thread only and sends it as the HTTP <code>Authorization: Bearer</code> header on MCP calls.</li>
+    <li>If a thread supplies no token, Roder falls back to the process-level MCP credential.</li>
+    <li>Re-supply the token on each new <code>thread/start</code> and rotate it with your upstream token TTL.</li>
   </ul>
+
+  <h2>MCP vs process extensions vs native Rust</h2>
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Approach</th>
+          <th>Transport</th>
+          <th>Can provide</th>
+          <th>Best choice when</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>MCP</strong> (<code>roder-ext-mcp</code>)</td>
+          <td>Streamable HTTP</td>
+          <td>Callable tools</td>
+          <td>A tool server already speaks MCP, deploys separately, or needs per-thread bearer auth.</td>
+        </tr>
+        <tr>
+          <td><strong>Process extensions</strong></td>
+          <td>Stdio NDJSON-RPC</td>
+          <td>Inference engines, tasks, subagents, event sinks</td>
+          <td>You want to write non-tool runtime services in Python, TypeScript, or Go.</td>
+        </tr>
+        <tr>
+          <td><strong>Native Rust extension</strong></td>
+          <td>In-process traits</td>
+          <td>Any <code>roder-api</code> trait</td>
+          <td>You need direct lifecycle control, custom storage/context, or hot-path speed.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Importing existing MCP configs.</strong> Already have <code>.mcp.json</code> or{" "}
+    <code>.cursor/mcp.json</code> in your repo? Run <code>roder workflow scan</code> to inspect and
+    import them safely with explicit <code>--approve-side-effects</code> consent. See{" "}
+    <a href="/docs/skills/#importing-workflows-from-other-agents">Workflow import</a>.
+  </div>
 </DocsLayout>

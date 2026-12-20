@@ -11,6 +11,8 @@ const sitemap = {
       paths.delete("/404/");
       paths.delete("/evals/"); // Redirects to /benchmarks/terminal-bench/.
       paths.delete("/font-lab/"); // Internal typography page with noindex metadata.
+      paths.delete("/llms.txt/");
+      paths.delete("/llms-full.txt/");
       const urls = [...paths].sort().map((path) => {
         const loc = new URL(path, site).href.replaceAll("&", "&amp;");
         return `  <url><loc>${loc}</loc></url>`;

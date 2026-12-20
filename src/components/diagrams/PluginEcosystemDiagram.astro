@@ -1,0 +1,95 @@
+---
+// Visual guide to the 5 extension & plugin mechanisms in Roder, ordered from zero-code prompts to compiled Rust extensions.
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 880 390" role="img" aria-labelledby="dg-plugin-eco-title">
+  <title id="dg-plugin-eco-title">
+    Five ways to extend Roder: Skills and Slash Commands for prompt workflows, Packages and Marketplaces for shareable bundles, Local Hooks for lifecycle guards, MCP and Process Extensions for external tools and services in any language, and Native Rust Extensions for full runtime integration.
+  </title>
+  <ArrowDefs />
+
+  <text class="dg-title" x="20" y="24">Choose the right plugin layer (lightest on left · deepest on right)</text>
+
+  <!-- Column 1: Skills & Commands -->
+  <rect class="dg-box" x="20" y="42" width="158" height="238" rx="9"></rect>
+  <rect class="dg-pill" x="32" y="54" width="76" height="20" rx="10"></rect>
+  <text class="dg-badge-text" x="70" y="68" text-anchor="middle">Zero code</text>
+  <text class="dg-label--sm" x="32" y="96">Skills &amp; Commands</text>
+  <text class="dg-mono" x="32" y="116">SKILL.md</text>
+  <text class="dg-mono" x="32" y="132">.roder/commands/</text>
+  <text class="dg-sub" x="32" y="158">Reusable playbooks,</text>
+  <text class="dg-sub" x="32" y="174">slash templates, and</text>
+  <text class="dg-sub" x="32" y="190">domain instructions.</text>
+  <text class="dg-sub" x="32" y="224">Plugs into:</text>
+  <text class="dg-mono" x="32" y="242">Prompt context</text>
+  <text class="dg-mono" x="32" y="258">&amp; slash menu</text>
+
+  <!-- Column 2: Packages & Marketplaces -->
+  <rect class="dg-box" x="190" y="42" width="158" height="238" rx="9"></rect>
+  <rect class="dg-pill" x="202" y="54" width="68" height="20" rx="10"></rect>
+  <text class="dg-badge-text" x="236" y="68" text-anchor="middle">Bundles</text>
+  <text class="dg-label--sm" x="202" y="96">Packages &amp; Plugins</text>
+  <text class="dg-mono" x="202" y="116">roder.toml</text>
+  <text class="dg-mono" x="202" y="132">roder plugin</text>
+  <text class="dg-sub" x="202" y="158">Installable bundles</text>
+  <text class="dg-sub" x="202" y="174">from npm, git, or</text>
+  <text class="dg-sub" x="202" y="190">plugin marketplaces.</text>
+  <text class="dg-sub" x="202" y="224">Plugs into:</text>
+  <text class="dg-mono" x="202" y="242">Skills, commands,</text>
+  <text class="dg-mono" x="202" y="258">themes &amp; ext</text>
+
+  <!-- Column 3: Local Hooks -->
+  <rect class="dg-box" x="360" y="42" width="158" height="238" rx="9"></rect>
+  <rect class="dg-pill--accent" x="372" y="54" width="64" height="20" rx="10"></rect>
+  <text class="dg-badge-text--accent" x="404" y="68" text-anchor="middle">Guards</text>
+  <text class="dg-label--sm" x="372" y="96">Local Hooks</text>
+  <text class="dg-mono" x="372" y="116">.roder/hooks.json</text>
+  <text class="dg-mono" x="372" y="132">.codex/hooks.json</text>
+  <text class="dg-sub" x="372" y="158">Shell scripts around</text>
+  <text class="dg-sub" x="372" y="174">session, prompt, and</text>
+  <text class="dg-sub" x="372" y="190">PreToolUse events.</text>
+  <text class="dg-sub" x="372" y="224">Plugs into:</text>
+  <text class="dg-mono" x="372" y="242">Policy gate &amp;</text>
+  <text class="dg-mono" x="372" y="258">turn lifecycle</text>
+
+  <!-- Column 4: MCP & Process Extensions -->
+  <rect class="dg-box--teal" x="530" y="42" width="158" height="238" rx="9"></rect>
+  <rect class="dg-pill" x="542" y="54" width="96" height="20" rx="10"></rect>
+  <text class="dg-badge-text" x="590" y="68" text-anchor="middle">Any language</text>
+  <text class="dg-label--sm" x="542" y="96">MCP &amp; Process</text>
+  <text class="dg-mono" x="542" y="116">HTTP MCP / stdio</text>
+  <text class="dg-mono" x="542" y="132">Python · TS · Go</text>
+  <text class="dg-sub" x="542" y="158">Remote MCP tools or</text>
+  <text class="dg-sub" x="542" y="174">out-of-process child</text>
+  <text class="dg-sub" x="542" y="190">services via JSON-RPC.</text>
+  <text class="dg-sub" x="542" y="224">Plugs into:</text>
+  <text class="dg-mono" x="542" y="242">Tools, engines,</text>
+  <text class="dg-mono" x="542" y="258">tasks &amp; sinks</text>
+
+  <!-- Column 5: Native Rust Extensions -->
+  <rect class="dg-box--accent" x="700" y="42" width="160" height="238" rx="9"></rect>
+  <rect class="dg-pill--accent" x="712" y="54" width="92" height="20" rx="10"></rect>
+  <text class="dg-badge-text--accent" x="758" y="68" text-anchor="middle">Native Rust</text>
+  <text class="dg-label--sm" x="712" y="96">Rust Extensions</text>
+  <text class="dg-mono" x="712" y="116">RoderExtension</text>
+  <text class="dg-mono" x="712" y="132">crates/roder-ext-*</text>
+  <text class="dg-sub" x="712" y="158">Compiled in-process</text>
+  <text class="dg-sub" x="712" y="174">with full access to</text>
+  <text class="dg-sub" x="712" y="190">every roder-api trait.</text>
+  <text class="dg-sub" x="712" y="224">Plugs into:</text>
+  <text class="dg-mono" x="712" y="242">Any runtime slot</text>
+  <text class="dg-mono" x="712" y="258">at native speed</text>
+
+  <!-- Arrows down into unified runtime bar -->
+  <path class="dg-arrow" d="M99 280 L99 308"></path>
+  <path class="dg-arrow" d="M269 280 L269 308"></path>
+  <path class="dg-arrow" d="M439 280 L439 308"></path>
+  <path class="dg-arrow dg-arrow--teal" d="M609 280 L609 308"></path>
+  <path class="dg-arrow dg-arrow--accent" d="M780 280 L780 308"></path>
+
+  <!-- Bottom unified governance bar -->
+  <rect class="dg-box--dark" x="20" y="310" width="840" height="62" rx="9"></rect>
+  <text class="dg-label--sm dg-on-dark" x="38" y="335">One Runtime Governance Layer</text>
+  <text class="dg-sub dg-on-dark-muted" x="38" y="356">Every plugin mechanism still flows through Roder's capability checks, policy approvals, secret redaction, and canonical event log.</text>
+</svg>

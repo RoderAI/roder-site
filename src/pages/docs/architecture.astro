@@ -1,61 +1,238 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocFigure from "../../components/DocFigure.astro";
+import DocCode from "../../components/docs/DocCode.astro";
+import RoderSystemOverviewDiagram from "../../components/diagrams/RoderSystemOverviewDiagram.astro";
+import TurnLifecycleDiagram from "../../components/diagrams/TurnLifecycleDiagram.astro";
+
+const dependencyRule = `extensions   -> roder-api
+roder-core   -> roder-api
+clients      -> roder-protocol (via roder-app-server)
+distribution -> roder-core + selected extensions`;
+const archFaq = [
+  {
+    question: "How does Roder's architecture separate core runtime from plugins?",
+    answer:
+      "Both roder-core and all extension crates depend only on roder-api. Extensions register typed trait objects into an immutable ExtensionRegistry during startup, and roder-core orchestrates turns, policy, hooks, and canonical RoderEvent streams without importing vendor SDKs.",
+  },
+  {
+    question: "What is the difference between an Inference Provider and an Agent Backend in Roder?",
+    answer:
+      "With an inference provider, roder-core owns context assembly, compaction, policy modes, hooks, tools, and sandboxes while the provider streams model events. With an agent backend (--backend codex|claude-code|pi|antigravity), an external agent owns its loop and tools while Roder maps its sessions and approvals onto Roder's UI.",
+  },
+];
 ---
 
 <DocsLayout
-  title="Runtime architecture"
+  title="How Roder works"
   eyebrow="Architecture"
-  description="How Roder's Rust runtime, registry, tools, providers, and event bus fit together."
-  prev={{ href: "/docs/evals/", title: "Eval harness" }}
-  next={{ href: "/docs/extensibility/", title: "Extension model" }}
+  description="How Roder's Rust core runtime, app server, extension registry, turn loop, policy gate, and event bus fit together."
+  lead="Roder splits an AI coding agent into a small, deterministic Rust core and a typed ring of replaceable extensions. Learn the dependency rule, trace a complete turn, and see where every subsystem lives."
+  prev={{ href: "/docs/", title: "Overview" }}
+  next={{ href: "/docs/install/", title: "Install & run" }}
+  faq={archFaq}
 >
+  <h2>The big picture</h2>
   <p>
-    Roder separates the stable harness from installable behavior. The core owns turn
-    lifecycle, cancellation, policy, event ordering, tool routing, and provider loops.
-    Extensions provide inference engines, tools, stores, policy contributors, event sinks,
-    subagent dispatchers, and UI services.
+    Most coding agents tangle terminal rendering, vendor API quirks, shell permissions, and
+    conversation history into one monolith. Roder separates those concerns into four strict layers:{" "}
+    <strong>thin clients</strong>, a <strong>JSON-RPC control plane</strong>, a{" "}
+    <strong>provider-agnostic Rust core</strong>, and an{" "}
+    <strong>immutable extension registry</strong>.
   </p>
+
+  <DocFigure
+    title="Roder runtime layers"
+    tag="System overview"
+    caption="Clients never reach directly into providers or disk tools. Every surface drives roder-core through roder-app-server, and roder-core talks to plugins only through roder-api traits."
+  >
+    <RoderSystemOverviewDiagram />
+  </DocFigure>
 
   <h2>The dependency rule</h2>
-  <pre><code>extensions  -> roder-api
-core        -> roder-api
-apps        -> roder-protocol
-roder-cli   -> core + selected extensions</code></pre>
-
   <p>
-    Extensions do not depend on <code>roder-core</code>. The core does not depend on
-    provider crates. Distribution binaries compose the registry they want.
+    Roder enforces a one-way dependency graph across the workspace so you can swap model providers,
+    storage engines, sandboxes, or UIs without forking the harness:
+  </p>
+  <DocCode
+    code={dependencyRule}
+    lang="plaintext"
+    title="Workspace dependency rule"
+    caption="Extensions never depend on roder-core, and roder-core never depends on vendor crates."
+  />
+
+  <div class="callout callout--dark">
+    <strong>Core invariant.</strong> Provider wire formats stop at provider extensions. Inside{" "}
+    <code>roder-core</code>, there are no vendor-specific message types — only canonical Roder
+    messages, tool calls, policy decisions, and <code>RoderEvent</code> envelopes.
+  </div>
+
+  <h2>How a turn executes</h2>
+  <p>
+    Every user prompt, scheduled follow-up, or benchmark task moves through the exact same turn
+    lifecycle inside <code>roder-core</code>:
   </p>
 
-  <h2>Turn flow</h2>
-  <ol>
-    <li>A client starts a turn through the TUI or <code>roder-app-server</code>.</li>
-    <li><code>roder-core</code> assembles context and selects the configured inference engine.</li>
-    <li>The provider streams canonical inference events back into the runtime.</li>
-    <li>Tool calls are filtered by policy, routed through the registry, and emitted as events.</li>
-    <li>Tool results are appended to the turn until the provider reaches end-of-turn.</li>
-    <li>The final transcript and typed events are available to stores, sinks, clients, and replay tooling.</li>
+  <DocFigure
+    title="Inside a single turn"
+    tag="Turn lifecycle"
+    caption="The core loops between the active InferenceEngine and ToolExecutor until the model finishes without requesting more tools. Every transition emits typed events and honors turn deadlines."
+  >
+    <TurnLifecycleDiagram />
+  </DocFigure>
+
+  <ol class="doc-steps">
+    <li>
+      <strong>Client submits a turn</strong>
+      <p>
+        The TUI, Roder Desktop, Flash, an ACP editor, or the TypeScript SDK sends a turn request to{" "}
+        <code>roder-app-server</code> with the thread ID, user input, and any per-turn model or
+        service-tier overrides.
+      </p>
+    </li>
+    <li>
+      <strong>Context is assembled and budgeted</strong>
+      <p>
+        Registered <code>ContextProvider</code> extensions emit typed blocks (skills, semantic code
+        index, memory, project knowledge). Chained planners order blocks by priority and append
+        transcript history starting from the latest <a href="/docs/context/">compaction boundary</a>.
+      </p>
+    </li>
+    <li>
+      <strong>The inference engine streams canonical events</strong>
+      <p>
+        The selected <code>InferenceEngine</code> (or local <a href="/docs/model-routing/">inference
+        router</a> in Auto mode) translates Roder's canonical request IR into the vendor API and
+        streams back text deltas, reasoning, token usage, and structured tool calls.
+      </p>
+    </li>
+    <li>
+      <strong>Policy mode and local hooks inspect every tool call</strong>
+      <p>
+        Before touching disk or launching a shell command, each tool call resolves{" "}
+        <code>workspace://</code> / <code>user://</code> aliases, passes through the active{" "}
+        <a href="/docs/tools/#policy-modes">policy mode</a> and tool allowlist, and invokes any
+        matching <code>PreToolUse</code> <a href="/docs/local-hooks/">local hooks</a> (which can
+        observe, deny, or rewrite arguments).
+      </p>
+    </li>
+    <li>
+      <strong>Tools execute locally or in a remote sandbox</strong>
+      <p>
+        Approved calls run through the registered <code>ToolExecutor</code>. Workspace file and shell
+        tools target either the local machine (<code>unix-local</code>) or a configured{" "}
+        <a href="/docs/blaxel-runner/">remote runner</a> behind a serialized execution fence with
+        finite cancellation leases. Results append to the turn and loop back to step 3.
+      </p>
+    </li>
+    <li>
+      <strong>Events persist and fan out</strong>
+      <p>
+        Every step wraps in an <code>EventEnvelope&lt;RoderEvent&gt;</code> and fans out to live
+        clients, pluggable <a href="/docs/event-bus/">event sinks</a> (OpenTelemetry, eval scorers,
+        analytics), and the durable <a href="/docs/sessions/">thread store</a> (JSONL, PostgreSQL, or
+        MySQL) for resume, fork, and replay.
+      </p>
+    </li>
   </ol>
 
-  <h2>Eval deadline path</h2>
+  <h2>Eval deadline guard</h2>
   <p>
-    Eval-profile turns can carry an internal deadline. Near the reserve window, the
-    runtime asks the model to checkpoint scoreable outputs, update the task ledger when
-    required, then finalize without starting more tools. Command tools see the remaining
-    deadline and clamp long process timeouts so failures become tool results instead of
-    opaque external interrupts.
+    Non-interactive and benchmark turns can carry an internal turn deadline. Rather than letting an
+    external harness kill the process mid-command, <code>roder-core</code> manages time explicitly:
   </p>
-
-  <h2>Core crates</h2>
   <ul>
-    <li><code>roder-api</code> defines the contracts.</li>
-    <li><code>roder-core</code> executes turns against those contracts.</li>
-    <li><code>roder-extension-host</code> builds the default registry for the CLI distribution.</li>
-    <li><code>roder-protocol</code> keeps the app-server wire shapes separate from runtime internals.</li>
+    <li>
+      <strong>Clamped command timeouts:</strong> Process tools read the remaining deadline and clamp
+      long shell timeouts so timed-out commands return cleanly as structured tool results.
+    </li>
+    <li>
+      <strong>Finalization reserve window:</strong> Near the cutoff, the runtime stops spawning new
+      tools and asks the model to checkpoint scoreable outputs, update the{" "}
+      <code>task_ledger</code>, and run verification checks before finalizing.
+    </li>
   </ul>
 
-  <div class="callout">
-    <strong>Invariant.</strong> Provider-specific wire formats stop at provider extensions.
-    The runtime works with canonical Roder messages, events, tool calls, and policy decisions.
+  <h2>Two ways to run models: Inference Providers vs Agent Backends</h2>
+  <p>
+    Roder supports two distinct integration depths depending on whether you want Roder to own the
+    agent loop or wrap another agent CLI inside Roder's UI:
+  </p>
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Mode</th>
+          <th>Who owns the loop &amp; tools</th>
+          <th>When to use it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Inference provider</strong> (default)</td>
+          <td><code>roder-core</code> owns context, compaction, policy, hooks, tools, and sandboxes; the provider only streams model turns.</td>
+          <td>Default for daily coding, custom tools, MCP, remote runners, evals, and multi-agent swarms. See <a href="/docs/providers/">Inference providers</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>Agent backend</strong> (<code>--backend &lt;id&gt;</code>)</td>
+          <td>An external runtime (Codex, Claude Code, Pi, or Antigravity) owns inference and tools while Roder maps threads, events, and approvals onto its UI.</td>
+          <td>When you want another agent's native subscription or built-in loop inside Roder's TUI or Desktop. See <a href="/docs/agent-backends/">Agent backends</a>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Core crates at a glance</h2>
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Crate</th>
+          <th>Role</th>
+          <th>Depends on extensions?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>roder-api</code></td>
+          <td>Traits, canonical events, tool specs, policy modes, and manifest types.</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td><code>roder-core</code></td>
+          <td>Turn engine, context planning, policy gate, hooks, cancellation, and lifecycle recovery.</td>
+          <td>No — uses <code>roder-api</code> only</td>
+        </tr>
+        <tr>
+          <td><code>roder-protocol</code></td>
+          <td>Typed JSON-RPC request/response and streaming event shapes for clients.</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td><code>roder-app-server</code></td>
+          <td>Control plane exposing sessions, turns, approvals, and <code>extensions/list</code>.</td>
+          <td>Via frozen registry</td>
+        </tr>
+        <tr>
+          <td><code>roder-extension-host</code></td>
+          <td>Wires selected <code>roder-ext-*</code> crates into <code>ExtensionRegistryBuilder</code> based on Cargo features.</td>
+          <td>Yes — composition root</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Where to go next</h2>
+  <div class="doc-cards">
+    <a class="doc-card" href="/docs/extensibility/">
+      <span class="doc-card__kicker">Plugins</span>
+      <h3 class="doc-card__title">Extension model <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">See all five ways to extend Roder and how manifests, capabilities, and traits work.</p>
+    </a>
+    <a class="doc-card" href="/extensions/">
+      <span class="doc-card__kicker">Catalog</span>
+      <h3 class="doc-card__title">Plugin &amp; extension directory <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">Browse every first-party provider, tool, browser, store, and runner extension.</p>
+    </a>
   </div>
 </DocsLayout>

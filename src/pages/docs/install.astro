@@ -1,91 +1,175 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
----
+import DocCode from "../../components/docs/DocCode.astro";
 
-<DocsLayout
-  title="Install and run Roder CLI"
-  eyebrow="Getting started"
-  description="Install Roder CLI with npm, run it with npx or build from Rust source. Configure your provider and start a coding session on macOS or Linux."
-  prev={{ href: "/docs/", title: "Overview" }}
-  next={{ href: "/docs/use-cases/", title: "Use cases" }}
->
-  <h2>Install the CLI</h2>
-  <pre><code>{`npm install -g @roderai/roder
+const npmInstallCmds = `npm install -g @roderai/roder
 roder --version
 roder
 
-# Or run without a global install:
-npx --yes @roderai/roder`}</code></pre>
+# Or try it without installing globally:
+npx --yes @roderai/roder`;
+
+const sourceBuildCmds = `git clone https://github.com/RoderAI/roder.git
+cd roder
+cargo build -p roder --release                  # base build
+cargo build -p roder --release --features full  # every extension
+cargo run -p roder`;
+
+const configToml = `# ~/.roder/config.toml
+provider = "codex"
+model = "gpt-6.1-sol"
+reasoning = "medium"`;
+
+const policyCmds = `roder --mode default        # Approve mode: confirm writes, shell & network
+roder --mode accept-edits   # Auto-approve file edits; confirm shell & risky ops
+roder --yolo                # Bypass mode: auto-approve all tools`;
+
+const headlessCmds = `# Start the local JSON-RPC control plane over stdio (for SDKs & custom clients)
+roder app-server
+
+# Expose authenticated WebSocket transport on a trusted local network
+roder app-server --remote
+
+# Connect ACP-compatible editors (Zed, etc.)
+roder acp`;
+---
+
+<DocsLayout
+  title="Install & run Roder"
+  eyebrow="Start here"
+  description="Install Roder CLI with npm, run it with npx, or build from Rust source. Connect a model provider and launch your first coding session on macOS or Linux."
+  lead="Get the Roder CLI running in four quick steps — or download Roder Desktop / Flash if you prefer a native GUI with the full extension bundle."
+  prev={{ href: "/docs/architecture/", title: "How Roder works" }}
+  next={{ href: "/docs/distributions/", title: "Distributions & builds" }}
+>
+  <div class="doc-cards doc-cards--3">
+    <a class="doc-card" href="#step-1-install">
+      <span class="doc-card__kicker">Terminal</span>
+      <h3 class="doc-card__title">Roder CLI <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">Ships the <code>base</code> build via npm, Homebrew, or GitHub Releases.</p>
+    </a>
+    <a class="doc-card" href="/desktop/">
+      <span class="doc-card__kicker">Native GUI</span>
+      <h3 class="doc-card__title">Roder Desktop <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">Embeds the <code>full</code> build with projects, Roders, and Cloud Machines.</p>
+    </a>
+    <a class="doc-card" href="/flash/">
+      <span class="doc-card__kicker doc-card__kicker--accent">Fast Native</span>
+      <h3 class="doc-card__title">Roder Flash <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">Lightweight GPU-accelerated native client for macOS and Linux.</p>
+    </a>
+  </div>
+
+  <h2 id="step-1-install">1. Install the CLI</h2>
   <p>
-    The npm package bundles Linux x64, Linux ARM64, and signed macOS ARM64 binaries.
-    It requires no Rust compiler, postinstall scripts, or separate binary download.
-    Installation also works with <code>--ignore-scripts</code>. Update with
-    <code>npm install -g @roderai/roder@latest</code>.
-    For editor and other ACP hosts, run <code>roder acp</code>; see
-    <a href="/docs/acp/">ACP compatibility</a>.
+    The fastest way to install <code>roder</code> is through npm. The package bundles prebuilt
+    Linux x64, Linux ARM64, and signed macOS ARM64 binaries — no Rust compiler, postinstall script,
+    or secondary download required (works with <code>--ignore-scripts</code>).
+  </p>
+  <DocCode code={npmInstallCmds} lang="bash" title="Terminal" />
+  <p>
+    Update anytime with <code>npm install -g @roderai/roder@latest</code>.
   </p>
 
-  <h2>From source</h2>
+  <h3>Build from Rust source</h3>
   <p>
-    Build from the Rust workspace in <code>~/w/roder</code>. The primary binary is
-    <code>roder</code>, provided by <code>crates/roder-cli</code>.
+    Want opt-in extensions such as memory, Chrome control, Blaxel sandboxes, or PostgreSQL sessions?
+    Build from source with <code>--features full</code> or select individual features (see{" "}
+    <a href="/docs/distributions/">Distributions &amp; builds</a>):
+  </p>
+  <DocCode code={sourceBuildCmds} lang="bash" title="Terminal" />
+
+  <h2>2. Connect a model provider</h2>
+  <p>
+    Roder reads defaults from <code>~/.roder/config.toml</code> and lets environment variables or
+    OAuth sign-in supply credentials. Pick whichever provider you already have:
+  </p>
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Provider</th>
+          <th>Auth setup</th>
+          <th>Quick launch</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Codex OAuth</strong></td>
+          <td><code>roder auth login codex</code></td>
+          <td><code>RODER_PROVIDER=codex roder</code></td>
+        </tr>
+        <tr>
+          <td><strong>OpenAI API</strong></td>
+          <td><code>export OPENAI_API_KEY=...</code></td>
+          <td><code>RODER_PROVIDER=openai roder</code></td>
+        </tr>
+        <tr>
+          <td><strong>Anthropic</strong></td>
+          <td><code>export ANTHROPIC_API_KEY=...</code></td>
+          <td><code>RODER_PROVIDER=anthropic roder</code></td>
+        </tr>
+        <tr>
+          <td><strong>Amazon Bedrock</strong></td>
+          <td>AWS profile/IAM or <code>AWS_BEARER_TOKEN_BEDROCK</code></td>
+          <td><code>RODER_PROVIDER=bedrock roder</code></td>
+        </tr>
+        <tr>
+          <td><strong>Google Gemini</strong></td>
+          <td><code>export GEMINI_API_KEY=...</code></td>
+          <td><code>RODER_PROVIDER=gemini roder</code></td>
+        </tr>
+        <tr>
+          <td><strong>xAI / SuperGrok</strong></td>
+          <td><code>XAI_API_KEY</code> or <code>roder auth login supergrok</code></td>
+          <td><code>RODER_PROVIDER=xai roder</code></td>
+        </tr>
+        <tr>
+          <td><strong>OpenRouter</strong></td>
+          <td><code>export OPENROUTER_API_KEY=...</code></td>
+          <td><code>RODER_PROVIDER=openrouter roder</code></td>
+        </tr>
+        <tr>
+          <td><strong>Offline mock</strong></td>
+          <td>None (deterministic test provider)</td>
+          <td><code>RODER_PROVIDER=mock roder</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Set persistent defaults in <code>~/.roder/config.toml</code>:</p>
+  <DocCode code={configToml} lang="toml" title="~/.roder/config.toml" />
+  <p>
+    Codex OAuth defaults to <code>gpt-6.1-sol</code> and includes 1M-context{" "}
+    <code>gpt-6.1-terra</code>. On supported Astra, Sol, and Terra models, pass{" "}
+    <code>RODER_REASONING=ultra</code> to combine maximum provider reasoning with Roder's bounded
+    proactive delegation (<a href="/docs/ultra-mode/">Ultra mode</a>).
   </p>
 
-  <pre><code>cd ~/w/roder
-cargo build --workspace
-cargo test -p roder-cli
-cargo run -p roder-cli</code></pre>
-
-  <h2>Configuration</h2>
+  <h2>3. Choose a policy mode</h2>
   <p>
-    Roder reads <code>~/.roder/config.toml</code> and supports environment overrides for
-    common defaults.
+    Policy modes control which tool calls ask for interactive approval before touching files or
+    running commands:
+  </p>
+  <DocCode code={policyCmds} lang="bash" title="Terminal" />
+  <p>
+    The TUI starts in <code>bypass</code> unless <code>[policy_modes].default</code> or{" "}
+    <code>--mode</code> overrides it. See <a href="/docs/tools/#policy-modes">Tools &amp; policy</a>{" "}
+    for details and local hooks.
   </p>
 
-  <pre><code>RODER_PROVIDER=codex RODER_MODEL=gpt-6-astra cargo run -p roder-cli
-RODER_PROVIDER=xai RODER_MODEL=grok-4.6 cargo run -p roder-cli
-RODER_PROVIDER=deepseek RODER_MODEL=deepseek-chat cargo run -p roder-cli
-RODER_PROVIDER=openrouter RODER_MODEL=x-ai/grok-4.6 cargo run -p roder-cli
-RODER_PROVIDER=mock cargo run -p roder-cli</code></pre>
-
+  <h2>4. Run headless, in your editor, or as an app server</h2>
   <p>
-    Provider API keys can be set through config or the provider-specific environment keys.
-    The default distribution resolves OpenAI, Anthropic, Gemini, DeepSeek Platform, xAI,
-    SuperGrok, OpenRouter, Codex OAuth, Kimi Code, web search, subagent, JSONL session,
-    memory, embedding, and built-in tool extensions from that configuration. Kimi Code can also save a key through
-    {" "}<code>roder auth login kimi-code --api-key</code>.
+    Beyond the interactive TUI, the same <code>roder</code> binary runs as an editor backend or
+    programmatic control plane:
   </p>
-
-  <p>
-    Codex OAuth includes <code>gpt-6.1-sol</code> and <code>gpt-6.1-terra</code>.
-    Sol is the default Codex model. Supported Astra, Sol, and Terra models can use
-    <code>RODER_REASONING=ultra</code> when you want maximum provider reasoning plus
-    Roder's bounded proactive delegation mode.
-  </p>
-
-  <h2>Policy modes</h2>
-  <p>
-    The CLI accepts policy controls that flow into the runtime policy gate.
-  </p>
-
-  <pre><code>cargo run -p roder-cli -- --mode plan
-cargo run -p roder-cli -- --mode accept-edits
-cargo run -p roder-cli -- --yolo</code></pre>
-
-  <h2>App server</h2>
-  <p>
-    Start the local JSON-RPC control plane over stdio when building a desktop client,
-    integration test, or automation wrapper.
-  </p>
-
-  <pre><code>cargo run -p roder-cli -- app-server
-cargo run -p roder-cli -- app-server --mode plan</code></pre>
+  <DocCode code={headlessCmds} lang="bash" title="Terminal" />
 
   <div class="callout">
-    <strong>Remote mode.</strong> Use <code>roder app-server --remote</code> for the
-    authenticated WebSocket transport when pairing trusted local-network clients. The
-    <code>remote-app-server</code> distribution profile builds a headless binary for
-    sandbox-hosted nodes; Sprites runners can download that binary and run it as a
-    managed remote app-server service.
+    <strong>Next steps.</strong> Explore <a href="/docs/tui/">the Terminal UI</a>, browse all{" "}
+    <a href="/extensions/">built-in and opt-in plugins</a>, or read{" "}
+    <a href="/docs/skills/">Skills, commands &amp; packages</a> to import your existing Claude,
+    Cursor, or Codex workflows with <code>roder workflow scan</code>.
   </div>
 </DocsLayout>

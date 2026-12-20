@@ -2,7 +2,7 @@
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
-import { structuredData, type Application } from "../lib/structuredData";
+import { structuredData, type Application, type FaqItem } from "../lib/structuredData";
 import "../styles/global.css";
 import "../styles/nav.css";
 import "../styles/product-navigation.css";
@@ -23,6 +23,7 @@ export interface Props {
   noindex?: boolean;
   application?: Application;
   articleSection?: string;
+  faq?: FaqItem[];
 }
 
 const {
@@ -50,7 +51,7 @@ const seo = buildSeo({
   noindex,
 });
 
-const schema = structuredData(seo, Astro.props.application, Astro.props.articleSection);
+const schema = structuredData(seo, Astro.props.application, Astro.props.articleSection, Astro.props.faq);
 const flashPage = seo.pathname === "/flash/";
 const DOWNLOAD_HREF = flashPage ? "#download" : "/desktop/#download";
 const navItems = [
@@ -111,10 +112,13 @@ const navCurrent = (href: string) =>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={seo.description} />
-    <meta name="robots" content={seo.noindex ? "noindex, nofollow" : "max-image-preview:large"} />
+    {seo.tags.length > 0 && <meta name="keywords" content={seo.tags.join(", ")} />}
+    <meta name="robots" content={seo.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={seo.canonicalUrl} />
     <link rel="alternate" type="application/rss+xml" title="Roder Blog" href="/blog/rss.xml" />
+    <link rel="alternate" type="text/plain" title="Roder LLMs.txt" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" title="Roder full documentation for LLMs" href="/llms-full.txt" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content={seo.type} />

@@ -1,119 +1,176 @@
 ---
 import Layout from "./Layout.astro";
-import { docsSections } from "../data/docsNavigation";
+import { docsSections, findPageContext, normalizeDocPath } from "../data/docsNavigation";
+import type { FaqItem } from "../lib/structuredData";
 import "../styles/doc-diagrams.css";
+import "../styles/docs-ui.css";
 
 export interface Props {
   title: string;
   eyebrow?: string;
   description?: string;
+  lead?: string;
   prev?: { href: string; title: string };
   next?: { href: string; title: string };
+  hideToc?: boolean;
+  tags?: string[];
+  faq?: FaqItem[];
 }
 
-const { title, eyebrow, description, prev, next } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const { title, description, lead, prev, next, hideToc = false, tags, faq } = Astro.props;
+const path = normalizeDocPath(Astro.url.pathname);
 const canonicalPath = Astro.url.pathname;
+const ctx = findPageContext(path);
+const resolvedPrev = prev ?? ctx.prev;
+const resolvedNext = next ?? ctx.next;
+const articleSection = ctx.section?.label;
+
+const derivedTags =
+  tags && tags.length > 0
+    ? tags
+    : [
+        "Roder",
+        ...(ctx.section ? [ctx.section.label] : []),
+        ...(ctx.item?.keywords ? ctx.item.keywords.split(/\s+/).filter(Boolean) : []),
+      ];
+
+const showBreadcrumb = path !== "/docs";
 ---
 
 <Layout
   title={path === "/docs" ? "Roder Docs · Install, configure and run coding agents" : `${title} · Roder Docs`}
   description={description}
   canonicalPath={canonicalPath}
+  articleSection={articleSection}
+  tags={derivedTags}
+  faq={faq}
 >
   <div class="docs-container">
     <div class="docs-shell">
       <aside class="sidebar">
         <details class="docs-navigation" open>
           <summary>Browse docs</summary>
-          <nav aria-label="Documentation">
-        {docsSections.map((section) => (
-          <>
-            <h4>{section.label}</h4>
-            <ul>
-              {section.items.map((item) => {
-                const itemPath = item.href.replace(/\/$/, "") || "/";
-                const active = itemPath === path;
-                return (
-                  <li>
-                    <a href={item.href} aria-current={active ? "page" : undefined}>{item.title}</a>
-                  </li>
-                );
-              })}
-            </ul>
-          </>
-        ))}
+          <div class="sidebar-search">
+            <input
+              type="search"
+              placeholder="Filter docs..."
+              aria-label="Filter documentation pages"
+              autocomplete="off"
+              data-docs-filter
+            />
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+
+          <nav class="sidebar-nav-scroll" aria-label="Documentation" data-docs-nav>
+            {docsSections.map((section) => {
+              const hasActive = section.items.some((item) => normalizeDocPath(item.href) === path);
+              const openByDefault = hasActive || Boolean(section.defaultOpen);
+              return (
+                <details
+                  class="sidebar-group"
+                  data-docs-group
+                  data-default-open={openByDefault ? "true" : "false"}
+                  open={openByDefault}
+                >
+                  <summary class="sidebar-group__trigger">
+                    <span class="sidebar-group__head">
+                      <img
+                        class="sidebar-group__icon"
+                        src={section.icon}
+                        alt=""
+                        width="20"
+                        height="20"
+                        loading="eager"
+                        decoding="async"
+                      />
+                      <span class="sidebar-group__label">{section.label}</span>
+                    </span>
+                    <span class="sidebar-group__chevron" aria-hidden="true"></span>
+                  </summary>
+                  <ul>
+                    {section.items.map((item) => {
+                      const active = normalizeDocPath(item.href) === path;
+                      const searchText = `${section.label} ${item.title} ${item.keywords ?? ""}`.toLowerCase();
+                      return (
+                        <li data-docs-item data-search={searchText}>
+                          <a href={item.href} aria-current={active ? "page" : undefined}>
+                            <span>{item.title}</span>
+                            {item.badge && <span class="sidebar-item__badge">{item.badge}</span>}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </details>
+              );
+            })}
+            <p class="sidebar-empty" data-docs-empty hidden>No matching pages.</p>
+
+            <div class="sidebar-footer-links" aria-label="Resources and AI indexing">
+              <a href="/llms.txt">llms.txt</a>
+              <span aria-hidden="true">·</span>
+              <a href="/llms-full.txt">llms-full.txt</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/RoderAI/roder" rel="noopener noreferrer">GitHub</a>
+            </div>
           </nav>
         </details>
       </aside>
-      <article class="doc-content">
-        {eyebrow && <p class="doc-category">{eyebrow}</p>}
-        <h1>{title}</h1>
+
+      <article class="doc-content" data-doc-article>
+        <header class="doc-header">
+          {showBreadcrumb && (
+            <nav class="doc-breadcrumbs" aria-label="Breadcrumb">
+              <a href="/docs/">Docs</a>
+              {ctx.section && (
+                <>
+                  <span class="doc-breadcrumbs__sep" aria-hidden="true">/</span>
+                  <a href={ctx.section.items[0].href}>{ctx.section.label}</a>
+                </>
+              )}
+              <span class="doc-breadcrumbs__sep" aria-hidden="true">/</span>
+              <span aria-current="page">{title}</span>
+            </nav>
+          )}
+          <h1>{title}</h1>
+          {(lead || description) && <p class="doc-header-desc">{lead ?? description}</p>}
+        </header>
         <slot />
-        {(prev || next) && (
-          <nav class="next-prev">
-            {prev ? (
-              <a href={prev.href}>
+        {(resolvedPrev || resolvedNext) && (
+          <nav class="next-prev" aria-label="Page pagination">
+            {resolvedPrev ? (
+              <a href={resolvedPrev.href}>
                 <span class="label">Previous</span>
-                <span class="title">{prev.title}</span>
+                <span class="title">{resolvedPrev.title}</span>
               </a>
             ) : <span />}
-            {next ? (
-              <a href={next.href} class="next">
+            {resolvedNext ? (
+              <a href={resolvedNext.href} class="next">
                 <span class="label">Next</span>
-                <span class="title">{next.title}</span>
+                <span class="title">{resolvedNext.title}</span>
               </a>
             ) : <span />}
           </nav>
         )}
       </article>
+
+      {!hideToc && (
+        <aside class="doc-toc" aria-label="On this page" data-doc-toc hidden>
+          <p class="doc-toc__title">On this page</p>
+          <ul data-doc-toc-list></ul>
+          <div class="doc-toc__ai">
+            <a href="/llms.txt" title="Machine-readable docs index for AI agents and LLMs">
+              View llms.txt ↗
+            </a>
+          </div>
+        </aside>
+      )}
     </div>
   </div>
 </Layout>
 
-<style is:global>
-  .docs-container {
-    width: min(var(--page-max), calc(100% - 2 * var(--page-gutter)));
-    margin-inline: auto;
-  }
-
-  /* Wayfinding: sidebar group names and the category above each page title. */
-  .sidebar h4 {
-    margin: 1.5em 0 0.4em;
-    padding-inline: 0.55rem;
-    font-family: var(--sans);
-    font-size: 0.8rem;
-    font-weight: 650;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--graphite);
-  }
-  .sidebar a { font-size: 0.9rem; }
-  .sidebar a:focus-visible,
-  .next-prev a:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
-
-  .doc-content .doc-category {
-    margin: 0 0 0.6rem;
-    font-family: var(--sans);
-    font-size: 0.85rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--accent-strong);
-  }
-
-  /* Headings use the shared sans scale; paragraphs keep a readable measure. */
-  .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
-    font-family: var(--sans);
-    text-wrap: balance;
-  }
-  .doc-content h1 { font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.05em; margin: 0 0 1rem; }
-  .doc-content h2 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.035em; margin-top: 2.2em; }
-  .doc-content h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.025em; }
-  .doc-content > p, .doc-content > ul > li, .doc-content > ol > li { max-width: 68ch; }
-  .doc-content > h1:first-of-type { margin-top: 0; }
-</style>
-
 <script>
+  // Responsive mobile drawer
   const navigation = document.querySelector(".docs-navigation");
   const mobile = window.matchMedia("(max-width: 850px)");
   const updateNavigation = () => {
@@ -123,4 +180,238 @@ const canonicalPath = Astro.url.pathname;
   };
   updateNavigation();
   mobile.addEventListener("change", updateNavigation);
+
+  // Scroll active sidebar link into view inside the sidebar container
+  const activeLink = document.querySelector('.sidebar a[aria-current="page"]');
+  if (activeLink instanceof HTMLElement && !mobile.matches) {
+    activeLink.scrollIntoView({ block: "nearest" });
+  }
+
+  // Sidebar live filter + accordion expansion + `/` keyboard shortcut
+  const filterInput = document.querySelector("[data-docs-filter]");
+  const navGroups = Array.from(document.querySelectorAll("[data-docs-group]"));
+  const emptyState = document.querySelector("[data-docs-empty]");
+
+  if (filterInput instanceof HTMLInputElement) {
+    const applyFilter = () => {
+      const query = filterInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      for (const group of navGroups) {
+        const items = Array.from(group.querySelectorAll("[data-docs-item]"));
+        let groupVisible = 0;
+        for (const item of items) {
+          const haystack = item.getAttribute("data-search") || "";
+          const match = !query || haystack.includes(query);
+          item.toggleAttribute("hidden", !match);
+          if (match) {
+            groupVisible += 1;
+            visibleCount += 1;
+          }
+        }
+        group.toggleAttribute("hidden", groupVisible === 0);
+        if (group instanceof HTMLDetailsElement) {
+          if (query) {
+            group.open = groupVisible > 0;
+          } else {
+            group.open = group.getAttribute("data-default-open") === "true";
+          }
+        }
+      }
+      if (emptyState) {
+        emptyState.toggleAttribute("hidden", visibleCount > 0);
+      }
+    };
+
+    filterInput.addEventListener("input", applyFilter);
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "/" &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !(document.activeElement instanceof HTMLInputElement) &&
+        !(document.activeElement instanceof HTMLTextAreaElement)
+      ) {
+        event.preventDefault();
+        if (navigation instanceof HTMLDetailsElement) navigation.open = true;
+        filterInput.focus();
+      } else if (event.key === "Escape" && document.activeElement === filterInput) {
+        filterInput.value = "";
+        applyFilter();
+        filterInput.blur();
+      }
+    });
+  }
+
+  // Heading anchors + right-hand On This Page TOC + scroll-spy
+  const article = document.querySelector("[data-doc-article]");
+  const tocAside = document.querySelector("[data-doc-toc]");
+  const tocList = document.querySelector("[data-doc-toc-list]");
+
+  const slugify = (text: string) =>
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .trim()
+      .replace(/\s+/g, "-")
+      .replace(/-+/g, "-");
+
+  if (article) {
+    const usedIds = new Set(
+      Array.from(article.querySelectorAll("[id]")).map((el) => el.id)
+    );
+    const headings = Array.from(article.querySelectorAll("h2, h3")).filter(
+      (h) =>
+        !h.closest(".doc-card") &&
+        !h.closest(".ext-card") &&
+        !h.closest(".doc-anatomy__card") &&
+        !h.closest(".diagram-inspector")
+    );
+
+    const tocLinks = new Map<string, HTMLAnchorElement>();
+
+    for (const heading of headings) {
+      if (!heading.id) {
+        const base = slugify(heading.textContent || "section") || "section";
+        let candidate = base;
+        let suffix = 2;
+        while (usedIds.has(candidate)) {
+          candidate = `${base}-${suffix++}`;
+        }
+        heading.id = candidate;
+        usedIds.add(candidate);
+      }
+
+      const clone = heading.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll(".doc-heading-anchor, .ext-section__count").forEach((el) => el.remove());
+      const textLabel = (clone.textContent || "").trim();
+
+      if (!heading.querySelector(".doc-heading-anchor")) {
+        const anchor = document.createElement("a");
+        anchor.className = "doc-heading-anchor";
+        anchor.href = `#${heading.id}`;
+        anchor.setAttribute("aria-label", `Link to ${textLabel}`);
+        anchor.textContent = "#";
+        heading.appendChild(anchor);
+      }
+
+      if (tocList) {
+        const li = document.createElement("li");
+        if (heading.tagName === "H3") li.className = "is-h3";
+        const a = document.createElement("a");
+        a.href = `#${heading.id}`;
+        a.textContent = textLabel;
+        li.appendChild(a);
+        tocList.appendChild(li);
+        tocLinks.set(heading.id, a);
+      }
+    }
+
+    if (tocAside && headings.length >= 2) {
+      tocAside.removeAttribute("hidden");
+
+      const setActive = (id: string) => {
+        for (const [key, link] of tocLinks) {
+          const active = key === id;
+          link.classList.toggle("is-active", active);
+          if (active && tocAside) {
+            const asideRect = tocAside.getBoundingClientRect();
+            const linkRect = link.getBoundingClientRect();
+            if (linkRect.top < asideRect.top + 24 || linkRect.bottom > asideRect.bottom - 24) {
+              link.scrollIntoView({ block: "nearest" });
+            }
+          }
+        }
+      };
+
+      let ticking = false;
+      const updateActiveHeading = () => {
+        ticking = false;
+        const atBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom && headings.length > 0) {
+          setActive(headings[headings.length - 1].id);
+          return;
+        }
+        let currentId = headings[0]?.id || "";
+        for (const heading of headings) {
+          if (heading.getBoundingClientRect().top <= 130) {
+            currentId = heading.id;
+          } else {
+            break;
+          }
+        }
+        if (currentId) setActive(currentId);
+      };
+
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateActiveHeading);
+        }
+      };
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      updateActiveHeading();
+    }
+
+    // Wire Copy buttons inside <DocCode> frames
+    for (const btn of Array.from(article.querySelectorAll("[data-frame-copy]"))) {
+      if (!(btn instanceof HTMLButtonElement)) continue;
+      btn.addEventListener("click", async () => {
+        const frame = btn.closest("[data-code-frame]");
+        const pre = frame?.querySelector("pre");
+        const code = pre?.querySelector("code")?.textContent ?? pre?.textContent ?? "";
+        try {
+          await navigator.clipboard.writeText(code.trimEnd());
+          btn.textContent = "Copied";
+          btn.dataset.copied = "true";
+          window.setTimeout(() => {
+            btn.textContent = "Copy";
+            delete btn.dataset.copied;
+          }, 1600);
+        } catch {
+          btn.textContent = "Error";
+          window.setTimeout(() => {
+            btn.textContent = "Copy";
+          }, 1600);
+        }
+      });
+    }
+
+    // Attach copy buttons to any plain <pre> block outside <DocCode>
+    for (const pre of Array.from(article.querySelectorAll("pre"))) {
+      if (pre.closest("[data-code-frame]") || pre.parentElement?.classList.contains("doc-code-wrap")) {
+        continue;
+      }
+      const wrapper = document.createElement("div");
+      wrapper.className = "doc-code-wrap";
+      pre.parentNode?.insertBefore(wrapper, pre);
+      wrapper.appendChild(pre);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "doc-copy-btn";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", "Copy code snippet");
+      btn.addEventListener("click", async () => {
+        const code = pre.querySelector("code")?.textContent ?? pre.textContent ?? "";
+        try {
+          await navigator.clipboard.writeText(code.trimEnd());
+          btn.textContent = "Copied";
+          btn.dataset.copied = "true";
+          window.setTimeout(() => {
+            btn.textContent = "Copy";
+            delete btn.dataset.copied;
+          }, 1600);
+        } catch {
+          btn.textContent = "Error";
+          window.setTimeout(() => {
+            btn.textContent = "Copy";
+          }, 1600);
+        }
+      });
+      wrapper.appendChild(btn);
+    }
+  }
 </script>

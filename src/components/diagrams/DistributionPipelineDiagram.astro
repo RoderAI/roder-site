@@ -1,0 +1,82 @@
+---
+// Visual pipeline showing how roder-configure turns a profile.toml + workspace catalog into a standalone distribution crate and binary.
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 880 374" role="img" aria-labelledby="dg-dist-pipeline-title">
+  <title id="dg-dist-pipeline-title">
+    How custom distributions are built: profile.toml and workspace Cargo.toml extension metadata feed into roder-configure, which validates constraints and emits a standalone crate (Cargo.toml, src/main.rs, config.toml, README.md) that compiles into a tailored Roder binary.
+  </title>
+  <ArrowDefs />
+
+  <text class="dg-title" x="20" y="24">How roder-configure builds a custom distribution</text>
+
+  <!-- Column 1: Inputs -->
+  <rect class="dg-box" x="20" y="44" width="212" height="104" rx="8"></rect>
+  <text class="dg-badge-text" x="34" y="66">1 · Profile</text>
+  <text class="dg-label--sm" x="34" y="88">profile.toml</text>
+  <text class="dg-sub" x="34" y="108">CLI / TUI / app-server flags</text>
+  <text class="dg-sub" x="34" y="124">selected extension IDs</text>
+  <text class="dg-sub" x="34" y="140">defaults &amp; config_overrides</text>
+
+  <rect class="dg-box--soft" x="20" y="164" width="212" height="104" rx="8"></rect>
+  <text class="dg-badge-text" x="34" y="186">2 · Catalog</text>
+  <text class="dg-label--sm" x="34" y="208">Cargo.toml metadata</text>
+  <text class="dg-mono" x="34" y="228">[package.metadata</text>
+  <text class="dg-mono" x="34" y="244">  .roder.distribution]</text>
+  <text class="dg-sub" x="34" y="261">caps, conflicts, env vars</text>
+
+  <!-- Arrows into roder-configure -->
+  <path class="dg-arrow" d="M232 96 C 254 96, 254 140, 274 140"></path>
+  <path class="dg-arrow" d="M232 216 C 254 216, 254 172, 274 172"></path>
+
+  <!-- Column 2: roder-configure -->
+  <rect class="dg-box--dark" x="276" y="72" width="188" height="168" rx="9"></rect>
+  <text class="dg-mono dg-on-dark-muted" x="292" y="96">3 · Validate &amp; emit</text>
+  <text class="dg-label--sm dg-on-dark" x="292" y="120">roder-configure</text>
+  <text class="dg-sub dg-on-dark-muted" x="292" y="146">Checks strict schema,</text>
+  <text class="dg-sub dg-on-dark-muted" x="292" y="163">single-select stores,</text>
+  <text class="dg-sub dg-on-dark-muted" x="292" y="180">conflicts &amp; disabled</text>
+  <text class="dg-sub dg-on-dark-muted" x="292" y="197">capabilities before</text>
+  <text class="dg-sub dg-on-dark-muted" x="292" y="214">writing any files.</text>
+
+  <!-- Arrow to generated crate -->
+  <path class="dg-arrow dg-arrow--teal" d="M464 156 L494 156"></path>
+
+  <!-- Column 3: Generated Crate -->
+  <rect class="dg-group--teal" x="496" y="44" width="210" height="224" rx="9"></rect>
+  <text class="dg-badge-text" x="512" y="66">4 · Generated crate</text>
+
+  <rect class="dg-box" x="510" y="78" width="182" height="40" rx="6"></rect>
+  <text class="dg-mono" x="522" y="96">Cargo.toml</text>
+  <text class="dg-sub" x="522" y="111">default-features = false</text>
+
+  <rect class="dg-box" x="510" y="124" width="182" height="40" rx="6"></rect>
+  <text class="dg-mono" x="522" y="142">src/main.rs</text>
+  <text class="dg-sub" x="522" y="157">CLI or remote app-server</text>
+
+  <rect class="dg-box" x="510" y="170" width="182" height="40" rx="6"></rect>
+  <text class="dg-mono" x="522" y="188">config.toml</text>
+  <text class="dg-sub" x="522" y="203">overrides · zero secrets</text>
+
+  <rect class="dg-box" x="510" y="216" width="182" height="40" rx="6"></rect>
+  <text class="dg-mono" x="522" y="234">README.md</text>
+  <text class="dg-sub" x="522" y="249">chosen crates &amp; env list</text>
+
+  <!-- Arrow to Binary -->
+  <path class="dg-arrow dg-arrow--accent" d="M706 156 L734 156"></path>
+
+  <!-- Column 4: Binary -->
+  <rect class="dg-box--accent" x="736" y="94" width="124" height="124" rx="9"></rect>
+  <text class="dg-badge-text--accent" x="750" y="118">5 · Build</text>
+  <text class="dg-label--sm" x="750" y="142">Release</text>
+  <text class="dg-label--sm" x="750" y="160">Binary</text>
+  <text class="dg-mono" x="750" y="184">--build</text>
+  <text class="dg-sub" x="750" y="202">tailored bin</text>
+
+  <!-- Bottom customization note -->
+  <rect class="dg-box--muted" x="20" y="290" width="840" height="66" rx="8"></rect>
+  <text class="dg-badge-text" x="38" y="313">Need private extensions or custom capability gates?</text>
+  <text class="dg-sub" x="38" y="335">Edit the generated crate (or author a standalone crate like roder-dist-hosted) to call builder.install(MyExt) and</text>
+  <text class="dg-sub" x="38" y="351">builder.grant_capability(...) / deny_capability(...) without ever forking roder-core.</text>
+</svg>
