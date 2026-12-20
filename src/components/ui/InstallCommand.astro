@@ -53,10 +53,12 @@ const { command, label } = Astro.props;
       if (!ok) return;
       if (labelEl) labelEl.textContent = "Copied";
       if (status) status.textContent = "Copied";
+      button.setAttribute("data-copied", "true");
       clearTimeout(button.__copyTimer);
       button.__copyTimer = setTimeout(() => {
         if (labelEl) labelEl.textContent = "Copy";
         if (status) status.textContent = "";
+        button.removeAttribute("data-copied");
       }, 1500);
     });
   })();

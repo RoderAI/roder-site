@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import InstallCommand from "../components/ui/InstallCommand.astro";
+import ClosingCta from "../components/ClosingCta.astro";
 import "../styles/product.css";
 import "../styles/roder-cli.css";
 
@@ -413,17 +414,27 @@ roder media providers`}</code></pre>
       </div>
     </section>
 
-    <section class="product-section cli-final">
-      <div class="product-container cli-final-inner">
-        <div>
-          <h2>Give your next change a thread.</h2>
-          <p>
-            Install Roder, choose a provider and open it in your repo.
-            Start with a question, a bug or a patch you want reviewed.
-          </p>
-        </div>
-        <a class="product-button product-button-primary" href="#install">Install the CLI</a>
-      </div>
-    </section>
+    <ClosingCta
+      headingId="cli-final-heading"
+      heading="Give your next change a thread."
+      lead="Install Roder in seconds, sign in with your provider, and open it in your repository. Start with a question, a failing test, or a diff you want reviewed."
+      note="Bundles Linux x64, Linux ARM64 & signed macOS ARM64 binaries · Works with --ignore-scripts"
+      secondaryAction={{ href: "/desktop/", label: "Explore Desktop" }}
+      panelTitle="Install or run immediately"
+      panelLink={{ href: "/docs/tui/", label: "Terminal guide →" }}
+      commands={[
+        { command: primaryInstall, label: "Install the Roder CLI with npm" },
+        { command: "npx --yes @roderai/roder", label: "Run Roder once with npx" },
+      ]}
+      links={[
+        { href: "/docs/install/", label: "Full installation & provider setup" },
+        { href: "/docs/distributions/", label: "Customize your build with Cargo features" },
+        { href: "/extensions/", label: "Browse CLI & opt-in plugins" },
+      ]}
+    >
+      <a slot="primary" class="product-button product-button-primary" href="/docs/install/">
+        Read quickstart guide
+      </a>
+    </ClosingCta>
   </div>
 </Layout>

@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import HarnessStack from "../components/HarnessStack.astro";
 import InstallCommand from "../components/ui/InstallCommand.astro";
+import ClosingCta from "../components/ClosingCta.astro";
 import "../styles/product.css";
 import "../styles/harness.css";
 
@@ -191,30 +192,27 @@ const integrationPaths = [
       </p>
     </section>
 
-    <section class="harness-client-band">
-      <div class="product-container product-section harness-client-grid">
-        <div>
-          <h2>You do not need to build a client to use Roder.</h2>
-          <p>
-            Desktop adds project threads, workspace panels, local issues, and
-            Roders around the harness. The CLI keeps coding work in
-            your terminal. Both provide a way to try the foundation before
-            integrating it into your own product.
-          </p>
-          <div class="product-actions">
-            <a class="product-button product-button-primary" href="/desktop/">Explore Desktop</a>
-            <a class="product-button" href="/cli/">See the CLI</a>
-          </div>
-        </div>
-        <aside>
-          <h3>Inspect the design and evidence.</h3>
-          <a href="/docs/architecture/">Runtime architecture <span aria-hidden="true">→</span></a>
-          <a href="/benchmarks/">Published benchmarks <span aria-hidden="true">→</span></a>
-          <a href="/mission/">Design principles <span aria-hidden="true">→</span></a>
-          <a href="https://github.com/RoderAI/roder" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
-          <p>Evaluation results describe specific configurations, not a guarantee for every model or task.</p>
-        </aside>
-      </div>
-    </section>
+    <ClosingCta
+      headingId="harness-closing-heading"
+      heading="Ship your own agent without forking the core."
+      lead="Start with Desktop or the CLI to see the harness in action, or generate a custom distribution crate with roder-configure and plug in your own tools and providers."
+      note="MIT-licensed Rust workspace · JSON-RPC app server · TypeScript SDK · 71 first-party extensions"
+      secondaryAction={{ href: "/desktop/", label: "Explore Desktop" }}
+      panelTitle="Inspect the architecture"
+      panelLink={{ href: "/docs/architecture/", label: "How Roder works →" }}
+      commands={[
+        { command: "roder app-server", label: "Start the local JSON-RPC app server" },
+      ]}
+      links={[
+        { href: "/docs/distributions/", label: "Create a custom distribution" },
+        { href: "/docs/extensibility/", label: "Write a Rust or process extension" },
+        { href: "/benchmarks/", label: "View published benchmarks" },
+        { href: "https://github.com/RoderAI/roder", label: "Browse source on GitHub", external: true },
+      ]}
+    >
+      <a slot="primary" class="product-button product-button-primary" href="/docs/distributions/">
+        Build a distribution
+      </a>
+    </ClosingCta>
   </div>
 </Layout>

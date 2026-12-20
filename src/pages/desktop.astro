@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import DesktopWorkflows from "../components/DesktopWorkflows.astro";
+import ClosingCta from "../components/ClosingCta.astro";
 import "../styles/product.css";
 import "../styles/roder-desktop.css";
 import "../styles/desktop-product.css";
@@ -294,31 +295,38 @@ const providers = [
       </div>
     </section>
 
-    <section class="product-section desktop-final">
-      <div class="product-container desktop-final-inner">
-        <div>
-          <h2>Bring a project. Stay with the work.</h2>
-          <p>
-            Start a thread, choose a model, and keep the tools you need beside it.
-            The <a href="/docs/desktop/">Desktop guide</a> walks through your first project.
-          </p>
-        </div>
-        <a
-          class="product-button product-button-primary"
-          id="desktop-final-download"
-          data-download
-          data-download-surface="final_cta"
-          data-mac-href={macosDmgUrl}
-          data-mac-label="Download for Mac"
-          data-windows-href={windowsExeUrl}
-          data-windows-label="Download for Windows"
-          href={defaultPrimary.href}
-          rel="noopener noreferrer"
-        >
-          {defaultPrimary.label}
-        </a>
-      </div>
-    </section>
+    <ClosingCta
+      headingId="desktop-final-heading"
+      heading="Bring a project. Stay with the work."
+      lead="Start a thread, choose any model provider, and keep diffs, terminal, and browser tools beside your code. Roder Desktop embeds the full extension bundle."
+      secondaryAction={{ href: "/docs/desktop/", label: "Read the Desktop guide" }}
+      panelTitle="Or run from your terminal"
+      panelLink={{ href: "/cli/", label: "See the CLI →" }}
+      commands={[
+        { command: "npm install -g @roderai/roder", label: "Install the Roder CLI with npm" },
+      ]}
+      links={[
+        { href: "/flash/", label: "Try Roder Flash (fast native client)" },
+        { href: "/docs/cloud-machines/", label: "Connect remote Cloud Machines" },
+        { href: "/extensions/", label: "Explore all included Desktop extensions" },
+      ]}
+    >
+      <a
+        slot="primary"
+        class="product-button product-button-primary"
+        id="desktop-final-download"
+        data-download
+        data-download-surface="final_cta"
+        data-mac-href={macosDmgUrl}
+        data-mac-label="Download for Mac"
+        data-windows-href={windowsExeUrl}
+        data-windows-label="Download for Windows"
+        href={defaultPrimary.href}
+        rel="noopener noreferrer"
+      >
+        {defaultPrimary.label}
+      </a>
+    </ClosingCta>
   </div>
 
   <script>

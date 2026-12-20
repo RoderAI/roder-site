@@ -1,0 +1,90 @@
+---
+import InstallCommand from "./ui/InstallCommand.astro";
+import "../styles/cta.css";
+
+export interface CtaCommand {
+  command: string;
+  label: string;
+}
+
+export interface CtaLink {
+  href: string;
+  label: string;
+  external?: boolean;
+}
+
+export interface Props {
+  headingId?: string;
+  heading: string;
+  lead: string;
+  note?: string;
+  secondaryAction?: { href: string; label: string };
+  panelTitle?: string;
+  panelLink?: { href: string; label: string };
+  commands?: CtaCommand[];
+  links?: CtaLink[];
+}
+
+const {
+  headingId = "closing-cta-heading",
+  heading,
+  lead,
+  note,
+  secondaryAction,
+  panelTitle = "Start from your terminal",
+  panelLink = { href: "/docs/install/", label: "Install guide →" },
+  commands = [{ command: "npm install -g @roderai/roder", label: "Install the Roder CLI with npm" }],
+  links = [],
+} = Astro.props;
+---
+
+<section class="closing-cta-section" aria-labelledby={headingId}>
+  <div class="product-container">
+    <div class="closing-cta-card">
+      <div class="closing-cta-copy">
+        <h2 id={headingId}>{heading}</h2>
+        <p class="closing-cta-lead">{lead}</p>
+        <div class="closing-cta-actions">
+          <slot name="primary" />
+          {secondaryAction && (
+            <a class="closing-cta-secondary" href={secondaryAction.href}>
+              {secondaryAction.label}
+            </a>
+          )}
+        </div>
+        {note && <p class="closing-cta-note">{note}</p>}
+        <slot name="note" />
+      </div>
+
+      <div class="closing-cta-panel">
+        <div class="closing-cta-panel-head">
+          <p class="closing-cta-panel-title">{panelTitle}</p>
+          {panelLink && (
+            <a class="closing-cta-panel-link" href={panelLink.href}>
+              {panelLink.label}
+            </a>
+          )}
+        </div>
+
+        {commands.length > 0 && (
+          <div class="closing-cta-commands">
+            {commands.map((item) => (
+              <InstallCommand command={item.command} label={item.label} />
+            ))}
+          </div>
+        )}
+
+        {links.length > 0 && (
+          <nav class="closing-cta-links" aria-label="Next steps">
+            {links.map((item) => (
+              <a href={item.href} rel={item.external ? "noopener noreferrer" : undefined}>
+                <span>{item.label}</span>
+                <span aria-hidden="true">{item.external ? "↗" : "→"}</span>
+              </a>
+            ))}
+          </nav>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

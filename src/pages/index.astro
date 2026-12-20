@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import HarnessStack from "../components/HarnessStack.astro";
 import DownloadButton from "../components/ui/DownloadButton.astro";
 import InstallCommand from "../components/ui/InstallCommand.astro";
+import ClosingCta from "../components/ClosingCta.astro";
 import ProofBoard from "../components/home/ProofBoard.astro";
 import { TERMINAL_BENCH_HEADLINE as score } from "../data/terminalBench";
 import "../styles/product.css";
@@ -245,14 +246,25 @@ const choices = [
       </p>
     </section>
 
-    <section class="home-closing" aria-labelledby="home-closing-heading">
-      <div class="product-container">
-        <h2 id="home-closing-heading">Try Roder on a real repository</h2>
-        <div class="home-hero-actions">
-          <DownloadButton surface="home_final" />
-          <InstallCommand command={INSTALL} label="Install the Roder CLI with npm" />
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      headingId="home-closing-heading"
+      heading="Try Roder on a real repository"
+      lead="Download Desktop or Flash for a native workspace, or install the CLI to work right inside your terminal with your own model provider."
+      note="MIT-licensed open source · macOS, Linux & Windows · Bring your own API key or subscription"
+      secondaryAction={{ href: "/flash/", label: "Explore Roder Flash" }}
+      panelTitle="Start from your terminal"
+      panelLink={{ href: "/docs/install/", label: "Install guide →" }}
+      commands={[
+        { command: INSTALL, label: "Install the Roder CLI with npm" },
+        { command: "npx --yes @roderai/roder", label: "Try Roder without installing globally" },
+      ]}
+      links={[
+        { href: "/docs/architecture/", label: "How Roder works" },
+        { href: "/extensions/", label: "Browse 71 built-in & opt-in plugins" },
+        { href: "/docs/distributions/", label: "Build a custom distribution" },
+      ]}
+    >
+      <DownloadButton slot="primary" surface="home_final" />
+    </ClosingCta>
   </div>
 </Layout>
