@@ -1,11 +1,11 @@
 ---
 /**
- * Platform-aware primary download link.
+ * Platform-aware primary download link with crisp OS iconography.
  * Props: surface (PostHog "surface" value, required), class (extra classes).
- * Renders <a class="product-button product-button-primary download-button ..."> so it takes the
- * shared button system. Server-renders "Download for Mac (Apple silicon)"; the script swaps to Windows, or to
+ * Server-renders "Download for Mac (Apple silicon)"; the script swaps to Windows, or to
  * "Get Roder Desktop" -> /desktop/ on other platforms. Fires desktop_download_started on click.
  */
+import UiIcon from "./UiIcon.astro";
 import { DESKTOP_MACOS_DMG_URL, DESKTOP_WINDOWS_EXE_URL } from "../../lib/desktop-downloads";
 
 export interface Props {
@@ -24,7 +24,12 @@ const { surface, class: className } = Astro.props;
   data-download-platform="mac"
   data-mac-href={DESKTOP_MACOS_DMG_URL}
   data-windows-href={DESKTOP_WINDOWS_EXE_URL}
->Download for Mac (Apple silicon)</a>
+>
+  <span class="cta-btn-icon" data-download-icon="mac"><UiIcon name="apple" size={16} /></span>
+  <span class="cta-btn-icon" data-download-icon="windows" hidden><UiIcon name="windows" size={14} /></span>
+  <span class="cta-btn-icon" data-download-icon="other" hidden><UiIcon name="download" size={16} /></span>
+  <span data-download-label>Download for Mac (Apple silicon)</span>
+</a>
 
 <script is:inline>
   (() => {
@@ -39,15 +44,27 @@ const { surface, class: className } = Astro.props;
     const mobile = /iphone|ipad|ipod|android/.test(ua);
     const effective = mobile ? "other" : platform;
     document.querySelectorAll("[data-download-button]").forEach((a) => {
+      const labelEl = a.querySelector("[data-download-label]");
+      const setIcon = (active) => {
+        a.querySelectorAll("[data-download-icon]").forEach((icon) => {
+          icon.hidden = icon.getAttribute("data-download-icon") !== active;
+        });
+      };
       if (effective === "windows") {
         a.href = a.dataset.windowsHref;
-        a.textContent = "Download for Windows (x64)";
+        if (labelEl) labelEl.textContent = "Download for Windows (x64)";
+        else a.textContent = "Download for Windows (x64)";
+        setIcon("windows");
         a.dataset.downloadPlatform = "windows";
       } else if (effective === "other") {
         a.href = "/desktop/";
-        a.textContent = "Get Roder Desktop";
+        if (labelEl) labelEl.textContent = "Get Roder Desktop";
+        else a.textContent = "Get Roder Desktop";
+        setIcon("other");
         a.dataset.downloadPlatform = "other";
         a.removeAttribute("rel");
+      } else {
+        setIcon("mac");
       }
     });
     if (window.__downloadButtonBound) return;

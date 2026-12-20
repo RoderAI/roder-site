@@ -1,0 +1,174 @@
+---
+export type UiIconName =
+  | "apple"
+  | "windows"
+  | "download"
+  | "npm"
+  | "homebrew"
+  | "terminal"
+  | "bolt"
+  | "copy"
+  | "check"
+  | "chevron"
+  | "layers"
+  | "grid"
+  | "package"
+  | "cloud"
+  | "plug"
+  | "chart"
+  | "book"
+  | "monitor"
+  | "github";
+
+export interface Props {
+  name: UiIconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 16, class: className } = Astro.props;
+---
+
+{name === "apple" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M16.52 12.64c-.02-2.18 1.78-3.23 1.86-3.28-1.02-1.49-2.6-1.69-3.16-1.71-1.34-.14-2.63.79-3.31.79-.69 0-1.74-.77-2.86-.75-1.47.02-2.83.86-3.59 2.18-1.54 2.66-.39 6.6 1.09 8.76.73 1.06 1.6 2.24 2.74 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.07 2.66-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.32-.89-2.35-3.57zM14.37 6.1c.61-.74 1.02-1.76.91-2.79-.88.04-1.95.59-2.58 1.33-.56.65-1.05 1.7-.92 2.7.98.08 1.98-.5 2.59-1.24z" />
+  </svg>
+)}
+
+{name === "windows" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M3 4.5 11.2 3.3v8H3v-6.8zm9.3-1.35L21 2v9.3h-8.7V3.15zM3 12.7h8.2v8L3 19.5v-6.8zm9.3 0H21V22l-8.7-1.15V12.7z" />
+  </svg>
+)}
+
+{name === "download" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 4v11" />
+    <path d="m7.5 11.5 4.5 4.5 4.5-4.5" />
+    <path d="M4 19h16" />
+  </svg>
+)}
+
+{name === "npm" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" />
+    <path d="M12 12 4 7.5" />
+    <path d="M12 12v9" />
+    <path d="M12 12l8-4.5" />
+    <path d="M16 5.25 8 9.75" />
+  </svg>
+)}
+
+{name === "homebrew" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 8h11v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8Z" />
+    <path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16" />
+    <path d="M6.5 8a2.5 2.5 0 0 1 2.2-3.6 3 3 0 0 1 5.6 0A2.5 2.5 0 0 1 16.5 8" />
+    <path d="M9 12v4" />
+    <path d="M12 12v4" />
+  </svg>
+)}
+
+{name === "terminal" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="16" rx="3" />
+    <path d="m7.5 9.5 3 2.5-3 2.5" />
+    <path d="M12.5 14.5h4" />
+  </svg>
+)}
+
+{name === "bolt" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12l1-8Z" />
+  </svg>
+)}
+
+{name === "copy" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="9" y="9" width="11" height="11" rx="2" />
+    <path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" />
+  </svg>
+)}
+
+{name === "check" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+)}
+
+{name === "chevron" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m6.5 9.5 5.5 5.5 5.5-5.5" />
+  </svg>
+)}
+
+{name === "layers" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
+    <path d="m3 12.2 9 4.5 9-4.5" />
+    <path d="m3 16.7 9 4.5 9-4.5" />
+  </svg>
+)}
+
+{name === "grid" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+    <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+    <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+    <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+  </svg>
+)}
+
+{name === "package" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 2.8 4.2 7.2v9.6L12 21.2l7.8-4.4V7.2L12 2.8Z" />
+    <path d="M12 21.2V12" />
+    <path d="M12 12 4.2 7.2" />
+    <path d="M12 12l7.8-4.8" />
+  </svg>
+)}
+
+{name === "cloud" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7 18.5h10a4 4 0 0 0 .8-7.92A5.5 5.5 0 0 0 7.2 8.7 4 4 0 0 0 7 18.5Z" />
+  </svg>
+)}
+
+{name === "plug" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 3v5" />
+    <path d="M15 3v5" />
+    <path d="M6 8h12v3a6 6 0 0 1-12 0V8Z" />
+    <path d="M12 17v4" />
+  </svg>
+)}
+
+{name === "chart" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 19.5h16" />
+    <path d="M7.5 16v-4.5" />
+    <path d="M12 16V7" />
+    <path d="M16.5 16v-6.5" />
+  </svg>
+)}
+
+{name === "book" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" />
+    <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2V5.5Z" />
+  </svg>
+)}
+
+{name === "monitor" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="12.5" rx="2.2" />
+    <path d="M8.5 20h7" />
+    <path d="M12 16.5V20" />
+  </svg>
+)}
+
+{name === "github" && (
+  <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2.25a9.75 9.75 0 0 0-3.08 19c.49.09.67-.21.67-.47v-1.7c-2.72.59-3.29-1.15-3.29-1.15-.44-1.13-1.08-1.43-1.08-1.43-.89-.61.07-.6.07-.6.98.07 1.5 1.01 1.5 1.01.87 1.49 2.28 1.06 2.84.81.09-.63.34-1.06.62-1.31-2.17-.25-4.46-1.09-4.46-4.84 0-1.07.38-1.94 1.01-2.63-.1-.25-.44-1.24.1-2.59 0 0 .82-.26 2.68 1a9.35 9.35 0 0 1 4.88 0c1.86-1.26 2.68-1 2.68-1 .54 1.35.2 2.34.1 2.59.63.69 1.01 1.56 1.01 2.63 0 3.76-2.29 4.59-4.47 4.83.35.3.66.9.66 1.81v2.69c0 .26.18.57.68.47A9.75 9.75 0 0 0 12 2.25Z" />
+  </svg>
+)}
