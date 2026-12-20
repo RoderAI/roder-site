@@ -3,6 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import HarnessStack from "../components/HarnessStack.astro";
 import InstallCommand from "../components/ui/InstallCommand.astro";
 import ClosingCta from "../components/ClosingCta.astro";
+import UiIcon from "../components/ui/UiIcon.astro";
+import { CLI_INSTALL_OPTIONS } from "../data/installMethods";
 import "../styles/product.css";
 import "../styles/harness.css";
 
@@ -180,7 +182,7 @@ const integrationPaths = [
           <a class="product-text-link" href="/docs/install/">Installation and authentication <span aria-hidden="true">→</span></a>
         </div>
         <div class="harness-quickstart-commands">
-          <InstallCommand command="npm install -g @roderai/roder" label="Install the Roder CLI" />
+          <InstallCommand options={CLI_INSTALL_OPTIONS} />
           <InstallCommand command="roder app-server" label="Start the app server" />
         </div>
       </div>
@@ -197,21 +199,24 @@ const integrationPaths = [
       heading="Ship your own agent without forking the core."
       lead="Start with Desktop or the CLI to see the harness in action, or generate a custom distribution crate with roder-configure and plug in your own tools and providers."
       note="MIT-licensed Rust workspace · JSON-RPC app server · TypeScript SDK · 71 first-party extensions"
-      secondaryAction={{ href: "/desktop/", label: "Explore Desktop" }}
-      panelTitle="Inspect the architecture"
+      secondaryAction={{ href: "/desktop/", label: "Explore Desktop", icon: "monitor" }}
+      panelTitle="Install or inspect the runtime"
+      panelIcon="layers"
       panelLink={{ href: "/docs/architecture/", label: "How Roder works →" }}
+      installOptions={CLI_INSTALL_OPTIONS}
       commands={[
         { command: "roder app-server", label: "Start the local JSON-RPC app server" },
       ]}
       links={[
-        { href: "/docs/distributions/", label: "Create a custom distribution" },
-        { href: "/docs/extensibility/", label: "Write a Rust or process extension" },
-        { href: "/benchmarks/", label: "View published benchmarks" },
-        { href: "https://github.com/RoderAI/roder", label: "Browse source on GitHub", external: true },
+        { href: "/docs/distributions/", label: "Create a custom distribution", icon: "package" },
+        { href: "/docs/extensibility/", label: "Write a Rust or process extension", icon: "plug" },
+        { href: "/benchmarks/", label: "View published benchmarks", icon: "chart" },
+        { href: "https://github.com/RoderAI/roder", label: "Browse source on GitHub", icon: "github", external: true },
       ]}
     >
       <a slot="primary" class="product-button product-button-primary" href="/docs/distributions/">
-        Build a distribution
+        <span class="cta-btn-icon" aria-hidden="true"><UiIcon name="package" size={16} /></span>
+        <span>Build a distribution</span>
       </a>
     </ClosingCta>
   </div>

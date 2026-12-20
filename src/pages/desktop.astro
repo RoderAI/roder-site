@@ -2,6 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import DesktopWorkflows from "../components/DesktopWorkflows.astro";
 import ClosingCta from "../components/ClosingCta.astro";
+import UiIcon from "../components/ui/UiIcon.astro";
+import { CLI_INSTALL_OPTIONS } from "../data/installMethods";
 import "../styles/product.css";
 import "../styles/roder-desktop.css";
 import "../styles/desktop-product.css";
@@ -105,7 +107,7 @@ const providers = [
           </p>
           <div class="product-actions desktop-hero-actions">
             <a
-              class="product-button product-button-primary"
+              class="product-button product-button-primary download-button"
               id="desktop-primary-download"
               data-download
               data-download-surface="hero"
@@ -116,7 +118,9 @@ const providers = [
               href={defaultPrimary.href}
               rel="noopener noreferrer"
             >
-              {defaultPrimary.label}
+              <span class="cta-btn-icon" data-desktop-icon="mac"><UiIcon name="apple" size={16} /></span>
+              <span class="cta-btn-icon" data-desktop-icon="windows" hidden><UiIcon name="windows" size={14} /></span>
+              <span data-download-label>{defaultPrimary.label}</span>
             </a>
             <a class="product-text-link" id="desktop-alt-platform" href="#download">Also for Windows</a>
             <a class="product-text-link" href="/docs/desktop/">Read the guide</a>
@@ -299,21 +303,20 @@ const providers = [
       headingId="desktop-final-heading"
       heading="Bring a project. Stay with the work."
       lead="Start a thread, choose any model provider, and keep diffs, terminal, and browser tools beside your code. Roder Desktop embeds the full extension bundle."
-      secondaryAction={{ href: "/docs/desktop/", label: "Read the Desktop guide" }}
+      secondaryAction={{ href: "/docs/desktop/", label: "Read the Desktop guide", icon: "book" }}
       panelTitle="Or run from your terminal"
+      panelIcon="terminal"
       panelLink={{ href: "/cli/", label: "See the CLI →" }}
-      commands={[
-        { command: "npm install -g @roderai/roder", label: "Install the Roder CLI with npm" },
-      ]}
+      installOptions={CLI_INSTALL_OPTIONS}
       links={[
-        { href: "/flash/", label: "Try Roder Flash (fast native client)" },
-        { href: "/docs/cloud-machines/", label: "Connect remote Cloud Machines" },
-        { href: "/extensions/", label: "Explore all included Desktop extensions" },
+        { href: "/flash/", label: "Try Roder Flash (fast native client)", icon: "bolt" },
+        { href: "/docs/cloud-machines/", label: "Connect remote Cloud Machines", icon: "cloud" },
+        { href: "/extensions/", label: "Explore all included Desktop extensions", icon: "grid" },
       ]}
     >
       <a
         slot="primary"
-        class="product-button product-button-primary"
+        class="product-button product-button-primary download-button"
         id="desktop-final-download"
         data-download
         data-download-surface="final_cta"
@@ -324,7 +327,9 @@ const providers = [
         href={defaultPrimary.href}
         rel="noopener noreferrer"
       >
-        {defaultPrimary.label}
+        <span class="cta-btn-icon" data-desktop-icon="mac"><UiIcon name="apple" size={16} /></span>
+        <span class="cta-btn-icon" data-desktop-icon="windows" hidden><UiIcon name="windows" size={14} /></span>
+        <span data-download-label>{defaultPrimary.label}</span>
       </a>
     </ClosingCta>
   </div>
@@ -349,16 +354,18 @@ const providers = [
     };
 
     const applyPrimaryDownload = (anchor: HTMLAnchorElement, platform: "mac" | "windows" | "other") => {
-      const href =
-        platform === "windows"
-          ? anchor.dataset.windowsHref
-          : anchor.dataset.macHref;
-      const label =
-        platform === "windows"
-          ? anchor.dataset.windowsLabel
-          : anchor.dataset.macLabel;
+      const isWindows = platform === "windows";
+      const href = isWindows ? anchor.dataset.windowsHref : anchor.dataset.macHref;
+      const label = isWindows ? anchor.dataset.windowsLabel : anchor.dataset.macLabel;
       if (href) anchor.href = href;
-      if (label) anchor.textContent = label;
+      const labelEl = anchor.querySelector("[data-download-label]");
+      if (label) {
+        if (labelEl) labelEl.textContent = label;
+        else anchor.textContent = label;
+      }
+      anchor.querySelectorAll<HTMLElement>("[data-desktop-icon]").forEach((icon) => {
+        icon.hidden = icon.dataset.desktopIcon !== (isWindows ? "windows" : "mac");
+      });
     };
 
     const platform = detectPlatform(navigator.userAgent);

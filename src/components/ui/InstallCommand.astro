@@ -1,25 +1,110 @@
 ---
 /**
- * Selectable command with a copy button.
- * Props: command (required), label (optional accessible name for the field).
- * Classes: .install-command, .install-command-text, .install-command-copy
- * Custom properties (override on a parent/instance): --install-bg, --install-fg, --install-border
+ * Selectable command with a copy button and optional package-manager dropdown.
+ * Props:
+ *   - command: static command string (used when options is omitted)
+ *   - label: optional accessible name
+ *   - options: optional list of install methods (npm, Homebrew, curl, npx, etc.)
+ *   - defaultOptionId: initial option id when options is provided
  */
+import UiIcon from "./UiIcon.astro";
+import type { InstallOption } from "../../data/installMethods";
+
 export interface Props {
-  command: string;
+  command?: string;
   label?: string;
+  options?: InstallOption[];
+  defaultOptionId?: string;
 }
-const { command, label } = Astro.props;
+
+const { command = "", label, options, defaultOptionId } = Astro.props;
+const hasOptions = Array.isArray(options) && options.length > 1;
+const activeOption = hasOptions
+  ? (options.find((opt) => opt.id === defaultOptionId) ?? options[0])
+  : undefined;
+const initialCommand = activeOption ? activeOption.command : command;
+const initialLabel = label ?? (activeOption ? `Install with ${activeOption.label}` : "Command");
 ---
 
-<div class="install-command" data-install-command>
-  <code class="install-command-text" tabindex="0" role="group" aria-label={label ?? "Command"}>{command}</code>
+<div
+  class:list={["install-command", { "install-command--has-methods": hasOptions }]}
+  data-install-command
+  data-install-picker={hasOptions ? "true" : undefined}
+>
+  {hasOptions && activeOption && (
+    <div class="install-method">
+      <button
+        type="button"
+        class="install-method-trigger"
+        aria-haspopup="listbox"
+        aria-expanded="false"
+        aria-label={`Install method: ${activeOption.label}. Change method`}
+        data-method-trigger
+      >
+        {options.map((opt) => (
+          <span
+            class="install-method-icon"
+            data-method-icon={opt.id}
+            hidden={opt.id !== activeOption.id}
+          >
+            <UiIcon name={opt.icon} size={15} />
+          </span>
+        ))}
+        <span class="install-method-label" data-method-label>{activeOption.shortLabel}</span>
+        <UiIcon name="chevron" size={13} class="install-method-chevron" />
+      </button>
+
+      <div class="install-method-menu" role="listbox" aria-label="Install method" data-method-menu hidden>
+        {options.map((opt) => {
+          const isSelected = opt.id === activeOption.id;
+          return (
+            <button
+              type="button"
+              role="option"
+              class="install-method-option"
+              aria-selected={isSelected ? "true" : "false"}
+              data-method-option={opt.id}
+              data-option-command={opt.command}
+              data-option-short={opt.shortLabel}
+              data-option-label={opt.label}
+            >
+              <span class="install-method-option-icon">
+                <UiIcon name={opt.icon} size={15} />
+              </span>
+              <span class="install-method-option-text">
+                <strong>{opt.label}</strong>
+                <small>{opt.hint}</small>
+              </span>
+              <span class="install-method-option-check" aria-hidden="true">
+                <UiIcon name="check" size={14} />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  )}
+
+  <code
+    class="install-command-text"
+    tabindex="0"
+    role="group"
+    aria-label={initialLabel}
+    data-install-text
+  >{initialCommand}</code>
+
   <button
     class="install-command-copy"
     type="button"
-    aria-label={label ? `Copy: ${label}` : `Copy command: ${command}`}
-    data-copy-command={command}
+    aria-label={`Copy command: ${initialCommand}`}
+    data-copy-command={initialCommand}
   >
+    <span class="install-copy-icon install-copy-icon--copy" aria-hidden="true">
+      <UiIcon name="copy" size={14} />
+    </span>
+    <span class="install-copy-icon install-copy-icon--check" aria-hidden="true">
+      <UiIcon name="check" size={14} />
+    </span>
     <span data-copy-label aria-hidden="true">Copy</span>
     <span class="install-command-live" role="status" aria-live="polite" data-copy-status></span>
   </button>
@@ -27,10 +112,115 @@ const { command, label } = Astro.props;
 
 <script is:inline>
   (() => {
+    const STORAGE_KEY = "roder_install_method";
+
+    const applyMethodToPicker = (picker, methodId) => {
+      const option = picker.querySelector(`[data-method-option="${CSS.escape(methodId)}"]`);
+      if (!option) return false;
+      const command = option.getAttribute("data-option-command") || "";
+      const shortLabel = option.getAttribute("data-option-short") || methodId;
+      const fullLabel = option.getAttribute("data-option-label") || shortLabel;
+
+      const textEl = picker.querySelector("[data-install-text]");
+      if (textEl) {
+        textEl.textContent = command;
+        textEl.setAttribute("aria-label", `Install with ${fullLabel}`);
+      }
+
+      const copyBtn = picker.querySelector("[data-copy-command]");
+      if (copyBtn) {
+        copyBtn.setAttribute("data-copy-command", command);
+        copyBtn.setAttribute("aria-label", `Copy command: ${command}`);
+      }
+
+      const trigger = picker.querySelector("[data-method-trigger]");
+      if (trigger) {
+        trigger.setAttribute("aria-label", `Install method: ${fullLabel}. Change method`);
+      }
+
+      const labelEl = picker.querySelector("[data-method-label]");
+      if (labelEl) labelEl.textContent = shortLabel;
+
+      picker.querySelectorAll("[data-method-icon]").forEach((el) => {
+        el.hidden = el.getAttribute("data-method-icon") !== methodId;
+      });
+
+      picker.querySelectorAll("[data-method-option]").forEach((el) => {
+        el.setAttribute(
+          "aria-selected",
+          el.getAttribute("data-method-option") === methodId ? "true" : "false",
+        );
+      });
+
+      return true;
+    };
+
+    const closeAllMenus = (exceptPicker) => {
+      document.querySelectorAll("[data-install-picker]").forEach((picker) => {
+        if (exceptPicker && picker === exceptPicker) return;
+        const menu = picker.querySelector("[data-method-menu]");
+        const trigger = picker.querySelector("[data-method-trigger]");
+        if (menu) menu.hidden = true;
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+        picker.classList.remove("is-menu-open");
+      });
+    };
+
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        document.querySelectorAll("[data-install-picker]").forEach((picker) => {
+          applyMethodToPicker(picker, saved);
+        });
+      }
+    } catch {}
+
     if (window.__installCommandBound) return;
     window.__installCommandBound = true;
+
     document.addEventListener("click", async (event) => {
-      const button = event.target instanceof Element ? event.target.closest("[data-copy-command]") : null;
+      const target = event.target instanceof Element ? event.target : null;
+
+      // 1. Toggle install method dropdown
+      const trigger = target ? target.closest("[data-method-trigger]") : null;
+      if (trigger) {
+        const picker = trigger.closest("[data-install-picker]");
+        const menu = picker ? picker.querySelector("[data-method-menu]") : null;
+        if (!picker || !menu) return;
+        const willOpen = menu.hidden;
+        closeAllMenus(picker);
+        menu.hidden = !willOpen;
+        trigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        picker.classList.toggle("is-menu-open", willOpen);
+        return;
+      }
+
+      // 2. Select an install method option
+      const option = target ? target.closest("[data-method-option]") : null;
+      if (option) {
+        const picker = option.closest("[data-install-picker]");
+        const methodId = option.getAttribute("data-method-option");
+        if (methodId) {
+          document.querySelectorAll("[data-install-picker]").forEach((p) => {
+            applyMethodToPicker(p, methodId);
+          });
+          try {
+            window.localStorage.setItem(STORAGE_KEY, methodId);
+          } catch {}
+        }
+        closeAllMenus();
+        const pickerTrigger = picker ? picker.querySelector("[data-method-trigger]") : null;
+        if (pickerTrigger instanceof HTMLElement) pickerTrigger.focus();
+        return;
+      }
+
+      // 3. Close any open dropdown when clicking elsewhere
+      if (!target || !target.closest("[data-install-picker]")) {
+        closeAllMenus();
+      }
+
+      // 4. Copy command button
+      const button = target ? target.closest("[data-copy-command]") : null;
       if (!button) return;
       const text = button.getAttribute("data-copy-command") || "";
       const labelEl = button.querySelector("[data-copy-label]");
@@ -60,6 +250,33 @@ const { command, label } = Astro.props;
         if (status) status.textContent = "";
         button.removeAttribute("data-copied");
       }, 1500);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (event.key === "Escape") {
+        const openPicker = document.querySelector("[data-install-picker].is-menu-open");
+        if (!openPicker) return;
+        closeAllMenus();
+        const trigger = openPicker.querySelector("[data-method-trigger]");
+        if (trigger instanceof HTMLElement) trigger.focus();
+        return;
+      }
+
+      if ((event.key === "ArrowDown" || event.key === "ArrowUp") && target) {
+        const picker = target.closest("[data-install-picker].is-menu-open");
+        if (!picker) return;
+        const options = Array.from(picker.querySelectorAll("[data-method-option]"));
+        if (!options.length) return;
+        event.preventDefault();
+        const currentIndex = options.indexOf(document.activeElement);
+        const nextIndex =
+          currentIndex === -1
+            ? 0
+            : (currentIndex + (event.key === "ArrowDown" ? 1 : -1) + options.length) % options.length;
+        const nextEl = options[nextIndex];
+        if (nextEl instanceof HTMLElement) nextEl.focus();
+      }
     });
   })();
 </script>

@@ -7,10 +7,9 @@ import InstallCommand from "../components/ui/InstallCommand.astro";
 import ClosingCta from "../components/ClosingCta.astro";
 import ProofBoard from "../components/home/ProofBoard.astro";
 import { TERMINAL_BENCH_HEADLINE as score } from "../data/terminalBench";
+import { CLI_INSTALL_OPTIONS } from "../data/installMethods";
 import "../styles/product.css";
 import "../styles/home-product.css";
-
-const INSTALL = "npm install -g @roderai/roder";
 
 const workflows = [
   {
@@ -131,7 +130,7 @@ const choices = [
     <section class="product-container home-section">
       <h2>From the benchmark to your repo</h2>
       <p>Open a project in Desktop or run <code>roder</code> in your terminal. Ask it to reproduce a bug, make a patch, and run the tests. Review the diff before you commit.</p>
-      <InstallCommand command={INSTALL} label="Install the Roder CLI with npm" />
+      <InstallCommand options={CLI_INSTALL_OPTIONS} />
       <figure class="home-shot home-hero-shot">
         <img
           class="home-hero-wide"
@@ -251,17 +250,15 @@ const choices = [
       heading="Try Roder on a real repository"
       lead="Download Desktop or Flash for a native workspace, or install the CLI to work right inside your terminal with your own model provider."
       note="MIT-licensed open source · macOS, Linux & Windows · Bring your own API key or subscription"
-      secondaryAction={{ href: "/flash/", label: "Explore Roder Flash" }}
+      secondaryAction={{ href: "/flash/", label: "Explore Roder Flash", icon: "bolt" }}
       panelTitle="Start from your terminal"
+      panelIcon="terminal"
       panelLink={{ href: "/docs/install/", label: "Install guide →" }}
-      commands={[
-        { command: INSTALL, label: "Install the Roder CLI with npm" },
-        { command: "npx --yes @roderai/roder", label: "Try Roder without installing globally" },
-      ]}
+      installOptions={CLI_INSTALL_OPTIONS}
       links={[
-        { href: "/docs/architecture/", label: "How Roder works" },
-        { href: "/extensions/", label: "Browse 71 built-in & opt-in plugins" },
-        { href: "/docs/distributions/", label: "Build a custom distribution" },
+        { href: "/docs/architecture/", label: "How Roder works", icon: "layers" },
+        { href: "/extensions/", label: "Browse 71 built-in & opt-in plugins", icon: "grid" },
+        { href: "/docs/distributions/", label: "Build a custom distribution", icon: "package" },
       ]}
     >
       <DownloadButton slot="primary" surface="home_final" />

@@ -4,8 +4,8 @@
 .cli-hero { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .cli-hero-copy { margin-bottom: clamp(2rem, 4vw, 3rem); }
 .cli-hero-copy h1 { max-width: 20ch; }
-.cli-hero-install { margin-top: 1.8rem; max-width: 40rem; }
-.cli-hero-install .install-command-text { font-size: 1rem; padding-block: 0.85rem; }
+.cli-hero-install { margin-top: 1.8rem; max-width: 44rem; }
+.cli-hero-install .install-command-text { font-size: 0.92rem; padding-block: 0.82rem; }
 .cli-hero-install-note { margin: 0.7rem 0 0; color: var(--product-muted); font-size: 0.9rem; line-height: 1.6; }
 .cli-hero-install-note code, .cli-product-links code, .cli-hero-shot figcaption code { font-size: 0.85em; }
 .cli-hero-install-note a { color: var(--product-ink); text-decoration: underline; text-underline-offset: 0.22em; margin-left: 0.4rem; }

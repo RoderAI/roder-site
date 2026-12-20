@@ -1,5 +1,7 @@
 ---
 import InstallCommand from "./ui/InstallCommand.astro";
+import UiIcon, { type UiIconName } from "./ui/UiIcon.astro";
+import type { InstallOption } from "../data/installMethods";
 import "../styles/cta.css";
 
 export interface CtaCommand {
@@ -10,6 +12,7 @@ export interface CtaCommand {
 export interface CtaLink {
   href: string;
   label: string;
+  icon?: UiIconName;
   external?: boolean;
 }
 
@@ -18,9 +21,11 @@ export interface Props {
   heading: string;
   lead: string;
   note?: string;
-  secondaryAction?: { href: string; label: string };
+  secondaryAction?: { href: string; label: string; icon?: UiIconName };
   panelTitle?: string;
+  panelIcon?: UiIconName;
   panelLink?: { href: string; label: string };
+  installOptions?: InstallOption[];
   commands?: CtaCommand[];
   links?: CtaLink[];
 }
@@ -32,10 +37,18 @@ const {
   note,
   secondaryAction,
   panelTitle = "Start from your terminal",
+  panelIcon = "terminal",
   panelLink = { href: "/docs/install/", label: "Install guide →" },
-  commands = [{ command: "npm install -g @roderai/roder", label: "Install the Roder CLI with npm" }],
+  installOptions,
+  commands = [],
   links = [],
 } = Astro.props;
+
+const hasInstallOptions = Array.isArray(installOptions) && installOptions.length > 1;
+const fallbackCommands =
+  !hasInstallOptions && commands.length === 0
+    ? [{ command: "npm install -g @roderai/roder", label: "Install the Roder CLI with npm" }]
+    : commands;
 ---
 
 <section class="closing-cta-section" aria-labelledby={headingId}>
@@ -48,7 +61,12 @@ const {
           <slot name="primary" />
           {secondaryAction && (
             <a class="closing-cta-secondary" href={secondaryAction.href}>
-              {secondaryAction.label}
+              {secondaryAction.icon && (
+                <span class="cta-btn-icon" aria-hidden="true">
+                  <UiIcon name={secondaryAction.icon} size={15} />
+                </span>
+              )}
+              <span>{secondaryAction.label}</span>
             </a>
           )}
         </div>
@@ -58,7 +76,12 @@ const {
 
       <div class="closing-cta-panel">
         <div class="closing-cta-panel-head">
-          <p class="closing-cta-panel-title">{panelTitle}</p>
+          <p class="closing-cta-panel-title">
+            <span class="closing-cta-panel-icon" aria-hidden="true">
+              <UiIcon name={panelIcon} size={15} />
+            </span>
+            <span>{panelTitle}</span>
+          </p>
           {panelLink && (
             <a class="closing-cta-panel-link" href={panelLink.href}>
               {panelLink.label}
@@ -66,9 +89,10 @@ const {
           )}
         </div>
 
-        {commands.length > 0 && (
+        {(hasInstallOptions || fallbackCommands.length > 0) && (
           <div class="closing-cta-commands">
-            {commands.map((item) => (
+            {hasInstallOptions && <InstallCommand options={installOptions} />}
+            {fallbackCommands.map((item) => (
               <InstallCommand command={item.command} label={item.label} />
             ))}
           </div>
@@ -78,8 +102,17 @@ const {
           <nav class="closing-cta-links" aria-label="Next steps">
             {links.map((item) => (
               <a href={item.href} rel={item.external ? "noopener noreferrer" : undefined}>
-                <span>{item.label}</span>
-                <span aria-hidden="true">{item.external ? "↗" : "→"}</span>
+                <span class="closing-cta-link-main">
+                  {item.icon && (
+                    <span class="closing-cta-link-icon" aria-hidden="true">
+                      <UiIcon name={item.icon} size={15} />
+                    </span>
+                  )}
+                  <span>{item.label}</span>
+                </span>
+                <span class="closing-cta-link-arrow" aria-hidden="true">
+                  {item.external ? "↗" : "→"}
+                </span>
               </a>
             ))}
           </nav>

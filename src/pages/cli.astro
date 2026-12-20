@@ -2,10 +2,11 @@
 import Layout from "../layouts/Layout.astro";
 import InstallCommand from "../components/ui/InstallCommand.astro";
 import ClosingCta from "../components/ClosingCta.astro";
+import UiIcon from "../components/ui/UiIcon.astro";
+import { CLI_INSTALL_OPTIONS } from "../data/installMethods";
 import "../styles/product.css";
 import "../styles/roder-cli.css";
 
-const primaryInstall = "npm install -g @roderai/roder";
 const otherInstalls = [
   {
     title: "Homebrew",
@@ -169,7 +170,7 @@ const providers = [
             thread you can resume or fork.
           </p>
           <div class="cli-hero-install">
-            <InstallCommand command={primaryInstall} label="Install the Roder CLI with npm" />
+            <InstallCommand options={CLI_INSTALL_OPTIONS} />
             <p class="cli-hero-install-note">
               Then run <code>roder auth login codex</code> and <code>roder</code> in your repo.
               <a href="#first-run">First-run steps</a>
@@ -419,21 +420,20 @@ roder media providers`}</code></pre>
       heading="Give your next change a thread."
       lead="Install Roder in seconds, sign in with your provider, and open it in your repository. Start with a question, a failing test, or a diff you want reviewed."
       note="Bundles Linux x64, Linux ARM64 & signed macOS ARM64 binaries · Works with --ignore-scripts"
-      secondaryAction={{ href: "/desktop/", label: "Explore Desktop" }}
+      secondaryAction={{ href: "/desktop/", label: "Explore Desktop", icon: "monitor" }}
       panelTitle="Install or run immediately"
+      panelIcon="terminal"
       panelLink={{ href: "/docs/tui/", label: "Terminal guide →" }}
-      commands={[
-        { command: primaryInstall, label: "Install the Roder CLI with npm" },
-        { command: "npx --yes @roderai/roder", label: "Run Roder once with npx" },
-      ]}
+      installOptions={CLI_INSTALL_OPTIONS}
       links={[
-        { href: "/docs/install/", label: "Full installation & provider setup" },
-        { href: "/docs/distributions/", label: "Customize your build with Cargo features" },
-        { href: "/extensions/", label: "Browse CLI & opt-in plugins" },
+        { href: "/docs/install/", label: "Full installation & provider setup", icon: "book" },
+        { href: "/docs/distributions/", label: "Customize your build with Cargo features", icon: "package" },
+        { href: "/extensions/", label: "Browse CLI & opt-in plugins", icon: "grid" },
       ]}
     >
       <a slot="primary" class="product-button product-button-primary" href="/docs/install/">
-        Read quickstart guide
+        <span class="cta-btn-icon" aria-hidden="true"><UiIcon name="book" size={16} /></span>
+        <span>Read quickstart guide</span>
       </a>
     </ClosingCta>
   </div>
