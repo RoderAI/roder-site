@@ -2,31 +2,250 @@
 .nav-overlay-links a[aria-current="page"],
 .nav-overlay-links a[aria-current="location"] { color: var(--fg); font-weight: 800; }
 
-/* Footer: site map on the same container edges as page content. */
-.site-footer { text-align: left; margin-top: 4rem; padding: 3rem 0 3.5rem; }
-.site-footer .product-footer {
+/* Footer: clean editorial surface aligned to the shared page container. */
+.site-footer {
+  text-align: left;
+  margin-top: 4.5rem;
+  padding: 3.25rem 0 2.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-strong);
+}
+
+.flash-site .site-footer {
+  background: rgba(255, 255, 255, 0.58);
+  border-top: 1px solid rgba(27, 25, 23, 0.1);
+}
+
+.site-footer .product-footer-shell {
   width: min(var(--page-max), calc(100% - 2 * var(--page-gutter)));
   max-width: none;
   margin-inline: auto;
   padding: 0;
+}
+
+.site-footer .product-footer {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.75fr) repeat(4, minmax(0, 1fr));
   gap: 2.5rem 2rem;
   align-items: start;
 }
-.product-footer .product-footer-brand { color: var(--fg); font-family: var(--sans); font-size: 1.2rem; font-weight: 700; letter-spacing: -0.03em; }
-.product-footer .product-footer-about p { color: var(--fg-muted); font-size: 0.88rem; line-height: 1.55; margin: 0.6rem 0 0; max-width: 32ch; }
-.product-footer-col { display: grid; gap: 0.35rem; align-content: start; }
-.product-footer .product-footer-title { margin: 0 0 0.35rem; color: var(--fg); font-size: 0.85rem; font-weight: 600; }
-.product-footer-col a { color: var(--fg-muted); font-size: 0.88rem; padding-block: 0.15rem; }
-.product-footer-col a:hover { color: var(--fg); }
-.product-footer a:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; border-radius: 2px; }
 
-@media (max-width: 820px) {
-  .site-footer .product-footer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .site-footer .product-footer-about { grid-column: 1 / -1; }
+.product-footer-about {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
-@media (max-width: 520px) {
-  .site-footer .product-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .site-footer .product-footer-col:last-child { grid-column: 1 / -1; }
+
+.product-footer .product-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: max-content;
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.product-footer .product-footer-brand img {
+  display: block;
+  border-radius: 6px;
+}
+
+.product-footer .product-footer-about p {
+  color: var(--fg-muted);
+  font-size: 0.885rem;
+  line-height: 1.58;
+  margin: 0;
+  max-width: 34ch;
+}
+
+.product-footer-install {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  max-width: 318px;
+  margin-top: 0.2rem;
+  padding: 0.34rem 0.38rem 0.34rem 0.72rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+}
+
+.product-footer-install code {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--graphite);
+  background: none;
+  border: none;
+  padding: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-footer-copy {
+  appearance: none;
+  flex-shrink: 0;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-strong);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+}
+
+.product-footer-copy:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.product-footer-copy[data-copied="true"] {
+  border-color: rgba(255, 77, 0, 0.45);
+  background: rgba(255, 77, 0, 0.09);
+  color: var(--accent-strong);
+}
+
+.product-footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--fg-dim);
+}
+
+.product-footer-badges a {
+  color: var(--fg-muted);
+  font-weight: 550;
+}
+
+.product-footer-badges a:hover {
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+
+.product-footer-col {
+  display: grid;
+  gap: 0.34rem;
+  align-content: start;
+}
+
+.product-footer .product-footer-title {
+  margin: 0 0 0.4rem;
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.product-footer-col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: max-content;
+  color: var(--fg-muted);
+  font-size: 0.87rem;
+  line-height: 1.45;
+  padding-block: 0.14rem;
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.product-footer-col a:hover {
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+
+.product-footer-ext {
+  font-family: var(--mono);
+  font-size: 0.74em;
+  color: var(--fg-dim);
+  transition: transform 120ms ease, color 120ms ease;
+}
+
+.product-footer-col a:hover .product-footer-ext {
+  color: var(--accent-strong);
+  transform: translate(1px, -1px);
+}
+
+.product-footer-bottom {
+  margin-top: 2.6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.product-footer-legal {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--fg-dim);
+}
+
+.product-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.15rem;
+  font-size: 0.8rem;
+}
+
+.product-footer-meta a {
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.product-footer-meta a:hover {
+  color: var(--accent-strong);
+}
+
+.site-footer a:focus-visible,
+.site-footer button:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (max-width: 980px) {
+  .site-footer .product-footer {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.2rem 1.5rem;
+  }
+
+  .site-footer .product-footer-about {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer {
+    padding: 2.5rem 0 2rem;
+  }
+
+  .site-footer .product-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.9rem 1.25rem;
+  }
+
+  .product-footer-install {
+    max-width: 100%;
+  }
+
+  .product-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
