@@ -8,6 +8,7 @@ import "../styles/nav.css";
 import "../styles/product-navigation.css";
 import "../styles/ui.css";
 import PostHog from "../components/posthog.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import { buildSeo, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, SITE_NAME, type SeoType } from "../lib/seo";
 
 export interface Props {
@@ -64,38 +65,6 @@ const navItems = [
   { href: "/changelog/", label: "Changelog" },
 ];
 const GITHUB_URL = "https://github.com/RoderAI/roder";
-const footerColumns = [
-  {
-    title: "Product",
-    links: [
-      { href: "/flash/", label: "Flash" },
-      { href: "/desktop/", label: "Desktop" },
-      { href: "/cli/", label: "CLI" },
-      { href: "/harness/", label: "Harness" },
-      { href: "/extensions/", label: "Extensions" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { href: "/docs/", label: "Docs" },
-      { href: "/benchmarks/", label: "Benchmarks" },
-      { href: "/blog/", label: "Engineering blog" },
-      { href: "/changelog/", label: "Changelog" },
-      { href: "/docs/architecture/", label: "Architecture" },
-      { href: "/mission/", label: "Design principles" },
-    ],
-  },
-  {
-    title: "Project",
-    links: [
-      { href: GITHUB_URL, label: "GitHub", external: true },
-      { href: "/contact/", label: "Contact" },
-      { href: "/privacy/", label: "Flash privacy" },
-      { href: `${GITHUB_URL}/blob/master/LICENCE`, label: "MIT license", external: true },
-    ],
-  },
-];
 const navCurrent = (href: string) =>
   Astro.url.pathname === href
     ? "page"
@@ -188,22 +157,7 @@ const navCurrent = (href: string) =>
     <main>
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="product-container product-footer">
-        <div class="product-footer-about">
-          <a class="product-footer-brand" href="/">Roder</a>
-          <p>The open coding-agent harness. Desktop and terminal clients, built on Rust.</p>
-        </div>
-        {footerColumns.map((column) => (
-          <nav class="product-footer-col" aria-label={column.title}>
-            <p class="product-footer-title">{column.title}</p>
-            {column.links.map((item) => (
-              <a href={item.href} rel={item.external ? "noopener noreferrer" : undefined}>{item.label}</a>
-            ))}
-          </nav>
-        ))}
-      </div>
-    </footer>
+    <SiteFooter />
     <script is:inline>
       const header = document.querySelector("[data-site-header]");
       const toggle = document.querySelector("[data-nav-toggle]");

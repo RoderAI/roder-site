@@ -1,0 +1,136 @@
+---
+const GITHUB_URL = "https://github.com/RoderAI/roder";
+
+const footerColumns = [
+  {
+    title: "Product",
+    links: [
+      { href: "/flash/", label: "Flash" },
+      { href: "/desktop/", label: "Desktop" },
+      { href: "/cli/", label: "CLI" },
+      { href: "/harness/", label: "Harness" },
+      { href: "/extensions/", label: "Plugin directory" },
+    ],
+  },
+  {
+    title: "Documentation",
+    links: [
+      { href: "/docs/", label: "Overview" },
+      { href: "/docs/architecture/", label: "How Roder works" },
+      { href: "/docs/install/", label: "Install & run" },
+      { href: "/docs/distributions/", label: "Distributions" },
+      { href: "/docs/extensibility/", label: "Extension model" },
+      { href: "/docs/app-server/", label: "App server" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { href: "/benchmarks/", label: "Benchmarks" },
+      { href: "/blog/", label: "Engineering blog" },
+      { href: "/changelog/", label: "CLI changelog" },
+      { href: "/flash/changelog/", label: "Flash changelog" },
+      { href: "/desktop/changelog/", label: "Desktop changelog" },
+      { href: "/mission/", label: "Design principles" },
+    ],
+  },
+  {
+    title: "Project",
+    links: [
+      { href: GITHUB_URL, label: "GitHub", external: true },
+      { href: "/contact/", label: "Contact" },
+      { href: "/privacy/", label: "Flash privacy" },
+      { href: `${GITHUB_URL}/blob/master/LICENCE`, label: "MIT license", external: true },
+      { href: "/llms.txt", label: "llms.txt" },
+      { href: "/blog/rss.xml", label: "RSS feed" },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="product-container product-footer-shell">
+    <div class="product-footer">
+      <div class="product-footer-about">
+        <a class="product-footer-brand" href="/">
+          <img src="/favicon.svg" width="26" height="26" alt="" />
+          <span>Roder</span>
+        </a>
+        <p>
+          The open-source Rust coding-agent runtime. Desktop, Flash, and terminal
+          clients built on one extensible harness.
+        </p>
+        <div class="product-footer-install" data-footer-install>
+          <code>npm install -g @roderai/roder</code>
+          <button
+            type="button"
+            class="product-footer-copy"
+            data-footer-copy="npm install -g @roderai/roder"
+            aria-label="Copy CLI install command"
+          >
+            Copy
+          </button>
+        </div>
+        <div class="product-footer-badges" aria-label="Project metadata">
+          <span>MIT licensed</span>
+          <span aria-hidden="true">·</span>
+          <span>Built in Rust</span>
+          <span aria-hidden="true">·</span>
+          <a href={GITHUB_URL} rel="noopener noreferrer">Open source ↗</a>
+        </div>
+      </div>
+
+      {footerColumns.map((column) => (
+        <nav class="product-footer-col" aria-label={column.title}>
+          <p class="product-footer-title">{column.title}</p>
+          {column.links.map((item) => (
+            <a
+              href={item.href}
+              rel={item.external ? "noopener noreferrer" : undefined}
+              class={item.external ? "is-external" : undefined}
+            >
+              <span>{item.label}</span>
+              {item.external && <span class="product-footer-ext" aria-hidden="true">↗</span>}
+            </a>
+          ))}
+        </nav>
+      ))}
+    </div>
+
+    <div class="product-footer-bottom">
+      <p class="product-footer-legal">
+        © {new Date().getFullYear()} Roder · Built by Composal · Open source under the MIT License
+      </p>
+      <div class="product-footer-meta">
+        <a href="/privacy/">Privacy</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (() => {
+    const btn = document.querySelector("[data-footer-copy]");
+    if (!(btn instanceof HTMLButtonElement)) return;
+    btn.addEventListener("click", async () => {
+      const cmd = btn.getAttribute("data-footer-copy") || "";
+      try {
+        await navigator.clipboard.writeText(cmd);
+        btn.textContent = "Copied";
+        btn.dataset.copied = "true";
+        window.setTimeout(() => {
+          btn.textContent = "Copy";
+          delete btn.dataset.copied;
+        }, 1600);
+      } catch {
+        btn.textContent = "Error";
+        window.setTimeout(() => {
+          btn.textContent = "Copy";
+        }, 1600);
+      }
+    });
+  })();
+</script>
