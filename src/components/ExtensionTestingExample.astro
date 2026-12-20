@@ -1,10 +1,7 @@
-<h2>Testing an extension</h2>
-<p>
-  Extension tests should prove both sides of the contract: the manifest says what the
-  extension installs, and the installed implementation behaves through the shared traits.
-</p>
+---
+import DocCode from "./docs/DocCode.astro";
 
-<pre><code>{`#[test]
+const testCode = `#[test]
 fn issue_lookup_manifest_matches_installed_tool_provider() {
     let mut builder = ExtensionRegistryBuilder::new();
     builder.install(IssueLookupExtension::for_test()).unwrap();
@@ -20,4 +17,18 @@ fn issue_lookup_manifest_matches_installed_tool_provider() {
     }
 
     assert!(tools.get("search_issues").is_some());
-}`}</code></pre>
+}`;
+---
+
+<h2>Testing an extension</h2>
+<p>
+  Extension tests should prove both sides of the contract: the manifest matches what the extension
+  installs, and the installed implementation works through the shared <code>roder-api</code> traits.
+</p>
+
+<DocCode
+  code={testCode}
+  lang="rust"
+  title="tests/contract.rs"
+  caption="Testing through ExtensionRegistryBuilder catches manifest/service mismatches and tool-spec collisions in milliseconds."
+/>

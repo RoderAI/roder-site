@@ -2,32 +2,32 @@
 import ArrowDefs from "./ArrowDefs.astro";
 ---
 
-<svg class="dg" viewBox="0 0 880 420" role="img" aria-labelledby="dg-distributions-title">
+<svg class="dg" viewBox="0 0 880 426" role="img" aria-labelledby="dg-distributions-title">
   <title id="dg-distributions-title">
-    Cargo feature sets nest: every build contains a core set, base adds the default providers and tools, and full turns on every extension. Release binaries, Desktop, roder-configure crates, remote-roder, and roder-hosted each pick a set.
+    Cargo feature sets nest: every build contains a core set, base adds the default providers, Docker runner, cua, images, and speech, and full turns on every extension. Release binaries, Desktop, roder-configure crates, remote-roder, and roder-hosted each pick a set.
   </title>
   <ArrowDefs />
 
-  <rect class="dg-box--muted" x="30" y="30" width="470" height="370" rx="8"></rect>
-  <text class="dg-title" x="48" y="54">full</text>
-  <text class="dg-mono" x="100" y="54">--features full</text>
-  <text class="dg-sub" x="48" y="338">+ vertex, fireworks, cursor, deepseek, antigravity, ...</text>
-  <text class="dg-sub" x="48" y="358">+ memory, chrome, webwright, zerolang, images, speech</text>
-  <text class="dg-sub" x="48" y="378">+ hosted runners, MySQL / PostgreSQL sessions</text>
+  <rect class="dg-box--muted" x="30" y="28" width="470" height="378" rx="8"></rect>
+  <text class="dg-title" x="48" y="52">full</text>
+  <text class="dg-mono" x="100" y="52">--features full</text>
+  <text class="dg-sub" x="48" y="346">+ vertex, fireworks, cursor, deepseek, hopper, antigravity</text>
+  <text class="dg-sub" x="48" y="366">+ memory, honcho, knowledge, embeddings, chrome, webwright, jev</text>
+  <text class="dg-sub" x="48" y="386">+ hosted runners (blaxel, sprites, e2b, ...), MySQL &amp; Postgres</text>
 
-  <rect class="dg-box--accent" x="50" y="70" width="430" height="246" rx="8"></rect>
-  <text class="dg-title" x="68" y="94">base (default)</text>
-  <text class="dg-sub" x="68" y="116">Anthropic, Claude Code provider, Gemini, xAI,</text>
-  <text class="dg-sub" x="68" y="134">OpenRouter, roder.cloud, Docker runner, cua</text>
+  <rect class="dg-box--accent" x="50" y="68" width="430" height="254" rx="8"></rect>
+  <text class="dg-title" x="68" y="92">base (default CLI release)</text>
+  <text class="dg-sub" x="68" y="114">Anthropic, Amazon Bedrock, Claude Code provider, Gemini,</text>
+  <text class="dg-sub" x="68" y="132">xAI, OpenRouter, roder.cloud, Docker runner, cua, images &amp; speech</text>
 
-  <rect class="dg-box" x="70" y="152" width="390" height="146" rx="8"></rect>
-  <text class="dg-label" x="88" y="180">Every build</text>
-  <text class="dg-mono" x="190" y="180">--no-default-features</text>
-  <text class="dg-sub" x="88" y="206">OpenAI Responses, OpenAI-compatible providers,</text>
-  <text class="dg-sub" x="88" y="224">MCP, git, plan mode, subagents, task ledger,</text>
-  <text class="dg-sub" x="88" y="242">process tasks, JSONL sessions, Tavily search,</text>
-  <text class="dg-sub" x="88" y="260">local runner, notifications, GitHub review,</text>
-  <text class="dg-sub" x="88" y="278">Codex and Claude Code agent backends</text>
+  <rect class="dg-box" x="70" y="150" width="390" height="154" rx="8"></rect>
+  <text class="dg-label" x="88" y="178">Every build</text>
+  <text class="dg-mono" x="190" y="178">--no-default-features</text>
+  <text class="dg-sub" x="88" y="204">OpenAI Responses, OpenAI-compatible providers,</text>
+  <text class="dg-sub" x="88" y="222">MCP, git, fork-rift, subagents, task ledger, verification,</text>
+  <text class="dg-sub" x="88" y="240">process tasks, process-host, JSONL sessions, Tavily search,</text>
+  <text class="dg-sub" x="88" y="258">local runner, inference router, notifications, GitHub review,</text>
+  <text class="dg-sub" x="88" y="276">Codex, Claude Code, and Pi agent backends</text>
 
   <text class="dg-title" x="560" y="24">Shipped artifacts</text>
 

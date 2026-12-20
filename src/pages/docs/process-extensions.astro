@@ -1,23 +1,10 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
----
+import DocFigure from "../../components/DocFigure.astro";
+import DocCode from "../../components/docs/DocCode.astro";
+import ProcessExtensionBridgeDiagram from "../../components/diagrams/ProcessExtensionBridgeDiagram.astro";
 
-<DocsLayout
-  title="Process extensions"
-  eyebrow="Architecture"
-  description="Run non-Rust extensions as child processes behind the normal registry."
-  prev={{ href: "/docs/extensibility/", title: "Extension model" }}
-  next={{ href: "/extensions/", title: "Extension directory" }}
->
-  <p>
-    Roder can host extensions written in any language. A process extension is a child
-    process that speaks newline-delimited JSON-RPC over stdio, echoes a manifest, and
-    registers ordinary services such as inference engines, event sinks, subagent
-    dispatchers, and task executors.
-  </p>
-
-  <h2>Configuration</h2>
-  <pre><code>{`[[process_extensions]]
+const processExtToml = `[[process_extensions]]
 id = "python-chat-completions"
 enabled = true
 manifest = "examples/non-rust-extensions/python-chat-completions/roder-extension.toml"
@@ -25,26 +12,105 @@ command = "python3"
 args = ["-m", "roder_python_chat_provider"]
 cwd = "examples/non-rust-extensions/python-chat-completions"
 env = { PYTHONUNBUFFERED = "1", PYTHONPATH = "src" }
-startup_timeout_ms = 10000`}</code></pre>
+startup_timeout_ms = 10000`;
+---
 
+<DocsLayout
+  title="Process extensions"
+  eyebrow="Plugins & Extensions"
+  description="Write Roder inference engines, event sinks, task executors, and subagent dispatchers in Python, TypeScript, Go, or any language over stdio JSON-RPC."
+  lead="Want to extend Roder beyond tools without writing Rust? Process extensions run as isolated child processes over newline-delimited JSON-RPC and plug into the exact same ExtensionRegistry as native crates."
+  prev={{ href: "/docs/mcp/", title: "MCP integration" }}
+  next={{ href: "/docs/local-hooks/", title: "Local hooks" }}
+>
+  <DocFigure
+    title="How roder-ext-process-host bridges child processes"
+    tag="Protocol"
+    caption="The process host spawns each configured child with a scrubbed environment, verifies its manifest checksum during extension/initialize, and exposes its services identically to compiled Rust extensions."
+  >
+    <ProcessExtensionBridgeDiagram />
+  </DocFigure>
+
+  <h2>Configuration</h2>
   <p>
-    The environment is explicit and redacted. The host clears the child environment,
-    forwards only configured variables plus <code>PATH</code>, and never prints secrets
-    in manifests, diagnostics, or events.
+    Declare a process extension in <code>~/.roder/config.toml</code> (or bundle it inside a
+    shareable <a href="/docs/skills/#packages">Roder package</a>):
   </p>
 
-  <h2>Protocol shape</h2>
-  <ul>
-    <li><code>extension/initialize</code> validates protocol version, services, capabilities, and manifest checksum.</li>
-    <li><code>inference/streamTurn</code> lets a child stream canonical inference events.</li>
-    <li><code>subagents/dispatch</code> and <code>tasks/execute</code> bridge remote agents and background executors.</li>
-    <li><code>events/handle</code> forwards filtered canonical runtime events to child sinks.</li>
-  </ul>
+  <div class="doc-split">
+    <DocCode code={processExtToml} lang="toml" title="~/.roder/config.toml" />
+    <aside class="doc-notes" aria-label="Process extension config explainer">
+      <p class="doc-notes__heading">Security &amp; isolation</p>
+      <div class="doc-note">
+        <strong>Scrubbed environment</strong>
+        <p>The host clears the child process environment and forwards only <code>env</code> entries plus <code>PATH</code>.</p>
+      </div>
+      <div class="doc-note doc-note--accent">
+        <strong>Manifest checksum</strong>
+        <p>Verified on <code>extension/initialize</code> before any declared services enter the registry.</p>
+      </div>
+      <div class="doc-note">
+        <strong>Package approval</strong>
+        <p>Process extensions inside third-party packages stay disabled until you run <code>roder packages approve &lt;id&gt;</code>.</p>
+      </div>
+    </aside>
+  </div>
 
-  <h2>Current examples</h2>
+  <h2>Stdio JSON-RPC protocol</h2>
   <p>
-    The source tree includes a Python chat-completions provider proof and a TypeScript
-    Cursor SDK agent extension. App-server clients see these services through the same
-    registry metadata as native Rust extensions.
+    Communication uses newline-delimited JSON-RPC 2.0 on <code>stdin</code> / <code>stdout</code>{" "}
+    (keep logs on <code>stderr</code>):
+  </p>
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Direction</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>extension/initialize</code></td>
+          <td>Host → Child</td>
+          <td>Validates protocol version, declared services, capability requests, and manifest checksum.</td>
+        </tr>
+        <tr>
+          <td><code>inference/streamTurn</code></td>
+          <td>Host → Child</td>
+          <td>Streams canonical Roder inference events (text deltas, reasoning, tool calls, usage) from a custom provider.</td>
+        </tr>
+        <tr>
+          <td><code>tasks/execute</code></td>
+          <td>Host → Child</td>
+          <td>Runs long-lived or specialized background tasks behind the <code>TaskExecutor</code> contract.</td>
+        </tr>
+        <tr>
+          <td><code>subagents/dispatch</code></td>
+          <td>Host → Child</td>
+          <td>Bridges external or custom subagent orchestrators into Roder's subagent lifecycle.</td>
+        </tr>
+        <tr>
+          <td><code>events/handle</code></td>
+          <td>Host → Child</td>
+          <td>Forwards filtered canonical <code>RoderEvent</code> envelopes to external telemetry or audit sinks.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Working examples in the repository</h2>
+  <p>
+    The Roder repository includes ready-to-run reference implementations you can copy as a starting
+    point:
+  </p>
+  <ul>
+    <li><strong>Python chat-completions provider:</strong> <code>examples/non-rust-extensions/python-chat-completions</code></li>
+    <li><strong>TypeScript Cursor SDK agent extension:</strong> see <a href="/docs/cursor-sdk-agents/">Cursor SDK agents</a></li>
+  </ul>
+  <p>
+    App-server clients discover process extensions through <code>extensions/list</code> with the
+    exact same manifest and capability metadata as compiled Rust crates.
   </p>
 </DocsLayout>

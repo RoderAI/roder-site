@@ -1,0 +1,116 @@
+---
+// High-level architecture map: Clients -> App Server -> Core Runtime -> Extension Registry -> Pluggable Extensions.
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 880 436" role="img" aria-labelledby="dg-system-overview-title">
+  <title id="dg-system-overview-title">
+    How Roder works: thin clients talk to the app server over JSON-RPC, roder-core runs the canonical turn loop and policy gate, and extensions plug into an immutable ExtensionRegistry through roder-api contracts.
+  </title>
+  <ArrowDefs />
+
+  <!-- Layer 1: Clients -->
+  <text class="dg-title" x="20" y="24">1 · Clients (thin surfaces)</text>
+  <rect class="dg-box" x="20" y="34" width="156" height="50" rx="8"></rect>
+  <text class="dg-label--sm" x="98" y="56" text-anchor="middle">Roder Desktop</text>
+  <text class="dg-sub" x="98" y="73" text-anchor="middle">full build · projects</text>
+
+  <rect class="dg-box" x="191" y="34" width="156" height="50" rx="8"></rect>
+  <text class="dg-label--sm" x="269" y="56" text-anchor="middle">Roder Flash</text>
+  <text class="dg-sub" x="269" y="73" text-anchor="middle">fast native UI</text>
+
+  <rect class="dg-box" x="362" y="34" width="156" height="50" rx="8"></rect>
+  <text class="dg-label--sm" x="440" y="56" text-anchor="middle">Terminal TUI</text>
+  <text class="dg-sub" x="440" y="73" text-anchor="middle">roder CLI</text>
+
+  <rect class="dg-box" x="533" y="34" width="156" height="50" rx="8"></rect>
+  <text class="dg-label--sm" x="611" y="56" text-anchor="middle">ACP Editors</text>
+  <text class="dg-sub" x="611" y="73" text-anchor="middle">roder acp</text>
+
+  <rect class="dg-box" x="704" y="34" width="156" height="50" rx="8"></rect>
+  <text class="dg-label--sm" x="782" y="56" text-anchor="middle">SDK &amp; CI</text>
+  <text class="dg-sub" x="782" y="73" text-anchor="middle">TypeScript · evals</text>
+
+  <path class="dg-arrow" d="M98 84 L98 106"></path>
+  <path class="dg-arrow" d="M269 84 L269 106"></path>
+  <path class="dg-arrow" d="M440 84 L440 106"></path>
+  <path class="dg-arrow" d="M611 84 L611 106"></path>
+  <path class="dg-arrow" d="M782 84 L782 106"></path>
+
+  <!-- Layer 2: Control Plane -->
+  <rect class="dg-box--teal" x="20" y="108" width="840" height="46" rx="8"></rect>
+  <text class="dg-label" x="38" y="131">roder-app-server</text>
+  <text class="dg-mono" x="192" y="131">roder-protocol · JSON-RPC over stdio / WebSocket / mTLS</text>
+  <text class="dg-sub" x="842" y="136" text-anchor="end">threads · turns · approvals · events</text>
+
+  <path class="dg-arrow dg-arrow--teal" d="M440 154 L440 176"></path>
+
+  <!-- Layer 3: Core Runtime -->
+  <rect class="dg-box--dark" x="20" y="178" width="840" height="106" rx="10"></rect>
+  <text class="dg-title dg-on-dark-muted" x="38" y="201">2 · roder-core — Canonical Agent Harness (provider- &amp; UI-agnostic)</text>
+
+  <rect x="36" y="213" width="152" height="56" rx="7" fill="#22272f" stroke="#353d49" stroke-width="1.2"></rect>
+  <text class="dg-label--sm dg-on-dark" x="112" y="236" text-anchor="middle">Turn Loop</text>
+  <text class="dg-sub dg-on-dark-muted" x="112" y="254" text-anchor="middle">lifecycle · cancel</text>
+
+  <rect x="200" y="213" width="152" height="56" rx="7" fill="#22272f" stroke="#353d49" stroke-width="1.2"></rect>
+  <text class="dg-label--sm dg-on-dark" x="276" y="236" text-anchor="middle">Context &amp; Budget</text>
+  <text class="dg-sub dg-on-dark-muted" x="276" y="254" text-anchor="middle">planners · compact</text>
+
+  <rect x="364" y="213" width="152" height="56" rx="7" fill="#22272f" stroke="#353d49" stroke-width="1.2"></rect>
+  <text class="dg-label--sm dg-on-dark" x="440" y="236" text-anchor="middle">Policy &amp; Hooks</text>
+  <text class="dg-sub dg-on-dark-muted" x="440" y="254" text-anchor="middle">modes · PreToolUse</text>
+
+  <rect x="528" y="213" width="152" height="56" rx="7" fill="#22272f" stroke="#353d49" stroke-width="1.2"></rect>
+  <text class="dg-label--sm dg-on-dark" x="604" y="236" text-anchor="middle">Tool Router</text>
+  <text class="dg-sub dg-on-dark-muted" x="604" y="254" text-anchor="middle">scoped · fenced</text>
+
+  <rect x="692" y="213" width="152" height="56" rx="7" fill="#22272f" stroke="#353d49" stroke-width="1.2"></rect>
+  <text class="dg-label--sm dg-on-dark" x="768" y="236" text-anchor="middle">Typed Event Bus</text>
+  <text class="dg-sub dg-on-dark-muted" x="768" y="254" text-anchor="middle">replay · recovery</text>
+
+  <path class="dg-arrow dg-arrow--accent" d="M440 284 L440 304"></path>
+
+  <!-- Layer 4: Contract Seam -->
+  <rect class="dg-box--accent" x="20" y="306" width="840" height="36" rx="8"></rect>
+  <text class="dg-label--sm" x="38" y="329">roder-api · Immutable ExtensionRegistry</text>
+  <text class="dg-mono" x="842" y="328" text-anchor="end">manifests · capability grants · typed service traits</text>
+
+  <path class="dg-arrow" d="M90 342 L90 360"></path>
+  <path class="dg-arrow" d="M230 342 L230 360"></path>
+  <path class="dg-arrow" d="M370 342 L370 360"></path>
+  <path class="dg-arrow" d="M510 342 L510 360"></path>
+  <path class="dg-arrow" d="M650 342 L650 360"></path>
+  <path class="dg-arrow" d="M790 342 L790 360"></path>
+
+  <!-- Layer 5: Pluggable Extensions -->
+  <rect class="dg-box--soft" x="20" y="362" width="132" height="60" rx="8"></rect>
+  <text class="dg-label--sm" x="86" y="385" text-anchor="middle">Providers</text>
+  <text class="dg-sub" x="86" y="402" text-anchor="middle">OpenAI · Claude</text>
+  <text class="dg-sub" x="86" y="416" text-anchor="middle">Bedrock · Gemini</text>
+
+  <rect class="dg-box--soft" x="162" y="362" width="132" height="60" rx="8"></rect>
+  <text class="dg-label--sm" x="228" y="385" text-anchor="middle">Backends</text>
+  <text class="dg-sub" x="228" y="402" text-anchor="middle">Codex · Pi</text>
+  <text class="dg-sub" x="228" y="416" text-anchor="middle">Claude · Agy</text>
+
+  <rect class="dg-box--soft" x="304" y="362" width="132" height="60" rx="8"></rect>
+  <text class="dg-label--sm" x="370" y="385" text-anchor="middle">Tools &amp; MCP</text>
+  <text class="dg-sub" x="370" y="402" text-anchor="middle">Coding · Browser</text>
+  <text class="dg-sub" x="370" y="416" text-anchor="middle">Search · HTTP MCP</text>
+
+  <rect class="dg-box--soft" x="446" y="362" width="132" height="60" rx="8"></rect>
+  <text class="dg-label--sm" x="512" y="385" text-anchor="middle">Memory</text>
+  <text class="dg-sub" x="512" y="402" text-anchor="middle">SQLite · Honcho</text>
+  <text class="dg-sub" x="512" y="416" text-anchor="middle">Knowledge · Embed</text>
+
+  <rect class="dg-box--soft" x="588" y="362" width="132" height="60" rx="8"></rect>
+  <text class="dg-label--sm" x="654" y="385" text-anchor="middle">Stores</text>
+  <text class="dg-sub" x="654" y="402" text-anchor="middle">JSONL · Postgres</text>
+  <text class="dg-sub" x="654" y="416" text-anchor="middle">MySQL · Forks</text>
+
+  <rect class="dg-box--soft" x="730" y="362" width="130" height="60" rx="8"></rect>
+  <text class="dg-label--sm" x="795" y="385" text-anchor="middle">Runners</text>
+  <text class="dg-sub" x="795" y="402" text-anchor="middle">Local · Docker</text>
+  <text class="dg-sub" x="795" y="416" text-anchor="middle">Blaxel · Sprites</text>
+</svg>

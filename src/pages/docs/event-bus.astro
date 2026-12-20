@@ -1,57 +1,83 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocFigure from "../../components/DocFigure.astro";
+import EventSessionFlowDiagram from "../../components/diagrams/EventSessionFlowDiagram.astro";
 ---
 
 <DocsLayout
   title="Events & replay"
-  eyebrow="Architecture"
-  description="The typed event stream that makes Roder observable, replayable, and usable by clients."
-  prev={{ href: "/docs/extensibility/", title: "Extension model" }}
+  eyebrow="State & Observability"
+  description="How Roder's typed RoderEvent stream powers live clients, telemetry sinks, evaluation scoring, and deterministic replay."
+  lead="Every meaningful transition inside roder-core becomes a typed RoderEvent wrapped in an EventEnvelope. Clients, session stores, eval scorers, and telemetry exporters all consume this single canonical stream."
+  prev={{ href: "/docs/speech/", title: "Speech & transcription" }}
   next={{ href: "/docs/sessions/", title: "Sessions & state" }}
 >
-  <p>
-    Roder represents meaningful runtime transitions as <code>RoderEvent</code> values in
-    <code>roder-api</code>. Events are wrapped in an <code>EventEnvelope</code> with source,
-    timestamp, thread id, turn id, and stable event identity.
-  </p>
+  <DocFigure
+    title="How canonical events fan out"
+    tag="Observability"
+    caption="roder-core emits one ordered stream of EventEnvelope<RoderEvent> values. Live clients, EventSink extensions, and durable thread stores all observe the same data without reaching into runtime internals."
+  >
+    <EventSessionFlowDiagram />
+  </DocFigure>
 
   <h2>What flows through the stream</h2>
-  <ul>
-    <li>Runtime and extension registration events.</li>
-    <li>Session creation, session load, turn start, turn completion, and cancellation.</li>
-    <li>Context assembly, inference start, and provider inference events.</li>
-    <li>Tool call requested, started, completed, and failed events.</li>
-    <li>Local hook diagnostics for matched handlers, skipped prompt/agent hooks, invalid matchers, and blocked <code>PreToolUse</code> calls.</li>
-    <li>Approval requests, approval resolutions, policy decisions, and plan-mode exits.</li>
-    <li>Subagent lifecycle events and child-agent transcript updates.</li>
-    <li>Task, notification, memory, file-change preview, and UI-oriented events.</li>
-  </ul>
-
-  <h2>Why this matters</h2>
   <p>
-    The TUI, app server, journals, telemetry exporters, eval harnesses, and analytics
-    systems should not reach into the runner. They subscribe to the same event stream and
-    render, persist, score, or replay from canonical data.
+    Each <code>EventEnvelope</code> carries a stable event ID, timestamp, source,{" "}
+    <code>thread_id</code>, and <code>turn_id</code> alongside one typed <code>RoderEvent</code>:
+  </p>
+  <div class="doc-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Events emitted</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Runtime &amp; extensions</strong></td>
+          <td>Extension registration, capability status snapshots, and runtime lifecycle notices.</td>
+        </tr>
+        <tr>
+          <td><strong>Sessions &amp; turns</strong></td>
+          <td>Session created/loaded, turn started/completed/failed, cancellation, and compaction boundaries.</td>
+        </tr>
+        <tr>
+          <td><strong>Context &amp; inference</strong></td>
+          <td>Context assembly, <code>InferenceStarted</code> (selected provider, model, reasoning, service tier), text deltas, reasoning, and token usage.</td>
+        </tr>
+        <tr>
+          <td><strong>Tools, policy &amp; hooks</strong></td>
+          <td>Tool requested/started/completed/failed, approval requests and resolutions, policy decisions, and local hook diagnostics (including blocked <code>PreToolUse</code> calls).</td>
+        </tr>
+        <tr>
+          <td><strong>Subagents &amp; tasks</strong></td>
+          <td>Child-agent spawn, follow-up turns, mailbox activity, background process updates, notifications, and file-change previews.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Pluggable event sinks</h2>
+  <p>
+    Extensions can implement <code>EventSink</code> in Rust — or receive filtered{" "}
+    <code>events/handle</code> notifications in any language via{" "}
+    <a href="/docs/process-extensions/">process extensions</a>. That makes it straightforward to add
+    OpenTelemetry tracing, RL trajectory export, audit trails, or custom product analytics without
+    modifying <code>roder-core</code>.
   </p>
 
-  <h2>Thread follow-ups and timers</h2>
+  <h2>Events vs thread follow-ups</h2>
   <p>
-    To resume an existing conversation after a delay, on a recurring interval, or
-    when a topic is published, use <a href="/docs/thread-followups/">thread follow-ups</a>.
-    These process-local subscriptions are separate from the canonical event stream:
-    they schedule normal turns when a thread is idle, expire within 24 hours, and do
-    not survive runtime exit. A tick never grants new authority.
+    Need to wake an idle thread later on a timer, recurring interval, or process-local topic? Use{" "}
+    <a href="/docs/thread-followups/">thread follow-ups</a>. Unlike the durable{" "}
+    <code>RoderEvent</code> log, follow-up subscriptions are process-local, expire within 24 hours,
+    do not survive runtime exit, and never grant additional tool authority.
   </p>
 
-  <h2>Event sinks</h2>
-  <p>
-    Extensions can register <code>EventSink</code> implementations. That is the natural
-    seam for OpenTelemetry, JSONL stores, RL trajectory collection, audit logs, or product
-    analytics without coupling those concerns to <code>roder-core</code>.
-  </p>
-
-  <div class="callout">
-    <strong>Design rule.</strong> If a behavior is important to reproduce or explain later,
-    it should become a typed event instead of a side-effect hidden in a UI or provider adapter.
+  <div class="callout callout--dark">
+    <strong>Design rule.</strong> If a behavior matters for debugging, auditing, scoring, or
+    replaying a run later, emit a typed <code>RoderEvent</code> rather than hiding it as a side
+    effect inside a UI client or provider adapter.
   </div>
 </DocsLayout>

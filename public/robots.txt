@@ -1,3 +1,28 @@
 User-agent: *
 Allow: /
+
+# Explicitly allow search and AI grounding / citation crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://roder.sh/sitemap.xml
+# AI-readable docs index: https://roder.sh/llms.txt
+# Full single-file reference: https://roder.sh/llms-full.txt

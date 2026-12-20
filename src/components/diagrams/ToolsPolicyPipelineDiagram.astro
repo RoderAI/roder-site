@@ -1,0 +1,73 @@
+---
+// How a model tool call passes through path alias resolution, policy modes, hooks, and local vs remote execution.
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 880 374" role="img" aria-labelledby="dg-tools-policy-title">
+  <title id="dg-tools-policy-title">
+    Tool call pipeline: model tool call resolves canonical path aliases, checks tool allowlist and policy mode, runs PreToolUse local hooks which can allow, rewrite, or deny, then executes locally or behind a remote runner execution fence before returning a ToolResult and RoderEvent.
+  </title>
+  <ArrowDefs />
+
+  <text class="dg-title" x="20" y="24">Tool call governance &amp; execution pipeline</text>
+
+  <!-- 1: Tool Call -->
+  <rect class="dg-box--dark" x="20" y="44" width="154" height="100" rx="8"></rect>
+  <text class="dg-mono dg-on-dark-muted" x="34" y="66">Model emits</text>
+  <text class="dg-label--sm dg-on-dark" x="34" y="88">ToolCall</text>
+  <text class="dg-sub dg-on-dark-muted" x="34" y="108">read, edit, patch,</text>
+  <text class="dg-sub dg-on-dark-muted" x="34" y="124">exec, MCP, search</text>
+
+  <path class="dg-arrow" d="M174 94 L198 94"></path>
+
+  <!-- 2: Path & Allowlist -->
+  <rect class="dg-box" x="200" y="44" width="166" height="100" rx="8"></rect>
+  <text class="dg-badge-text" x="214" y="66">1 · Normalize</text>
+  <text class="dg-label--sm" x="214" y="88">Paths &amp; Allowlist</text>
+  <text class="dg-mono" x="214" y="108">workspace://</text>
+  <text class="dg-mono" x="214" y="124">user:// -&gt; $HOME</text>
+
+  <path class="dg-arrow" d="M366 94 L390 94"></path>
+
+  <!-- 3: Policy Mode -->
+  <rect class="dg-box--accent" x="392" y="44" width="174" height="100" rx="8"></rect>
+  <text class="dg-badge-text--accent" x="406" y="66">2 · Policy gate</text>
+  <text class="dg-label--sm" x="406" y="88">PolicyMode</text>
+  <text class="dg-sub" x="406" y="108">default (Approve)</text>
+  <text class="dg-sub" x="406" y="124">accept_edits · bypass</text>
+
+  <path class="dg-arrow dg-arrow--accent" d="M566 94 L590 94"></path>
+
+  <!-- 4: PreToolUse Hooks -->
+  <rect class="dg-box--teal" x="592" y="44" width="268" height="100" rx="8"></rect>
+  <text class="dg-badge-text" x="606" y="66">3 · Local hooks</text>
+  <text class="dg-label--sm" x="606" y="88">PreToolUse (.roder/hooks.json)</text>
+  <text class="dg-sub" x="606" y="108">Observe, deny call, or rewrite input</text>
+  <text class="dg-sub" x="606" y="124">Hook failures log diagnostics &amp; fail open</text>
+
+  <!-- Split down to Execution targets -->
+  <path class="dg-arrow dg-arrow--teal" d="M726 144 L726 172 L222 172 L222 198"></path>
+  <path class="dg-arrow dg-arrow--teal" d="M726 144 L726 172 L658 172 L658 198"></path>
+  <text class="dg-sub" x="440" y="165" text-anchor="middle">approved call routed by active runner</text>
+
+  <!-- Target A: Local -->
+  <rect class="dg-box" x="20" y="200" width="404" height="94" rx="8"></rect>
+  <text class="dg-badge-text" x="36" y="222">Local workspace (unix-local)</text>
+  <text class="dg-label--sm" x="36" y="242">Scoped Filesystem + Process Pool</text>
+  <text class="dg-sub" x="36" y="262">Path-escape guards and configured command shell</text>
+  <text class="dg-sub" x="36" y="279">Deadline-clamped exec_command and persistent PTYs</text>
+
+  <!-- Target B: Remote Runner -->
+  <rect class="dg-box--soft" x="456" y="200" width="404" height="94" rx="8"></rect>
+  <text class="dg-badge-text--accent" x="472" y="222">Remote sandbox (Docker · Blaxel · Sprites · E2B)</text>
+  <text class="dg-label--sm" x="472" y="242">Serialized Execution Fence + Leases</text>
+  <text class="dg-sub" x="472" y="262">Prevents multi-agent interleaving in shared sandboxes</text>
+  <text class="dg-sub" x="472" y="279">Finite remote deadlines and cancellation leases</text>
+
+  <!-- Merge to ToolResult -->
+  <path class="dg-arrow" d="M222 294 L222 316 L440 316 L440 324"></path>
+  <path class="dg-arrow" d="M658 294 L658 316 L440 316 L440 324"></path>
+
+  <rect class="dg-box--muted" x="20" y="326" width="840" height="36" rx="8"></rect>
+  <text class="dg-label--sm" x="440" y="349" text-anchor="middle">Structured ToolResult appended to turn + typed ToolCompleted / ToolFailed RoderEvent emitted</text>
+</svg>

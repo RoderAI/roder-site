@@ -1,249 +1,722 @@
 ---
 import DocsLayout from "../layouts/DocsLayout.astro";
+import DocFigure from "../components/DocFigure.astro";
+import PluginEcosystemDiagram from "../components/diagrams/PluginEcosystemDiagram.astro";
+import ExtensionLifecycleDiagram from "../components/diagrams/ExtensionLifecycleDiagram.astro";
+import { categories, type BuildTier } from "../data/extensions";
 
-import { categories, optInFeatures } from "../data/extensions";
+const allExtensions = categories.flatMap((c) => c.extensions);
+const totalCount = allExtensions.length;
+const coreCount = allExtensions.filter((e) => e.tier === "core").length;
+const baseCount = allExtensions.filter((e) => e.tier === "base").length;
+const fullCount = allExtensions.filter((e) => e.tier === "full").length;
+const libraryCount = allExtensions.filter((e) => e.tier === "library").length;
 
-const totalCount = categories.reduce((sum, category) => sum + category.extensions.length, 0);
-
-const optInCount = Object.keys(optInFeatures).length;
-
-// Crates outside the released base build were "Default" before 0.4.24; they now need a feature build.
-const installLabel = (crate: string, install: string) =>
-  optInFeatures[crate] ? install.replace(/^Default( backend)?/, "Full build") : install;
-
-const installTone = (install: string) => {
-  if (install.startsWith("Default")) return "is-default";
-  if (
-    install.startsWith("Opt-in") ||
-    install.startsWith("Library") ||
-    install.startsWith("Not installable")
-  )
-    return "is-optin";
-  return "is-conditional";
+const tierLabel: Record<BuildTier, string> = {
+  core: "Every build",
+  base: "Base CLI",
+  full: "Full build",
+  library: "Library",
 };
+const extFaq = [
+  {
+    question: "How do I extend Roder without writing Rust?",
+    answer:
+      "Use SKILL.md skills and markdown slash commands for prompts, installable packages and plugin marketplaces for shareable bundles, .roder/hooks.json for lifecycle guards, streamable HTTP MCP servers for external tools, or stdio JSON-RPC process extensions in Python, TypeScript, or Go.",
+  },
+  {
+    question: "How can I check which extensions are active in a running Roder instance?",
+    answer:
+      "Call the app-server `extensions/list` JSON-RPC method to inspect every installed extension's manifest, provided services, and computed capability statuses.",
+  },
+];
 ---
 
 <DocsLayout
-  title="Extension directory"
-  eyebrow="Architecture"
-  description="Every extension crate in the Roder workspace, organized by category, with what it provides and how it works."
-  prev={{ href: "/docs/extensibility/", title: "Extension model" }}
-  next={{ href: "/docs/event-bus/", title: "Events & replay" }}
+  title="Plugin & extension directory"
+  eyebrow="Plugins & Extensions"
+  description="Browse every first-party Roder extension crate by category, build tier, and service interface — plus see how skills, packages, MCP, and process extensions fit together."
+  lead="Roder keeps its core runtime small and pushes providers, tools, browsers, memory, session stores, and sandboxes into typed extensions. Search or filter all first-party extensions below."
+  prev={{ href: "/docs/evals/", title: "Eval harness" }}
+  next={{ href: "/docs/extensibility/", title: "Extension model" }}
+  faq={extFaq}
 >
-  <p>
-    This directory covers all {totalCount} extension crates in the Roder workspace.
-    Every extension implements the same contract: it declares a manifest
-    (<code>id</code>, <code>version</code>, <code>provides</code>,
-    <code>required_capabilities</code>) and installs typed services into the runtime registry.
-    The runtime core never knows vendor specifics — it talks to the service interfaces.
+  <DocFigure
+    title="How Roder's plugin layers fit together"
+    tag="Overview"
+    caption="This directory lists compiled runtime extensions (right column). For prompt-level workflows, installable bundles, lifecycle scripts, or external tool servers, pick the lighter layer that matches your task."
+  >
+    <PluginEcosystemDiagram />
+  </DocFigure>
+
+  <div class="doc-cards doc-cards--3">
+    <a class="doc-card" href="/docs/skills/">
+      <span class="doc-card__kicker">Zero code</span>
+      <h3 class="doc-card__title">Skills &amp; packages <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">Share <code>SKILL.md</code> guides, slash commands, themes, and marketplace plugins.</p>
+    </a>
+    <a class="doc-card" href="/docs/mcp/">
+      <span class="doc-card__kicker">Any language</span>
+      <h3 class="doc-card__title">MCP &amp; process host <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">Attach HTTP MCP tool servers or run Python/TS extensions over stdio JSON-RPC.</p>
+    </a>
+    <a class="doc-card" href="/docs/extensibility/">
+      <span class="doc-card__kicker doc-card__kicker--accent">Native Rust</span>
+      <h3 class="doc-card__title">Build an extension <span class="doc-card__arrow" aria-hidden="true">→</span></h3>
+      <p class="doc-card__body">Implement <code>RoderExtension</code>, declare capabilities, and ship in any distribution.</p>
+    </a>
+  </div>
+
+  <div class="ext-stats" aria-label="Extension inventory summary">
+    <div class="ext-stat">
+      <strong>{totalCount}</strong>
+      <span>Catalog entries</span>
+    </div>
+    <div class="ext-stat">
+      <strong>{coreCount}</strong>
+      <span>In every build</span>
+    </div>
+    <div class="ext-stat">
+      <strong>{baseCount}</strong>
+      <span>Added in Base CLI</span>
+    </div>
+    <div class="ext-stat">
+      <strong>{fullCount}</strong>
+      <span>Opt-in / Full build</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Released CLI vs Desktop vs Custom builds.</strong> The released <code>roder</code> binary
+    (npm, Homebrew, GitHub) ships <strong>Every build + Base CLI</strong>.{" "}
+    <a href="/desktop/">Roder Desktop</a> embeds the <strong>Full build</strong> with every opt-in
+    extension included. Query a live runtime with <code>extensions/list</code> to see what is active
+    in your current session, or see <a href="/docs/distributions/">Builds &amp; features</a> to compile
+    a custom profile.
+  </div>
+
+  <section class="ext-controls" aria-label="Filter extensions">
+    <div class="ext-controls__top">
+      <div class="ext-search-wrap">
+        <input
+          type="search"
+          placeholder="Search plugins, crates, API keys, or traits (e.g. bedrock, blaxel, mcp, sqlite)..."
+          aria-label="Search extensions"
+          autocomplete="off"
+          data-ext-search
+        />
+      </div>
+      <div class="ext-tier-tabs" role="group" aria-label="Filter by build tier">
+        <button type="button" class="ext-tier-btn is-active" data-tier-filter="all">All ({totalCount})</button>
+        <button type="button" class="ext-tier-btn" data-tier-filter="core">Every build ({coreCount})</button>
+        <button type="button" class="ext-tier-btn" data-tier-filter="base">Base CLI ({baseCount})</button>
+        <button type="button" class="ext-tier-btn" data-tier-filter="full">Full / Opt-in ({fullCount})</button>
+        <button type="button" class="ext-tier-btn" data-tier-filter="library">Libraries ({libraryCount})</button>
+      </div>
+    </div>
+
+    <div class="ext-cat-pills" aria-label="Jump to category">
+      {categories.map((category) => (
+        <a class="ext-cat-pill" href={`#${category.id}`} data-cat-jump={category.id}>
+          <span>{category.shortTitle}</span>
+          <span class="ext-cat-pill__count" data-cat-count={category.id}>{category.extensions.length}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="ext-filter-status">
+      <span data-ext-status>Showing all {totalCount} extensions across {categories.length} categories</span>
+      <button type="button" class="ext-reset-btn" data-ext-reset hidden>Reset filters</button>
+    </div>
+  </section>
+
+  <p class="ext-empty" data-ext-empty hidden>
+    No extensions match that filter. Try clearing the search or switching build tier back to All.
   </p>
-
-  <div class="callout">
-    <strong>Directory vs runtime.</strong> This page lists what exists in the source tree. The
-    live runtime reports its installed set through the app-server <code>extensions/list</code>{" "}
-    method — configuration, API keys, and distribution profiles decide which of these are
-    actually active.
-  </div>
-
-  <div class="callout">
-    <strong>Released binary vs full build.</strong> Since CLI 0.4.24, every opt-in extension is a
-    Cargo feature. The released <code>roder</code> binary ships the <code>base</code> build;
-    {" "}{optInCount} crates marked <span class="ext-feature">feature</span> below need{" "}
-    <code>--features &lt;name&gt;</code> or <code>--features full</code>.{" "}
-    <a href="/desktop/">Roder Desktop</a> embeds the full build. Custom profiles such as{" "}
-    <code>minimal</code>, <code>openai-only</code>, and <code>research-headless</code> are generated with{" "}
-    <code>roder-configure</code>; see <a href="/docs/distributions/">Distributions &amp; build features</a>.
-  </div>
-
-  <h2>Categories</h2>
-  <ul class="columns-list">
-    {categories.map((category) => (
-      <li>
-        <a href={`#${category.id}`}>{category.title}</a> ({category.extensions.length})
-      </li>
-    ))}
-  </ul>
 
   {categories.map((category) => (
-    <>
-      <h2 id={category.id}>{category.title}</h2>
-      <p>{category.intro}</p>
-      <div class="ext-list">
-        {category.extensions.map((ext) => (
-          <article class="ext-card">
-            <header class="ext-head">
-              <code class="ext-name">{ext.crate}</code>
-              <span class="ext-badges">
-                {optInFeatures[ext.crate] ? (
-                  <span class="ext-feature" title="Not in the released base binary">
-                    feature: {optInFeatures[ext.crate]}
+    <section class="ext-section" data-ext-section={category.id}>
+      <h2 id={category.id}>
+        {category.title}
+        <span class="ext-section__count" data-section-count={category.id}>
+          {category.extensions.length}
+        </span>
+      </h2>
+      <p class="ext-section__intro">{category.intro}</p>
+      <div class="ext-grid">
+        {category.extensions.map((ext) => {
+          const searchBlob = [
+            ext.name,
+            ext.crate,
+            ext.summary,
+            ext.how,
+            ext.install,
+            ext.feature ?? "",
+            ext.requires ?? "",
+            category.title,
+            ...ext.provides,
+          ]
+            .join(" ")
+            .toLowerCase();
+
+          return (
+            <article
+              class="ext-card"
+              data-ext-card
+              data-tier={ext.tier}
+              data-category={category.id}
+              data-search={searchBlob}
+            >
+              <header class="ext-card__head">
+                <div class="ext-card__titles">
+                  <h3 class="ext-card__name">{ext.name}</h3>
+                  <code class="ext-card__crate">{ext.crate}</code>
+                </div>
+                <div class="ext-card__badges">
+                  <span class={`ext-tier ext-tier--${ext.tier}`}>
+                    {ext.tier === "full" && ext.feature
+                      ? `feature: ${ext.feature}`
+                      : tierLabel[ext.tier]}
                   </span>
-                ) : (
-                  ext.crate.startsWith("roder-ext-") && <span class="ext-base" title="Included in the released roder binary">base</span>
+                </div>
+              </header>
+
+              <p class="ext-card__summary">{ext.summary}</p>
+              <p class="ext-card__how">{ext.how}</p>
+
+              <div class="ext-card__provides" aria-label="Provided services">
+                {ext.provides.map((service) => (
+                  <code>{service}</code>
+                ))}
+              </div>
+
+              <footer class="ext-card__foot">
+                <div class="ext-card__meta">
+                  <span class="ext-meta-pill">{ext.install}</span>
+                  {ext.requires && (
+                    <span class="ext-meta-req" title="Configuration or credential requirement">
+                      Needs: {ext.requires}
+                    </span>
+                  )}
+                </div>
+                {ext.docHref && (
+                  <a class="ext-card__link" href={ext.docHref}>
+                    Read guide <span aria-hidden="true">→</span>
+                  </a>
                 )}
-                <span class={`ext-install ${installTone(installLabel(ext.crate, ext.install))}`}>
-                  {installLabel(ext.crate, ext.install)}
-                </span>
-              </span>
-            </header>
-            <div class="ext-provides">
-              {ext.provides.map((service) => (
-                <code>{service}</code>
-              ))}
-            </div>
-            <p class="ext-how">{ext.how}</p>
-          </article>
-        ))}
+              </footer>
+            </article>
+          );
+        })}
       </div>
-    </>
+    </section>
   ))}
 
-  <h2>How an extension plugs in</h2>
+  <h2 id="how-an-extension-plugs-in">How an extension plugs in</h2>
   <p>
-    Regardless of category, every extension follows the same lifecycle:
+    Regardless of category, every runtime extension follows the exact same boot contract so
+    <code>roder-core</code> never imports vendor SDKs directly:
   </p>
-  <ul>
+
+  <DocFigure
+    title="Extension boot & capability gate"
+    tag="Lifecycle"
+    caption="Extensions register typed trait objects during build(). Any denied required capability stops startup cleanly before a turn can run."
+  >
+    <ExtensionLifecycleDiagram />
+  </DocFigure>
+
+  <ol class="doc-steps">
     <li>
-      <strong>Manifest.</strong> The crate implements <code>RoderExtension</code> and returns an{" "}
-      <code>ExtensionManifest</code> describing itself and the sensitive capabilities it needs
-      (network hosts, secrets, filesystem scopes, process spawning).
+      <strong>Declare a manifest</strong>
+      <p>
+        The crate implements <code>RoderExtension</code> and returns an <code>ExtensionManifest</code>
+        stating its ID, compatible API version, provided services, and required sensitive capabilities
+        (network hosts, secrets, workspace paths, process spawning).
+      </p>
     </li>
     <li>
-      <strong>Install.</strong> The extension host calls <code>install</code>, and the extension
-      registers its services — an inference engine, tool provider, store, runner, sink, or any
-      combination — into the typed registry.
+      <strong>Install typed services</strong>
+      <p>
+        The extension host calls <code>install(&amp;mut ExtensionRegistryBuilder)</code> and the crate
+        registers one or more trait implementations — inference engines, tool providers, stores, runners,
+        or sinks.
+      </p>
     </li>
     <li>
-      <strong>Gating.</strong> <code>build_default_registry</code> installs the stock set, but
-      config and credentials gate conditional extensions: missing API keys suppress provider
-      surfaces, <code>RODER_MEMORY_BACKEND</code> selects one memory store, web search and
-      subagents appear only when enabled.
+      <strong>Gate by build feature, capability &amp; config</strong>
+      <p>
+        Cargo features decide which crates are compiled into the binary; host capability profiles can
+        grant or fail-fast deny sensitive access; runtime config and credentials decide which surfaces
+        activate for the current session.
+      </p>
     </li>
     <li>
-      <strong>Use.</strong> The turn engine, tool policy, and task system resolve services from
-      the registry at runtime — never from the crates directly — so any service can be replaced
-      by an alternative implementation, including one running out-of-process via{" "}
-      <code>roder-ext-process-host</code>.
+      <strong>Resolve strictly through roder-api</strong>
+      <p>
+        The turn loop, tool router, and task executors look up services from the frozen
+        <code>ExtensionRegistry</code> by trait and ID — so any native crate can be replaced by another
+        implementation or an out-of-process child via <code>roder-ext-process-host</code>.
+      </p>
     </li>
-  </ul>
+  </ol>
 
   <p>
-    For the service-type taxonomy and how to write your own extension, see the{" "}
-    <a href="/docs/extensibility/">extension model</a> documentation.
+    Ready to build your own? Read the <a href="/docs/extensibility/">Extension model</a> for full Rust
+    examples, or <a href="/docs/process-extensions/">Process extensions</a> to write one in Python or
+    TypeScript.
   </p>
 </DocsLayout>
 
+<script>
+  const searchInput = document.querySelector("[data-ext-search]");
+  const tierButtons = Array.from(document.querySelectorAll("[data-tier-filter]"));
+  const cards = Array.from(document.querySelectorAll("[data-ext-card]"));
+  const sections = Array.from(document.querySelectorAll("[data-ext-section]"));
+  const statusEl = document.querySelector("[data-ext-status]");
+  const resetBtn = document.querySelector("[data-ext-reset]");
+  const emptyEl = document.querySelector("[data-ext-empty]");
+
+  let activeTier = "all";
+  let activeQuery = "";
+
+  const applyFilters = () => {
+    const q = activeQuery.trim().toLowerCase();
+    const countsByCategory = new Map<string, number>();
+    let totalVisible = 0;
+    let visibleSections = 0;
+
+    for (const card of cards) {
+      const tier = card.getAttribute("data-tier") || "";
+      const category = card.getAttribute("data-category") || "";
+      const haystack = card.getAttribute("data-search") || "";
+      const tierMatch = activeTier === "all" || tier === activeTier;
+      const queryMatch = !q || haystack.includes(q);
+      const show = tierMatch && queryMatch;
+
+      card.toggleAttribute("hidden", !show);
+      if (show) {
+        totalVisible += 1;
+        countsByCategory.set(category, (countsByCategory.get(category) ?? 0) + 1);
+      }
+    }
+
+    for (const section of sections) {
+      const id = section.getAttribute("data-ext-section") || "";
+      const count = countsByCategory.get(id) ?? 0;
+      section.toggleAttribute("hidden", count === 0);
+      if (count > 0) visibleSections += 1;
+
+      const secBadge = document.querySelector(`[data-section-count="${id}"]`);
+      if (secBadge) secBadge.textContent = String(count);
+
+      const jumpBadge = document.querySelector(`[data-cat-count="${id}"]`);
+      if (jumpBadge) jumpBadge.textContent = String(count);
+
+      const jumpPill = document.querySelector(`[data-cat-jump="${id}"]`);
+      if (jumpPill) jumpPill.classList.toggle("is-dimmed", count === 0);
+    }
+
+    const filtered = activeTier !== "all" || q.length > 0;
+    if (statusEl) {
+      statusEl.textContent = filtered
+        ? `Showing ${totalVisible} of ${cards.length} extensions across ${visibleSections} ${visibleSections === 1 ? "category" : "categories"}`
+        : `Showing all ${cards.length} extensions across ${sections.length} categories`;
+    }
+    if (resetBtn) resetBtn.toggleAttribute("hidden", !filtered);
+    if (emptyEl) emptyEl.toggleAttribute("hidden", totalVisible > 0);
+  };
+
+  if (searchInput instanceof HTMLInputElement) {
+    searchInput.addEventListener("input", () => {
+      activeQuery = searchInput.value;
+      applyFilters();
+    });
+  }
+
+  for (const btn of tierButtons) {
+    btn.addEventListener("click", () => {
+      activeTier = btn.getAttribute("data-tier-filter") || "all";
+      for (const b of tierButtons) {
+        b.classList.toggle("is-active", b === btn);
+      }
+      applyFilters();
+    });
+  }
+
+  resetBtn?.addEventListener("click", () => {
+    activeTier = "all";
+    activeQuery = "";
+    if (searchInput instanceof HTMLInputElement) searchInput.value = "";
+    for (const b of tierButtons) {
+      b.classList.toggle("is-active", b.getAttribute("data-tier-filter") === "all");
+    }
+    applyFilters();
+  });
+</script>
+
 <style>
-  .ext-list {
+  .ext-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.4rem 0;
+  }
+
+  .ext-stat {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-strong);
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .ext-stat strong {
+    font-family: var(--mono);
+    font-size: 1.55rem;
+    line-height: 1.1;
+    color: var(--fg);
+  }
+
+  .ext-stat span {
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+  }
+
+  .ext-controls {
+    margin: 1.6rem 0 1.4rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-strong);
     display: grid;
     gap: 0.85rem;
-    margin: 1.4rem 0 2.2rem;
+  }
+
+  .ext-controls__top {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .ext-search-wrap input {
+    width: 100%;
+    padding: 0.62rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 0.92rem;
+  }
+
+  .ext-search-wrap input:focus {
+    outline: none;
+    border-color: var(--teal);
+    background: var(--bg-strong);
+    box-shadow: 0 0 0 3px rgba(10, 155, 141, 0.14);
+  }
+
+  .ext-tier-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .ext-tier-btn {
+    appearance: none;
+    padding: 0.38rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--fg-muted);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .ext-tier-btn:hover {
+    border-color: var(--fg-dim);
+    color: var(--fg);
+  }
+
+  .ext-tier-btn.is-active {
+    background: var(--graphite);
+    border-color: var(--graphite);
+    color: #ffffff;
+  }
+
+  .ext-cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .ext-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.24rem 0.62rem;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--bg-card);
+    color: var(--fg);
+    font-size: 0.8rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition: border-color 120ms ease, opacity 120ms ease;
+  }
+
+  .ext-cat-pill:hover {
+    border-color: var(--teal);
+    text-decoration: none;
+  }
+
+  .ext-cat-pill.is-dimmed {
+    opacity: 0.4;
+  }
+
+  .ext-cat-pill__count {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--fg-dim);
+  }
+
+  .ext-filter-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--fg-muted);
+  }
+
+  .ext-reset-btn {
+    appearance: none;
+    border: none;
+    background: none;
+    padding: 0;
+    color: var(--teal-dark);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ext-reset-btn:hover {
+    text-decoration: underline;
+  }
+
+  .ext-empty {
+    padding: 1.5rem;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    text-align: center;
+    color: var(--fg-muted);
+  }
+
+  .ext-section[hidden],
+  .ext-card[hidden] {
+    display: none;
+  }
+
+  .ext-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .ext-section__count {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    color: var(--fg-muted);
+  }
+
+  .ext-section__intro {
+    max-width: 68ch;
+    color: var(--fg-muted);
+    margin-bottom: 1.15rem;
+  }
+
+  .ext-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 2.1rem;
   }
 
   .ext-card {
     min-width: 0;
-    overflow-wrap: anywhere;
-    padding: 1rem 1.15rem 1.05rem;
-    background: var(--bg-card, #fff);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 1.1rem;
+    background: var(--bg-strong);
     border: 1px solid var(--border);
     border-radius: 10px;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
   }
 
-  .ext-head {
+  .ext-card:hover {
+    border-color: color-mix(in srgb, var(--teal) 45%, var(--border));
+    box-shadow: 0 6px 18px rgba(17, 19, 22, 0.04);
+  }
+
+  .ext-card__head {
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 0.8rem;
-    flex-wrap: wrap;
+    gap: 0.6rem;
   }
 
-  .ext-name {
-    font-family: var(--mono);
-    font-size: 0.92rem;
+  .ext-card__titles {
+    min-width: 0;
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .ext-card__name {
+    margin: 0 !important;
+    font-family: var(--sans);
+    font-size: 1rem;
     font-weight: 700;
-    color: var(--graphite);
+    letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+
+  .ext-card__crate {
+    font-size: 0.74rem;
+    color: var(--fg-dim);
     background: none;
     border: none;
     padding: 0;
   }
 
-  .ext-badges {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
+  .ext-card__badges {
+    flex-shrink: 0;
   }
 
-  .ext-feature,
-  .ext-base {
+  .ext-tier {
+    display: inline-block;
     border-radius: 999px;
-    padding: 0.1rem 0.55rem;
+    padding: 0.14rem 0.54rem;
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
+    font-weight: 650;
     white-space: nowrap;
   }
 
-  .ext-feature {
-    border: 1px solid var(--accent);
-    color: var(--accent-strong);
-  }
-
-  .ext-base {
-    border: 1px solid var(--teal);
-    color: var(--teal-dark);
-  }
-
-  .ext-install {
-    font-family: var(--mono);
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    padding: 0.22rem 0.55rem;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-
-  .ext-install.is-default {
-    color: var(--teal-dark);
+  .ext-tier--core {
     background: rgba(10, 155, 141, 0.1);
+    border: 1px solid rgba(10, 155, 141, 0.35);
+    color: var(--teal-dark);
   }
 
-  .ext-install.is-conditional {
+  .ext-tier--base {
+    background: rgba(23, 25, 29, 0.06);
+    border: 1px solid rgba(23, 25, 29, 0.22);
+    color: var(--graphite);
+  }
+
+  .ext-tier--full {
+    background: rgba(255, 77, 0, 0.08);
+    border: 1px solid rgba(255, 77, 0, 0.35);
     color: var(--accent-strong);
-    background: rgba(255, 77, 0, 0.09);
   }
 
-  .ext-install.is-optin {
-    color: rgba(23, 25, 29, 0.62);
-    background: rgba(32, 41, 50, 0.07);
+  .ext-tier--library {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--fg-muted);
   }
 
-  .ext-provides {
+  .ext-card__summary {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--fg);
+  }
+
+  .ext-card__how {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.52;
+    color: var(--fg-muted);
+  }
+
+  .ext-card__provides {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.32rem;
-    margin-top: 0.55rem;
+    gap: 0.3rem;
+    margin-top: 0.15rem;
   }
 
-  .ext-provides code {
+  .ext-card__provides code {
+    font-size: 0.71rem;
+    padding: 0.1rem 0.38rem;
+    color: var(--graphite);
+    background: var(--bg);
+    border-color: var(--border);
+  }
+
+  .ext-card__foot {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.75rem;
+    font-size: 0.76rem;
+  }
+
+  .ext-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .ext-meta-pill {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 650;
+    color: var(--fg-muted);
+    background: var(--bg-elev);
+    padding: 0.12rem 0.45rem;
+    border-radius: 5px;
+  }
+
+  .ext-meta-req {
+    font-family: var(--mono);
+    font-size: 0.69rem;
+    color: var(--fg-dim);
+  }
+
+  .ext-card__link {
+    font-family: var(--mono);
     font-size: 0.74rem;
+    font-weight: 650;
+    color: var(--teal-dark);
     white-space: nowrap;
   }
 
-  .ext-how {
-    margin: 0.7rem 0 0;
-    font-size: 0.94rem;
-    line-height: 1.58;
-    color: var(--fg-muted, rgba(23, 25, 29, 0.78));
-  }
-
-  @media (max-width: 600px) {
-    .ext-install {
-      max-width: 100%;
-      white-space: normal;
+  @media (max-width: 760px) {
+    .ext-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .ext-provides code {
-      white-space: normal;
+    .ext-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

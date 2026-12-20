@@ -1,0 +1,56 @@
+---
+// How RoderEvent envelopes fan out to clients, sinks, and durable thread stores with compaction boundaries & recovery.
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 880 404" role="img" aria-labelledby="dg-event-session-title">
+  <title id="dg-event-session-title">
+    roder-core emits canonical EventEnvelope RoderEvent records that fan out to live clients, pluggable EventSinks, and durable ThreadStores (JSONL, PostgreSQL, or MySQL), preserving full history across compaction boundaries and enabling restart lifecycle recovery.
+  </title>
+  <ArrowDefs />
+
+  <text class="dg-title" x="20" y="24">Canonical event stream, durable state &amp; compaction boundary</text>
+
+  <!-- Producer -->
+  <rect class="dg-box--dark" x="20" y="76" width="212" height="184" rx="9"></rect>
+  <text class="dg-mono dg-on-dark-muted" x="36" y="102">Producer</text>
+  <text class="dg-label dg-on-dark" x="36" y="126">roder-core</text>
+  <text class="dg-sub dg-on-dark-muted" x="36" y="152">Wraps every transition</text>
+  <text class="dg-sub dg-on-dark-muted" x="36" y="169">in EventEnvelope:</text>
+  <text class="dg-mono dg-on-dark-muted" x="36" y="196">event_id · timestamp</text>
+  <text class="dg-mono dg-on-dark-muted" x="36" y="214">thread_id · turn_id</text>
+  <text class="dg-mono dg-on-dark-muted" x="36" y="232">source · RoderEvent</text>
+
+  <!-- Fan-out arrows -->
+  <path class="dg-arrow dg-arrow--teal" d="M232 120 C 272 120, 272 80, 314 80"></path>
+  <path class="dg-arrow" d="M232 168 L314 168"></path>
+  <path class="dg-arrow dg-arrow--accent" d="M232 216 C 272 216, 272 260, 314 260"></path>
+
+  <!-- Consumer 1: Live Clients -->
+  <rect class="dg-box--teal" x="316" y="42" width="544" height="74" rx="8"></rect>
+  <text class="dg-badge-text" x="334" y="64">Live clients (via roder-app-server)</text>
+  <text class="dg-sub" x="334" y="84">TUI, Roder Desktop, Flash, ACP editors, and TypeScript SDK</text>
+  <text class="dg-sub" x="334" y="101">render streamed turns, approvals, and diffs from the same feed.</text>
+
+  <!-- Consumer 2: Event Sinks -->
+  <rect class="dg-box" x="316" y="130" width="544" height="74" rx="8"></rect>
+  <text class="dg-badge-text" x="334" y="152">Pluggable event sinks (EventSink trait)</text>
+  <text class="dg-sub" x="334" y="172">OpenTelemetry exporters, eval scorers, RL trajectory recorders,</text>
+  <text class="dg-sub" x="334" y="189">audit trails, and local usage analytics.</text>
+
+  <!-- Consumer 3: Durable Thread Store -->
+  <rect class="dg-box--accent" x="316" y="218" width="544" height="84" rx="8"></rect>
+  <text class="dg-badge-text--accent" x="334" y="240">Durable thread store (JSONL · PostgreSQL · MySQL)</text>
+  <text class="dg-sub" x="334" y="260">Append-only transcript, turn items, and redacted lifecycle records.</text>
+  <text class="dg-mono" x="334" y="282">running / interrupt_requested -&gt; recovery_needed on restart</text>
+
+  <!-- Compaction boundary strip -->
+  <rect class="dg-box--soft" x="20" y="320" width="840" height="68" rx="8"></rect>
+  <text class="dg-title" x="36" y="342">How compaction boundaries separate durable history from active model context</text>
+  <rect class="dg-box--muted" x="36" y="352" width="276" height="24" rx="4"></rect>
+  <text class="dg-mono" x="174" y="368" text-anchor="middle">Older turns (kept for replay &amp; audit)</text>
+  <rect class="dg-box--accent" x="322" y="352" width="196" height="24" rx="4"></rect>
+  <text class="dg-badge-text--accent" x="420" y="368" text-anchor="middle">Compaction Boundary</text>
+  <rect class="dg-box--teal" x="528" y="352" width="316" height="24" rx="4"></rect>
+  <text class="dg-badge-text" x="686" y="368" text-anchor="middle">Summary + newer turns (sent to model)</text>
+</svg>

@@ -1,0 +1,47 @@
+---
+// How roder-ext-process-host bridges out-of-process extensions written in any language into the native registry.
+import ArrowDefs from "./ArrowDefs.astro";
+---
+
+<svg class="dg" viewBox="0 0 880 286" role="img" aria-labelledby="dg-process-ext-title">
+  <title id="dg-process-ext-title">
+    roder-ext-process-host spawns a configured child process with a cleared and allowlisted environment, validates its manifest via extension/initialize over stdio newline-delimited JSON-RPC, and registers its inference engines, task executors, subagent dispatchers, and event sinks into the native ExtensionRegistry.
+  </title>
+  <ArrowDefs />
+
+  <text class="dg-title" x="20" y="24">Out-of-process extension bridge (stdio NDJSON-RPC)</text>
+
+  <!-- Left: Roder Core + Host -->
+  <rect class="dg-box--dark" x="20" y="44" width="248" height="174" rx="9"></rect>
+  <text class="dg-mono dg-on-dark-muted" x="36" y="68">Roder process (Rust)</text>
+  <text class="dg-label--sm dg-on-dark" x="36" y="92">ExtensionRegistry</text>
+  <text class="dg-sub dg-on-dark-muted" x="36" y="112">Sees ordinary typed traits</text>
+  <rect x="34" y="128" width="220" height="74" rx="7" fill="#22272f" stroke="#3b4554" stroke-width="1.2"></rect>
+  <text class="dg-mono dg-on-dark" x="48" y="150">roder-ext-process-host</text>
+  <text class="dg-sub dg-on-dark-muted" x="48" y="170">clears env, forwards allowlist</text>
+  <text class="dg-sub dg-on-dark-muted" x="48" y="187">redacts secrets from logs</text>
+
+  <!-- Middle: Protocol channel -->
+  <path class="dg-arrow dg-arrow--teal" d="M268 100 L562 100"></path>
+  <text class="dg-mono" x="415" y="90" text-anchor="middle">extension/initialize (checksum &amp; caps)</text>
+
+  <path class="dg-arrow dg-arrow--accent" d="M268 144 L562 144"></path>
+  <text class="dg-mono" x="415" y="134" text-anchor="middle">inference/streamTurn · tasks/execute</text>
+
+  <path class="dg-arrow" d="M268 188 L562 188"></path>
+  <text class="dg-mono" x="415" y="178" text-anchor="middle">subagents/dispatch · events/handle</text>
+
+  <!-- Right: Child Process -->
+  <rect class="dg-box--teal" x="564" y="44" width="296" height="174" rx="9"></rect>
+  <text class="dg-badge-text" x="580" y="68">Child process (any language)</text>
+  <text class="dg-label--sm" x="580" y="92">Python · TypeScript · Go · Binary</text>
+  <text class="dg-mono" x="580" y="116">roder-extension.toml</text>
+  <text class="dg-sub" x="580" y="142">Reads JSON-RPC on stdin,</text>
+  <text class="dg-sub" x="580" y="159">streams NDJSON events on stdout.</text>
+  <text class="dg-sub" x="580" y="186">Visible in extensions/list identically</text>
+  <text class="dg-sub" x="580" y="203">to compiled Rust extensions.</text>
+
+  <!-- Bottom note -->
+  <rect class="dg-box--muted" x="20" y="236" width="840" height="36" rx="8"></rect>
+  <text class="dg-sub" x="440" y="259" text-anchor="middle">Configured in [[process_extensions]] or bundled inside a Roder package (requires roder packages approve &lt;id&gt; before first launch).</text>
+</svg>
