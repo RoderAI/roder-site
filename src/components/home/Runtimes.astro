@@ -1,0 +1,114 @@
+---
+import UiIcon from "../ui/UiIcon.astro";
+
+const source = "https://github.com/RoderAI/roder/tree/master";
+const runtimes = [
+  {
+    id: "cli",
+    icon: "terminal",
+    name: "Roder CLI",
+    use: "Terminal and CI",
+    description: "Work in your repository from the terminal. Resume a saved thread or run a single task from a script or CI job.",
+    href: "/cli/",
+    link: "Install the CLI",
+  },
+  {
+    id: "server",
+    icon: "plug",
+    name: "App server",
+    use: "Custom interfaces",
+    description: "Connect your app or editor over JSON‑RPC to start tasks, stream progress and handle approvals. Roder manages the session.",
+    href: "/docs/app-server/",
+    link: "Explore the protocol",
+  },
+  {
+    id: "durable",
+    icon: "layers",
+    name: "Durable runtime",
+    use: "Restartable jobs",
+    description: "Save progress after each model or tool call so another process can pick up the next step. Use SQLite on one host or PostgreSQL across workers.",
+    href: source + "/crates/roder-durable",
+    link: "Run a durable turn",
+  },
+  {
+    id: "workers",
+    icon: "cloudflareworkers",
+    name: "Cloudflare Workers",
+    use: "Serverless deployment",
+    description: "Run the durable engine as WebAssembly. A Durable Object stores each run in SQLite and uses alarms to resume work without a container.",
+    href: source + "/deploy/roder-worker",
+    link: "Deploy a Worker",
+  },
+] as const;
+---
+
+<section id="runtimes" class="product-container home-section" aria-labelledby="runtimes-title">
+  <h2 id="runtimes-title">Choose a Roder runtime</h2>
+  <div class="runtime-grid">
+    {runtimes.map((runtime) => (
+      <article>
+        <img class="scene" src={`/product/runtimes/${runtime.id}.webp`} width="623" height="623" loading="lazy" decoding="async" alt="" />
+        <div class="product-index">{runtime.use}</div>
+        <h3>
+          {runtime.icon === "cloudflareworkers" ? (
+            <img src="/product/runtimes/cloudflareworkers.svg" width="22" height="22" alt="" />
+          ) : (
+            <UiIcon name={runtime.icon} size={24} />
+          )}
+          {runtime.name}
+        </h3>
+        <p>{runtime.description}</p>
+        <a class="product-text-link" href={runtime.href}>
+          {runtime.link} <span aria-hidden="true">{runtime.href.startsWith("/") ? "→" : "↗"}</span>
+        </a>
+      </article>
+    ))}
+  </div>
+  <!-- Provider marks from Simple Icons 13.21.0, https://simpleicons.org (CC0). -->
+  <div class="planned">
+    <span class="product-index">Planned runtimes</span>
+    <span><img src="/product/runtimes/awslambda.svg" width="20" height="20" alt="" /> AWS Lambda</span>
+    <span><img src="/product/runtimes/vercel.svg" width="19" height="19" alt="" /> Vercel</span>
+  </div>
+</section>
+
+<style>
+  #runtimes { scroll-margin-top: 5rem; }
+  .runtime-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.25rem clamp(1rem, 2vw, 1.75rem);
+  }
+  article { display: flex; flex-direction: column; align-items: start; }
+  .scene { width: 100%; height: auto; border-radius: 10px; margin-bottom: 1.25rem; }
+  .product-index { color: var(--product-accent); font-weight: 600; }
+  #runtimes h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: clamp(1.15rem, 1.6vw, 1.3rem);
+    margin: 0.45rem 0 0.65rem;
+  }
+  #runtimes p { font-size: 0.975rem; line-height: 1.6; color: var(--product-muted); margin: 0 0 1rem; }
+  article a { margin-top: auto; }
+  .planned {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    border-top: 1px solid var(--product-rule);
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    font-weight: 600;
+  }
+  .planned span { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .planned .product-index { color: var(--product-muted); }
+  @media (max-width: 1000px) {
+    .runtime-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .runtime-grid { grid-template-columns: 1fr; }
+    .scene { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 46%; }
+    .planned .product-index { width: 100%; }
+  }
+</style>
