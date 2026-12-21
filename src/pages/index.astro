@@ -5,6 +5,7 @@ import HarnessStack from "../components/HarnessStack.astro";
 import DownloadButton from "../components/ui/DownloadButton.astro";
 import InstallCommand from "../components/ui/InstallCommand.astro";
 import ClosingCta from "../components/ClosingCta.astro";
+import Runtimes from "../components/home/Runtimes.astro";
 import ProofBoard from "../components/home/ProofBoard.astro";
 import { TERMINAL_BENCH_HEADLINE as score } from "../data/terminalBench";
 import { CLI_INSTALL_OPTIONS } from "../data/installMethods";
@@ -232,6 +233,8 @@ const choices = [
         </ul>
       </div>
     </section>
+
+    <Runtimes />
 
     <section class="product-container home-section home-cost" aria-labelledby="home-cost-heading">
       <h2 id="home-cost-heading">Free software, your model bill</h2>
