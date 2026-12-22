@@ -70,6 +70,27 @@ Pushing to `master` triggers the `Deploy to GitHub Pages` workflow. The workflow
 
 The custom domain is configured through `public/CNAME`.
 
+## Release watch
+
+A Roder automation named "Roder changelog release watch" checks for new CLI and Desktop releases every 6 hours and publishes their changelog entries. Flash is not covered, because its entries are illustrated.
+
+- `scripts/release-watch.prompt.md` holds the automation's prompt. The agent only writes the entry.
+- `scripts/release-watch.mjs` decides what may ship. It skips drafts, prereleases, releases with missing assets and anything published in the last 30 minutes. It then validates the entry, runs `npm run build`, merges a PR and checks the live page. A failure stops the run without publishing.
+- Entries are matched by version range on `master`, so a release already covered by hand is never published again.
+
+It runs in its own clone at `~/.roder/automation-workspaces/roder-site`, marked with `git config roder.releaseWatch true`. The LaunchAgent `sh.roder.automations` keeps `roder app-server --enable-automations` running on the maintainer's Mac, so checks wait while the Mac is asleep or logged out and catch up with one run afterwards.
+
+```sh
+export RODER_AUTOMATIONS_STORE="$HOME/.roder/automations.sqlite3"
+roder automations list             # Show the definition and its ID
+roder automations runs <id>        # Show run history
+roder automations disable <id>     # Pause it
+launchctl bootout gui/$(id -u)/sh.roder.automations  # Stop the scheduler until the next login
+node --test scripts/release-watch.test.mjs           # Test the release rules
+```
+
+The automation stores a copy of the prompt, so update the automation after editing the file.
+
 ## Editing notes
 
 - Most content pages live in `src/pages/*.astro` or `src/pages/docs/*.astro`.
