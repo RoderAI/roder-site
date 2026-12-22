@@ -81,15 +81,14 @@ A Roder automation named "Roder changelog release watch" checks for new CLI and 
 It runs in its own clone at `~/.roder/automation-workspaces/roder-site`, marked with `git config roder.releaseWatch true`. The LaunchAgent `sh.roder.automations` keeps `roder app-server --enable-automations` running on the maintainer's Mac, so checks wait while the Mac is asleep or logged out and catch up with one run afterwards.
 
 ```sh
-export RODER_AUTOMATIONS_STORE="$HOME/.roder/automations.sqlite3"
-roder automations list             # Show the definition and its ID
-roder automations runs <id>        # Show run history
-roder automations disable <id>     # Pause it
-launchctl bootout gui/$(id -u)/sh.roder.automations  # Stop the scheduler until the next login
-node --test scripts/release-watch.test.mjs           # Test the release rules
+node scripts/automation-rpc.mjs automations/list    # Show the definition and its ID
+node scripts/automation-rpc.mjs automations/runs '{"automationId":"<id>","limit":5}'
+node scripts/automation-rpc.mjs automations/update '{"automationId":"<id>","patch":{"enabled":false}}'  # Pause it
+launchctl bootout gui/$(id -u)/sh.roder.automations # Stop the scheduler until the next login
+node --test scripts/release-watch.test.mjs          # Test the release rules
 ```
 
-The automation stores a copy of the prompt, so update the automation after editing the file.
+The helper is needed because `roder automations` in 0.7.53 ignores the configured store path. The automation keeps a copy of the prompt, so send the new text with `automations/update` after editing the file. Scheduler errors go to `~/.roder/logs/automations.log`.
 
 ## Editing notes
 
