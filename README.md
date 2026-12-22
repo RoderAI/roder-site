@@ -81,14 +81,34 @@ A Roder automation named "Roder changelog release watch" checks for new CLI and 
 It runs in its own clone at `~/.roder/automation-workspaces/roder-site`, marked with `git config roder.releaseWatch true`. The LaunchAgent `sh.roder.automations` keeps `roder app-server --enable-automations` running on the maintainer's Mac, so checks wait while the Mac is asleep or logged out and catch up with one run afterwards.
 
 ```sh
-node scripts/automation-rpc.mjs automations/list    # Show the definition and its ID
-node scripts/automation-rpc.mjs automations/runs '{"automationId":"<id>","limit":5}'
-node scripts/automation-rpc.mjs automations/update '{"automationId":"<id>","patch":{"enabled":false}}'  # Pause it
+RODER_WEB_SEARCH_MODE=cached node scripts/automation-rpc.mjs automations/list    # Show the definition and its ID
+RODER_WEB_SEARCH_MODE=cached node scripts/automation-rpc.mjs automations/runs '{"automationId":"<id>","limit":5}'
+RODER_WEB_SEARCH_MODE=cached node scripts/automation-rpc.mjs automations/update '{"automationId":"<id>","patch":{"enabled":false}}'  # Pause it
 launchctl bootout gui/$(id -u)/sh.roder.automations # Stop the scheduler until the next login
 node --test scripts/release-watch.test.mjs          # Test the release rules
 ```
 
 The helper is needed because `roder automations` in 0.7.53 ignores the configured store path. The automation keeps a copy of the prompt, so send the new text with `automations/update` after editing the file. Scheduler errors go to `~/.roder/logs/automations.log`.
+
+### Web search override
+
+The LaunchAgent sets `RODER_WEB_SEARCH_MODE=cached`. Published Roder builds leave out the Firecrawl search provider, so `roder app-server` exits at startup when `~/.roder/config.toml` selects `provider = "firecrawl"`. The override applies only to the scheduler and leaves the config alone. The helper starts its own app-server, so its commands need the same prefix.
+
+Remove the override once the installed Roder starts with that config, or the config no longer selects Firecrawl. Otherwise the scheduler will fail to start. Do this between runs, because it restarts the scheduler:
+
+```sh
+P=~/Library/LaunchAgents/sh.roder.automations.plist
+plutil -remove EnvironmentVariables.RODER_WEB_SEARCH_MODE "$P"
+launchctl bootout gui/$(id -u)/sh.roder.automations
+sleep 2
+launchctl bootstrap gui/$(id -u) "$P"
+```
+
+### Dropped or renamed release assets
+
+A release counts as complete only if it has every asset the newest covered release had, ignoring version numbers in file names. If a product permanently drops or renames an asset, its later releases are deferred as `missing N of M assets` and nothing is published for it. No release is lost, because uncovered versions stay in the next range.
+
+To fix this, confirm the change was intentional and the release finished building, then add an entry for that release by hand. Set `sinceVersion` if it also covers earlier uncovered versions. Its assets become the new baseline.
 
 ## Editing notes
 
