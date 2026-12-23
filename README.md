@@ -92,9 +92,15 @@ The helper is needed because `roder automations` in 0.7.53 ignores the configure
 
 ### Web search override
 
-The LaunchAgent sets `RODER_WEB_SEARCH_MODE=cached`. Published Roder builds leave out the Firecrawl search provider, so `roder app-server` exits at startup when `~/.roder/config.toml` selects `provider = "firecrawl"`. The override applies only to the scheduler and leaves the config alone. The helper starts its own app-server, so its commands need the same prefix.
+The LaunchAgent sets `RODER_WEB_SEARCH_MODE=cached`, which Roder 0.7.54 and earlier need when `~/.roder/config.toml` selects `provider = "firecrawl"`. Published builds of those versions leave out Firecrawl, and `roder app-server` exits at startup instead of running without it. The override applies only to the scheduler and leaves the config alone. The helper starts its own app-server, so its commands need the same prefix.
 
-Remove the override once the installed Roder starts with that config, or the config no longer selects Firecrawl. Otherwise the scheduler will fail to start. Do this between runs, because it restarts the scheduler:
+The installed version decides whether the override is needed. Check it with `~/.local/bin/roder --version`:
+
+- **0.7.54 or earlier:** keep the override. Without it, the scheduler fails to start.
+- **0.7.55 or later:** the override is no longer needed to start. If Firecrawl isn't built in or has no API key, Roder logs `warning: web search is off` and carries on.
+- **0.7.59 or later:** the standard build includes Firecrawl. It still needs a key, from `[web_search.firecrawl]` in the config or `FIRECRAWL_API_KEY`. The LaunchAgent doesn't inherit variables from your shell.
+
+After upgrading to 0.7.55 or later, you can remove the override and the helper prefix. Do this between runs, because it restarts the scheduler:
 
 ```sh
 P=~/Library/LaunchAgents/sh.roder.automations.plist
